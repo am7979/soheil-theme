@@ -264,7 +264,7 @@
                 </div>
                 <!-- Other Items -->
                 <div class="w-full flex flex-col gap-8">
-                    <div class="rounded-lg shadow-lg overflow-hidden bg-[color:var(--background)] flex-1 flex flex-col"><a href="#"><img src="https://placehold.co/600x400/FF3C75/FFFFFF?text=Webinar" alt="" class="w-full h-40 object-cover"></a><div class="p-4 flex-1 flex flex-col"><div class="flex justify-between items-center mb-2"><span class="px-3 py-1 text-xs font-bold rounded-full" style="background-color: var(--accent-3); color: white;">WEBINAR</span><span class="font-bold text-green-500">FREE</span></div><h3 class="text-lg font-bold">Live Q&A: Performance Budgets</h3></div></div>
+                    <div class="rounded-lg shadow-lg overflow-hidden bg-[color:var(--background)] flex-1 flex flex-col"><a href="#"><img src="https://placehold.co/600x400/FF3C75/FFFFFF?text=Webinar" alt="" class="w-full h-40 object-cover"></a><div class="p-4 flex-1 flex flex-col"><div class="flex justify-between items-center mb-2"><span class="px-3 py-1 text-xs font-bold rounded-full" style="background-color: var(--accent-3); color: white;">WEBINAR</span><span class="font-bold text-green-500">FREE</span></div><h3 class="text-lg font-bold">Live Q&A: Performance Budgets</h3><div id="webinar-countdown" class="text-xs font-bold mt-2" style="color: var(--accent-1);"></div></div></div>
                     <div class="rounded-lg shadow-lg overflow-hidden bg-[color:var(--background)] flex-1 flex flex-col"><a href="#"><img src="https://placehold.co/600x400/00D6EF/111111?text=Course" alt="" class="w-full h-40 object-cover"></a><div class="p-4 flex-1 flex flex-col"><div class="flex justify-between items-center mb-2"><span class="px-3 py-1 text-xs font-bold rounded-full" style="background-color: var(--accent-2); color: white;">COURSE</span><span class="font-bold">$249</span></div><h3 class="text-lg font-bold">Advanced JavaScript & Patterns</h3></div></div>
                 </div>
             </div>
@@ -376,9 +376,9 @@
             const track = document.getElementById('testimonial-track');
             const prevBtn = document.getElementById('testimonial-prev');
             const nextBtn = document.getElementById('testimonial-next');
-            if (track) {
+            if (track && prevBtn && nextBtn) {
                 const slides = Array.from(track.children);
-                const slideWidth = slides[0].getBoundingClientRect().width;
+                const slideWidth = slides[0].getBoundingClientRect().width + 32; // card width + margin
                 let currentIndex = 0;
                 let intervalId;
 
@@ -419,6 +419,21 @@
                 track.addEventListener('mouseleave', startAutoRotate);
 
                 startAutoRotate();
+            }
+
+            // Webinar Countdown
+            const countdownElement = document.getElementById('webinar-countdown');
+            if (countdownElement) {
+                const targetDate = new Date('2025-08-10T18:00:00Z').getTime();
+                setInterval(() => {
+                    const now = new Date().getTime();
+                    const distance = targetDate - now;
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                    countdownElement.innerHTML = `Starts in: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+                }, 1000);
             }
         });
     </script>
