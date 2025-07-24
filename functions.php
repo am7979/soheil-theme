@@ -12,8 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! function_exists( 'soheil_setup' ) ) :
 function soheil_setup() {
-    load_theme_textdomain( 'soheil', get_template_directory() . '/languages' );
-
     add_theme_support( 'title-tag' );
     add_theme_support( 'post-thumbnails' );
     add_theme_support( 'automatic-feed-links' );
@@ -21,6 +19,30 @@ function soheil_setup() {
 }
 endif;
 add_action( 'after_setup_theme', 'soheil_setup' );
+
+/**
+ * Load translations from .po files without storing .mo files.
+ */
+function soheil_load_po() {
+    $language = get_theme_mod( 'soheil_language', 'en' );
+    $locale   = ( 'fa' === $language ) ? 'fa_IR' : 'en_US';
+    $po_file  = get_template_directory() . '/languages/' . $locale . '.po';
+    if ( file_exists( $po_file ) ) {
+        require_once ABSPATH . WPINC . '/pomo/po.php';
+        require_once ABSPATH . WPINC . '/pomo/mo.php';
+        $po = new PO();
+        $po->import_from_file( $po_file );
+        $mo = new MO();
+        foreach ( $po->entries as $entry ) {
+            $mo->add_entry( $entry );
+        }
+        $tmp = tempnam( sys_get_temp_dir(), 'soheil' );
+        $mo->export_to_file( $tmp );
+        load_textdomain( 'soheil', $tmp );
+        unlink( $tmp );
+    }
+}
+add_action( 'after_setup_theme', 'soheil_load_po' );
 
 /**
  * Add language option to the Customizer
