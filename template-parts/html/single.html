@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F-03: Single Post Page</title>
+
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Library: Lucide (STABLE URL) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Code Highlighting: Prism.js -->
+    <link id="prism-theme-light" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+    <link id="prism-theme-dark" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" disabled />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <!-- Tailwind CSS for rapid prototyping and utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==============================================
+        IMPROVED COLOR & TYPOGRAPHY SYSTEM
+        ==============================================
+        */
+        :root {
+            --font-sans: 'Vazirmatn', sans-serif;
+            /* Primary Brand Colors */
+            --primary: #FFB800;
+            --accent-1: #FF3C75;
+            --accent-2: #00D6EF;
+            --accent-3: #925CFF;
+
+            /* Light Theme Neutrals (WCAG AA Compliant) */
+            --background: #FFFFFF;
+            --surface: #F8F9FA;
+            --text-primary: #0D1117; /* Darker for better contrast */
+            --text-muted: #57606a;   /* Softer muted color */
+            --border: #d0d7de;       /* Softer border */
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme Neutrals (WCAG AA Compliant & Less Harsh) */
+            --background: #161b22; /* Not pure black, easier on the eyes */
+            --surface: #21262d;    /* Lighter surface for cards */
+            --text-primary: #e6edf3; /* Off-white */
+            --text-muted: #848d97;   /* Muted gray */
+            --border: #30363d;       /* Clear but not harsh border */
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.8;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        /* ==============================================
+        CORE LAYOUT & COMPONENTS
+        ==============================================
+        */
+        #reading-progress-bar {
+            position: fixed; top: 0; left: 0; height: 4px; background-color: var(--primary); width: 0%; z-index: 100; transition: width 0.1s linear;
+        }
+
+        .article-container {
+            max-width: 1366px;
+            margin: 0 auto;
+            padding: 0 1rem; /* Apply horizontal padding */
+        }
+
+        .content-body a {
+            color: var(--accent-1); text-decoration: underline; text-underline-offset: 4px;
+        }
+        .content-body a:hover { text-decoration: none; }
+
+        .content-body blockquote {
+            border-left: 4px solid var(--accent-2); padding-left: 1.5rem; margin: 2rem 0; font-style: italic; color: var(--text-muted); background-color: var(--surface); padding: 1rem 1.5rem; border-radius: 0 8px 8px 0;
+        }
+
+        /* FAQ Accordion - REBUILT & FIXED */
+        .faq-item {
+            background-color: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.5rem;
+        }
+        .faq-item summary {
+            padding: 1rem; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item .faq-icon {
+            transition: transform 0.3s ease-out;
+            flex-shrink: 0; /* Prevent icon from shrinking */
+        }
+        .faq-item[open] summary .faq-icon {
+            transform: rotate(-180deg);
+        }
+        .faq-item .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s ease-in-out;
+        }
+        .faq-item[open] .faq-answer {
+            grid-template-rows: 1fr;
+        }
+        .faq-answer-content {
+            overflow: hidden;
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+            margin-top: -1px;
+        }
+
+        pre[class*="language-"] {
+            padding: 1.5rem; margin: 2rem 0; border-radius: 8px; border: 1px solid var(--border); font-size: 0.9rem;
+        }
+
+        .related-posts-carousel {
+            display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem; padding-bottom: 1rem;
+        }
+        .related-posts-carousel::-webkit-scrollbar { height: 8px; }
+        .related-posts-carousel::-webkit-scrollbar-thumb { background-color: var(--accent-3); border-radius: 4px; }
+        .related-posts-carousel .related-post-card { flex: 0 0 70%; scroll-snap-align: start; }
+
+        .fab { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 50; }
+
+        .mobile-modal {
+            position: fixed; bottom: 0; left: 0; right: 0; background-color: var(--surface); border-top: 1px solid var(--border); transform: translateY(100%); transition: transform 0.3s ease-in-out; z-index: 60; padding: 1.5rem; max-height: 70vh; overflow-y: auto;
+        }
+        .mobile-modal.is-open { transform: translateY(0); }
+        .modal-backdrop {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.5); z-index: 55; opacity: 0; pointer-events: none; transition: opacity 0.3s ease-in-out;
+        }
+        .modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+        /* Copy Link Tooltip - IMPROVED COLORS */
+        .copy-tooltip {
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--text-primary);
+            color: var(--background);
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            white-space: nowrap;
+        }
+        .copy-tooltip.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-5px);
+        }
+
+        @media (min-width: 1200px) {
+            .article-container {
+                /* REVISED GRID FOR BETTER SPACING */
+                display: grid;
+                grid-template-columns: auto minmax(0, 75ch) 320px;
+                justify-content: center;
+                gap: 2rem;
+                padding: 0 1rem;
+            }
+            .article-main-content {
+                grid-column: 2 / 3;
+            }
+            .article-sidebar {
+                grid-column: 3 / 4;
+            }
+            .share-rail {
+                grid-column: 1 / 2;
+                position: sticky;
+                top: 120px;
+                height: fit-content;
+                justify-self: end;
+            }
+
+            .article-main-content { max-width: 75ch; margin: 0; }
+
+            /* DESKTOP TOC STYLING */
+            .desktop-toc {
+                font-size: 0.875rem;
+            }
+            .desktop-toc ul { list-style: none; padding: 0; }
+            .desktop-toc a {
+                display: block;
+                padding: 0.5rem 0.75rem;
+                border-radius: 6px;
+                color: var(--text-muted);
+                text-decoration: none;
+                transition: background-color 0.2s, color 0.2s;
+                border-left: 2px solid transparent;
+            }
+            .desktop-toc a:hover {
+                background-color: var(--surface);
+                color: var(--text-primary);
+            }
+            .desktop-toc a.active {
+                color: var(--primary);
+                font-weight: 700;
+                border-left-color: var(--primary);
+            }
+            .desktop-toc .toc-h3 { padding-left: 2rem; } /* Indent H3 links */
+
+            /* SIDEBAR SCROLLBAR HIDE - IMPROVED */
+            .article-sidebar {
+                position: sticky;
+                top: 120px;
+                height: calc(100vh - 140px);
+                overflow-y: auto;
+                -ms-overflow-style: none;  /* IE and Edge */
+                scrollbar-width: none;  /* Firefox */
+            }
+            .article-sidebar::-webkit-scrollbar {
+                display: none; /* Safari and Chrome */
+            }
+
+            .related-posts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="reading-progress-bar"></div>
+
+    <div class="absolute top-4 right-4 z-50">
+        <button id="theme-toggle" class="p-2 rounded-full" style="background-color: var(--surface); border: 1px solid var(--border);">
+            <i data-lucide="sun" class="block dark:hidden"></i>
+            <i data-lucide="moon" class="hidden dark:block"></i>
+        </button>
+    </div>
+
+    <div class="article-container mt-16">
+
+        <!-- SHARE RAIL - IMPROVED CENTERING -->
+        <aside class="share-rail hidden xl:flex flex-col space-y-2">
+            <button class="w-10 h-10 flex items-center justify-center rounded-full" style="background-color: var(--surface); border: 1px solid var(--border);"><i data-lucide="twitter"></i></button>
+            <button class="w-10 h-10 flex items-center justify-center rounded-full" style="background-color: var(--surface); border: 1px solid var(--border);"><i data-lucide="linkedin"></i></button>
+            <div class="relative">
+                <button id="copy-link-btn" class="w-10 h-10 flex items-center justify-center rounded-full" style="background-color: var(--surface); border: 1px solid var(--border);"><i data-lucide="link"></i></button>
+                <div id="copy-tooltip" class="copy-tooltip">Copied!</div>
+            </div>
+        </aside>
+
+        <div class="article-main-content">
+            <header class="article-header">
+                <nav aria-label="Breadcrumb" class="text-sm mb-4" style="color: var(--text-muted);">
+                    <a href="#" style="color: var(--accent-1);">Home</a> &rsaquo;
+                    <a href="#" style="color: var(--accent-1);">SEO</a> &rsaquo;
+                    <span class="truncate">The Ultimate Guide to Technical SEO</span>
+                </nav>
+
+                <h1 class="text-3xl md:text-4xl font-extrabold my-4" style="font-weight: 800;">The Ultimate Guide to Technical SEO in 2025</h1>
+
+                <!-- META ROW - RESTRUCTURED FOR MOBILE -->
+                <div class="flex flex-col lg:flex-row lg:items-center gap-y-2 gap-x-4 text-sm mt-4 mb-6" style="color: var(--text-muted);">
+                    <div class="flex items-center flex-wrap gap-x-4 gap-y-2">
+                        <div class="flex items-center gap-2 shrink-0">
+                            <img src="https://placehold.co/32x32/E0E0E0/666666?text=A" alt="Author" class="w-8 h-8 rounded-full">
+                            <span>By <a href="#" class="font-semibold" style="color: var(--accent-1);">Jane Doe</a></span>
+                        </div>
+                        <span class="hidden md:block">&bull;</span>
+                        <span>Published on <time datetime="2025-07-19">July 19, 2025</time></span>
+                    </div>
+                    <div class="flex items-center flex-wrap gap-x-4 gap-y-2">
+                        <span class="hidden lg:block">&bull;</span>
+                        <span>8 min read</span>
+                        <span class="hidden sm:block">&bull;</span>
+                        <span>1,250 Views</span>
+                        <span class="hidden sm:block">&bull;</span>
+                        <button class="flex items-center gap-1 group">
+                            <i data-lucide="heart" class="w-4 h-4 text-red-500 transition-colors"></i>
+                            <span>25</span>
+                        </button>
+                    </div>
+                </div>
+
+                <figure>
+                    <img src="https://placehold.co/1200x600/FFB800/111111?text=Featured+Image" alt="Abstract representation of SEO concepts" class="w-full h-auto rounded-lg object-cover">
+                    <figcaption class="text-center text-sm mt-2" style="color: var(--text-muted);">A descriptive caption for the featured image.</figcaption>
+                </figure>
+            </header>
+
+            <!-- DESKTOP TOC - MOVED HERE -->
+            <aside class="desktop-toc hidden xl:block my-8 p-6 rounded-lg" style="background-color: var(--surface);">
+                <h4 class="text-sm font-bold mb-3 uppercase tracking-wider" style="color: var(--text-muted);">In this article</h4>
+                <nav id="desktop-toc-nav">
+                    <ul>
+                        <li><a href="#h2-crawlability">Heading 2: Crawlability & Indexing</a></li>
+                        <li><a href="#h3-robots" class="toc-h3">Heading 3: The Role of robots.txt</a></li>
+                        <li><a href="#h4-meta" class="toc-h3">Heading 4: Meta Robots Tag</a></li>
+                        <li><a href="#h2-performance">Heading 2: Code and Performance</a></li>
+                        <li><a href="#h2-faq">Frequently Asked Questions</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main>
+                <div class="content-body">
+                    <!-- LEAD PARAGRAPH PADDING FIX -->
+                    <p class="lead text-lg my-8" style="color: var(--text-muted);">
+                        Welcome to the definitive guide on technical SEO for the modern web. In this comprehensive article, we'll break down everything from crawlability and indexing to schema markup and core web vitals.
+                    </p>
+
+                    <p>Technical SEO is the foundation upon which all other SEO efforts are built. Without a solid technical base, even the best content may struggle to rank. This guide is designed for both beginners and seasoned professionals looking to stay ahead of the curve.</p>
+
+                    <h2 id="h2-crawlability" class="text-2xl md:text-3xl font-extrabold mt-12 mb-6" style="font-weight: 800;">Heading 2: Crawlability & Indexing</h2>
+                    <p>Crawlability refers to a search engine's ability to access and crawl content on a webpage. If a search engine bot can't access your page, it won't be indexed, and therefore, it won't rank.</p>
+
+                    <h3 id="h3-robots" class="text-xl md:text-2xl font-extrabold mt-10 mb-5" style="font-weight: 800;">Heading 3: The Role of robots.txt</h3>
+                    <p>You need to ensure your `robots.txt` file isn't accidentally blocking important pages. It's a powerful tool, but a single misplaced slash can de-index your entire site.</p>
+
+                    <h4 id="h4-meta" class="text-lg md:text-xl font-extrabold mt-8 mb-4" style="font-weight: 800;">Heading 4: Meta Robots Tag</h4>
+                    <p>For page-level control, the meta robots tag (`<meta name="robots" content="noindex, nofollow">`) is your best friend. Use it wisely.</p>
+
+                    <blockquote>
+                        "The best place to hide a dead body is page 2 of Google search results." - A wise SEO specialist.
+                    </blockquote>
+
+                    <h2 id="h2-performance" class="text-2xl md:text-3xl font-extrabold mt-12 mb-6" style="font-weight: 800;">Heading 2: Code and Performance</h2>
+                    <p>Clean code is not just for developers. Search engines appreciate well-structured HTML and fast-loading assets. Here is an example of a JavaScript code block:</p>
+
+                    <pre><code class="language-js">
+function greet(name) {
+  // This function logs a greeting.
+  console.log(`Hello, ${name}! Welcome to our blog.`);
+}
+
+greet('Developer');
+                    </code></pre>
+                </div>
+
+                <section class="mt-12">
+                    <h2 id="h2-faq" class="text-2xl md:text-3xl font-extrabold mt-12 mb-6" style="font-weight: 800;">Frequently Asked Questions</h2>
+                    <details class="faq-item">
+                        <summary>
+                            <span>What is the most important part of technical SEO?</span>
+                            <i data-lucide="chevron-down" class="faq-icon"></i>
+                        </summary>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>While all parts are interconnected, ensuring your site is crawlable and indexable is the absolute most critical first step. If Google can't find your pages, nothing else matters.</p>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>
+                            <span>How often should I run a technical SEO audit?</span>
+                            <i data-lucide="chevron-down" class="faq-icon"></i>
+                        </summary>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>A comprehensive audit is recommended quarterly. However, you should be monitoring key metrics like Core Web Vitals and crawl errors on a weekly or even daily basis using Google Search Console.</p>
+                            </div>
+                        </div>
+                    </details>
+                </section>
+
+            </main>
+
+            <footer class="article-footer mt-8 border-t pt-8" style="border-color: var(--border);">
+                <div class="mb-8">
+                    <p class="font-semibold mb-2">Category: <a href="#" class="font-normal p-1 px-2 rounded" style="background-color: var(--surface); color: var(--accent-2);">SEO</a></p>
+                    <p class="font-semibold mb-2">Tags:</p>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="#" class="p-1 px-3 text-sm rounded-full" style="background-color: var(--surface); color: var(--accent-1); border: 1px solid var(--accent-1);">Technical SEO</a>
+                        <a href="#" class="p-1 px-3 text-sm rounded-full" style="background-color: var(--surface); color: var(--accent-1); border: 1px solid var(--accent-1);">Crawling</a>
+                        <a href="#" class="p-1 px-3 text-sm rounded-full" style="background-color: var(--surface); color: var(--accent-2); border: 1px solid var(--accent-2);">Schema</a>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-4 rounded-lg" style="background-color: var(--surface);">
+                    <img src="https://placehold.co/80x80/E0E0E0/666666?text=A" alt="Author Jane Doe" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full">
+                    <div>
+                        <p class="text-sm" style="color: var(--text-muted);">WRITTEN BY</p>
+                        <h3 class="text-lg font-bold mt-0 mb-1">Jane Doe</h3>
+                        <p class="text-sm" style="color: var(--text-muted);">
+                            Jane is a Senior SEO Strategist with over 10 years of experience helping businesses grow their online presence. She specializes in technical SEO and content strategy.
+                        </p>
+                    </div>
+                </div>
+
+                <nav class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+                    <a href="#" class="block p-4 rounded-lg transition-colors" style="background-color: var(--surface);"><p class="text-sm" style="color: var(--text-muted);">&larr; Previous Post</p><p class="font-semibold">A Guide to Local SEO</p></a>
+                    <a href="#" class="block p-4 rounded-lg text-right transition-colors" style="background-color: var(--surface);"><p class="text-sm" style="color: var(--text-muted);">Next Post &rarr;</p><p class="font-semibold">Content Marketing in 2025</p></a>
+                </nav>
+
+                <section class="mt-12">
+                    <h2 class="text-2xl md:text-3xl font-extrabold mt-12 mb-6" style="font-weight: 800;">You Might Also Like</h2>
+                    <div class="related-posts-carousel xl:hidden">
+                        <div class="related-post-card"><a href="#" class="block"><img src="https://placehold.co/400x200/00D6EF/111111?text=Related+1" alt="Related Post 1" class="w-full h-32 object-cover rounded-lg"><h3 class="text-md font-semibold mt-2">Core Web Vitals Explained</h3></a></div>
+                        <div class="related-post-card"><a href="#" class="block"><img src="https://placehold.co/400x200/00D6EF/111111?text=Related+2" alt="Related Post 2" class="w-full h-32 object-cover rounded-lg"><h3 class="text-md font-semibold mt-2">The Future of Search</h3></a></div>
+                        <div class="related-post-card"><a href="#" class="block"><img src="https://placehold.co/400x200/00D6EF/111111?text=Related+3" alt="Related Post 3" class="w-full h-32 object-cover rounded-lg"><h3 class="text-md font-semibold mt-2">JavaScript SEO Best Practices</h3></a></div>
+                    </div>
+                    <div class="related-posts-grid hidden xl:grid">
+                         <div class="related-post-card"><a href="#" class="block"><img src="https://placehold.co/400x200/00D6EF/111111?text=Related+1" alt="Related Post 1" class="w-full h-40 object-cover rounded-lg"><h3 class="text-lg font-semibold mt-2">Core Web Vitals Explained</h3></a></div>
+                         <div class="related-post-card"><a href="#" class="block"><img src="https://placehold.co/400x200/00D6EF/111111?text=Related+2" alt="Related Post 2" class="w-full h-40 object-cover rounded-lg"><h3 class="text-lg font-semibold mt-2">The Future of Search</h3></a></div>
+                         <div class="related-post-card"><a href="#" class="block"><img src="https://placehold.co/400x200/00D6EF/111111?text=Related+3" alt="Related Post 3" class="w-full h-40 object-cover rounded-lg"><h3 class="text-lg font-semibold mt-2">JavaScript SEO Best Practices</h3></a></div>
+                    </div>
+                </section>
+
+                <section class="mt-12" id="comments">
+                    <h2 class="text-2xl md:text-3xl font-extrabold mt-12 mb-6" style="font-weight: 800;">Comments (3)</h2>
+                    <div class="space-y-6">
+                        <!-- Comment Form -->
+                        <div class="flex items-start gap-3">
+                            <img src="https://placehold.co/40x40/E0E0E0/666666?text=U" alt="Your avatar" class="w-10 h-10 rounded-full">
+                            <textarea placeholder="Add a comment..." class="w-full p-2 rounded-lg border" style="background-color: var(--surface); border-color: var(--border);"></textarea>
+                        </div>
+                        <!-- Comment Thread -->
+                        <div class="flex items-start gap-3">
+                            <img src="https://placehold.co/40x40/925CFF/FFFFFF?text=J" alt="John's avatar" class="w-10 h-10 rounded-full">
+                            <div class="w-full">
+                                <div class="p-3 rounded-lg" style="background-color: var(--surface);">
+                                    <p class="font-semibold">John Smith</p>
+                                    <p>This is an incredibly helpful guide. Thanks for sharing!</p>
+                                </div>
+                                <div class="text-xs flex gap-2 mt-1" style="color: var(--text-muted);"><span>Reply</span> &bull; <span>Like</span> &bull; <span>2 days ago</span></div>
+
+                                <!-- Level 2 Reply -->
+                                <div class="flex items-start gap-3 mt-4">
+                                    <img src="https://placehold.co/32x32/E0E0E0/666666?text=A" alt="Author's avatar" class="w-8 h-8 rounded-full">
+                                    <div class="w-full">
+                                        <div class="p-3 rounded-lg" style="background-color: var(--surface);">
+                                            <p class="font-semibold">Jane Doe (Author)</p>
+                                            <p>You're welcome, John! Glad you found it useful.</p>
+                                        </div>
+                                        <div class="text-xs flex gap-2 mt-1" style="color: var(--text-muted);"><span>Reply</span> &bull; <span>Like</span> &bull; <span>2 days ago</span></div>
+
+                                        <!-- Level 3 Reply -->
+                                        <div class="flex items-start gap-3 mt-4">
+                                            <img src="https://placehold.co/32x32/925CFF/FFFFFF?text=J" alt="John's avatar" class="w-8 h-8 rounded-full">
+                                            <div class="w-full">
+                                                <div class="p-3 rounded-lg" style="background-color: var(--surface);">
+                                                    <p class="font-semibold">John Smith</p>
+                                                    <p>I certainly did. Looking forward to more content!</p>
+                                                </div>
+                                                <div class="text-xs flex gap-2 mt-1" style="color: var(--text-muted);"><span>Reply</span> &bull; <span>Like</span> &bull; <span>1 day ago</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </footer>
+        </div>
+
+        <aside class="article-sidebar hidden xl:block">
+            <div class="widget space-y-4">
+                <div>
+                    <h4 class="text-lg md:text-xl font-extrabold mb-2" style="font-weight: 800;">Search</h4>
+                    <input type="search" placeholder="Search articles..." class="w-full p-2 rounded-lg border" style="background-color: var(--surface); border-color: var(--border);">
+                </div>
+                <div>
+                    <h4 class="text-lg md:text-xl font-extrabold mb-2" style="font-weight: 800;">Ad</h4>
+                    <div class="w-full h-64 rounded-lg flex items-center justify-center" style="background-color: var(--surface);">
+                        <span style="color: var(--text-muted);">Ad Banner 300x250</span>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg md:text-xl font-extrabold mb-2" style="font-weight: 800;">Latest Posts</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" style="color: var(--accent-1);">Understanding E-A-T</a></li>
+                        <li><a href="#" style="color: var(--accent-1);">How to Use Schema Markup</a></li>
+                        <li><a href="#" style="color: var(--accent-1);">Mobile-First Indexing Tips</a></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <div class="fab xl:hidden">
+        <button id="fab-toggle" class="w-14 h-14 rounded-full flex items-center justify-center shadow-lg" style="background-color: var(--primary); color: #111111;"><i data-lucide="book-open"></i></button>
+    </div>
+
+    <div id="modal-backdrop" class="modal-backdrop"></div>
+    <div id="mobile-modal" class="mobile-modal">
+        <h3 class="text-lg font-bold mb-4">Table of Contents</h3>
+        <ul class="space-y-2 text-sm"><li><a href="#" style="color: var(--accent-1);">Heading 2: Crawlability & Indexing</a></li><li><a href="#" style="color: var(--accent-1);">Heading 2: Code and Performance</a></li></ul>
+        <h3 class="text-lg font-bold my-4 pt-4 border-t" style="border-color: var(--border);">Share</h3>
+        <div class="flex space-x-4">
+            <button class="p-2 rounded-full" style="background-color: var(--surface); border: 1px solid var(--border);"><i data-lucide="twitter"></i></button>
+            <button class="p-2 rounded-full" style="background-color: var(--surface); border: 1px solid var(--border);"><i data-lucide="linkedin"></i></button>
+            <div class="relative">
+                <button id="copy-link-btn-mobile" class="p-2 rounded-full" style="background-color: var(--surface); border: 1px solid var(--border);"><i data-lucide="link"></i></button>
+                <div id="copy-tooltip-mobile" class="copy-tooltip">Copied!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            Prism.highlightAll();
+
+            const themeToggle = document.getElementById('theme-toggle');
+            const prismDarkTheme = document.getElementById('prism-theme-dark');
+            const prismLightTheme = document.getElementById('prism-theme-light');
+
+            function applyTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                prismDarkTheme.disabled = theme === 'light';
+                prismLightTheme.disabled = theme === 'dark';
+            }
+
+            themeToggle.addEventListener('click', () => {
+                const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                applyTheme(newTheme);
+            });
+
+            const userPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            applyTheme(userPrefersDark ? 'dark' : 'light');
+
+            const progressBar = document.getElementById('reading-progress-bar');
+            window.addEventListener('scroll', () => {
+                const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+                if (scrollableHeight > 0) {
+                    const scrolled = (window.scrollY / scrollableHeight) * 100;
+                    progressBar.style.width = `${scrolled}%`;
+                }
+            });
+
+            const fabToggle = document.getElementById('fab-toggle');
+            const mobileModal = document.getElementById('mobile-modal');
+            const modalBackdrop = document.getElementById('modal-backdrop');
+
+            const toggleModal = () => {
+                mobileModal.classList.toggle('is-open');
+                modalBackdrop.classList.toggle('is-open');
+            };
+
+            if(fabToggle) fabToggle.addEventListener('click', toggleModal);
+            if(modalBackdrop) modalBackdrop.addEventListener('click', toggleModal);
+
+            // Copy Link Functionality
+            function handleCopyClick(tooltipElement) {
+                const urlToCopy = window.location.href;
+
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(urlToCopy);
+                } else {
+                    const textArea = document.createElement("textarea");
+                    textArea.value = urlToCopy;
+                    textArea.style.position = "absolute";
+                    textArea.style.left = "-9999px";
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(textArea);
+                }
+
+                tooltipElement.classList.add('visible');
+                setTimeout(() => {
+                    tooltipElement.classList.remove('visible');
+                }, 2000);
+            }
+
+            const copyBtnDesktop = document.getElementById('copy-link-btn');
+            const tooltipDesktop = document.getElementById('copy-tooltip');
+            if (copyBtnDesktop) {
+                copyBtnDesktop.addEventListener('click', () => handleCopyClick(tooltipDesktop));
+            }
+
+            const copyBtnMobile = document.getElementById('copy-link-btn-mobile');
+            const tooltipMobile = document.getElementById('copy-tooltip-mobile');
+            if (copyBtnMobile) {
+                copyBtnMobile.addEventListener('click', () => handleCopyClick(tooltipMobile));
+            }
+
+            // TOC Scroll Spy
+            const tocLinks = document.querySelectorAll('#desktop-toc-nav a');
+            const headings = Array.from(tocLinks).map(link => {
+                const href = link.getAttribute('href');
+                return href ? document.querySelector(href) : null;
+            }).filter(Boolean);
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    const id = entry.target.getAttribute('id');
+                    const correspondingLink = document.querySelector(`#desktop-toc-nav a[href="#${id}"]`);
+                    if (correspondingLink) {
+                        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+                            tocLinks.forEach(link => link.classList.remove('active'));
+                            correspondingLink.classList.add('active');
+                        }
+                    }
+                });
+            }, { rootMargin: "0px 0px -70% 0px", threshold: 0.5 });
+
+            headings.forEach(heading => {
+                if (heading) {
+                    observer.observe(heading);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

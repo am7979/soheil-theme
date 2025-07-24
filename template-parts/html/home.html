@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F-01: Homepage</title>
+
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Library: Lucide (STABLE URL) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS for rapid prototyping and utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==============================================
+        COLOR & TYPOGRAPHY SYSTEM
+        ==============================================
+        */
+        :root {
+            --font-sans: 'Vazirmatn', sans-serif;
+            --primary: #FFB800;
+            --accent-1: #FF3C75;
+            --accent-2: #00D6EF;
+            --accent-3: #925CFF;
+            --background: #FFFFFF;
+            --surface: #F8F9FA;
+            --text-primary: #0D1117;
+            --text-muted: #57606a;
+            --border: #d0d7de;
+        }
+
+        [data-theme="dark"] {
+            --background: #161b22;
+            --surface: #21262d;
+            --text-primary: #e6edf3;
+            --text-muted: #848d97;
+            --border: #30363d;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* ==============================================
+        HOMEPAGE BLOCK STYLES
+        ==============================================
+        */
+        .lp-section {
+            padding: 3.5rem 1rem; /* 56px */
+        }
+        @media (min-width: 768px) {
+            .lp-section {
+                padding: 5rem 1.5rem; /* 80px */
+            }
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            text-align: center;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--text-primary);
+        }
+        .btn-secondary {
+            background-color: var(--surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        /* Gradient Underline for Hero Keyword */
+        .gradient-underline {
+            background-image: linear-gradient(to top, var(--primary) 30%, transparent 30%);
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+        }
+
+        /* Trust Bar Animation */
+        .trust-badge {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .trust-badge.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Carousel Styles */
+        .scroll-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 1.5rem; /* For scrollbar */
+        }
+        .scroll-carousel::-webkit-scrollbar { height: 8px; }
+        .scroll-carousel::-webkit-scrollbar-thumb { background-color: var(--border); border-radius: 4px; }
+        .scroll-carousel .carousel-item {
+            flex: 0 0 80%;
+            scroll-snap-align: start;
+        }
+        @media (min-width: 640px) { .scroll-carousel .carousel-item { flex-basis: 50%; } }
+        @media (min-width: 1024px) { .scroll-carousel .carousel-item { flex-basis: 33.33%; } }
+
+        /* Discount Badge Animation */
+        @keyframes pulse {
+            50% { opacity: .7; }
+        }
+        .discount-badge {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Testimonials Slider */
+        .testimonial-slider {
+            overflow: hidden;
+        }
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .testimonial-card {
+            flex-shrink: 0;
+            width: 100%;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+        }
+        @media (min-width: 768px) {
+            .testimonial-card { width: 50%; }
+        }
+        @media (min-width: 1024px) {
+            .testimonial-card { width: 33.33%; }
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            background-color: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.5rem;
+        }
+        .faq-item summary {
+            padding: 1rem; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item .faq-icon {
+            transition: transform 0.3s ease-out;
+            flex-shrink: 0;
+        }
+        .faq-item[open] summary .faq-icon {
+            transform: rotate(-180deg);
+        }
+        .faq-item .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s ease-in-out;
+        }
+        .faq-item[open] .faq-answer {
+            grid-template-rows: 1fr;
+        }
+        .faq-answer-content {
+            overflow: hidden;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- H-1: Hero SEO Banner -->
+    <section class="lp-section overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="text-center lg:text-left">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">Master Modern <span class="gradient-underline">Web Development & SEO</span></h1>
+                <p class="mt-4 text-lg md:text-xl max-w-xl mx-auto lg:mx-0" style="color: var(--text-muted);">
+                    High-quality tutorials, in-depth articles, and practical courses to help you build faster, smarter, and rank higher.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                    <a href="#" class="btn btn-primary">Explore Courses</a>
+                    <a href="#" class="btn btn-secondary">Read Latest Articles</a>
+                </div>
+            </div>
+            <div class="flex justify-center">
+                <picture>
+                    <source srcset="https://placehold.co/600x600/161b22/FFFFFF?text=Hero+AVIF" type="image/avif">
+                    <source srcset="https://placehold.co/600x600/161b22/FFFFFF?text=Hero+WebP" type="image/webp">
+                    <img fetchpriority="high" src="https://placehold.co/600x600/161b22/FFFFFF?text=Hero+Image" alt="Hero Illustration" class="rounded-2xl shadow-2xl w-full max-w-md">
+                </picture>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="py-8" style="background-color: var(--surface);">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-16" id="trust-bar">
+            <div class="trust-badge flex items-center gap-3">
+                <i data-lucide="star" class="w-8 h-8" style="color: var(--primary);"></i>
+                <div><div class="font-bold text-lg">4.9 Star Rating</div><p class="text-sm" style="color: var(--text-muted);">Based on 500+ reviews</p></div>
+            </div>
+            <div class="trust-badge flex items-center gap-3">
+                <i data-lucide="youtube" class="w-8 h-8" style="color: var(--accent-1);"></i>
+                <div><div class="font-bold text-lg">25K+ Subscribers</div><p class="text-sm" style="color: var(--text-muted);">On our YouTube channel</p></div>
+            </div>
+            <div class="trust-badge flex items-center gap-3">
+                <i data-lucide="users" class="w-8 h-8" style="color: var(--accent-2);"></i>
+                <div><div class="font-bold text-lg">5K+ Students</div><p class="text-sm" style="color: var(--text-muted);">Enrolled in our courses</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- S-1: Latest Articles Carousel -->
+    <section class="lp-section">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-extrabold">Latest Articles</h2>
+                <a href="#" class="btn btn-secondary hidden sm:inline-flex">View All</a>
+            </div>
+            <div class="scroll-carousel -mx-4 px-4">
+                <div class="carousel-item pr-4"><a href="#" class="block bg-[color:var(--surface)] rounded-lg shadow-md overflow-hidden h-full"><img src="https://placehold.co/600x338/FFB800/111111?text=Post+1" alt="" class="w-full h-40 object-cover"><div class="p-4"><span class="text-xs font-bold uppercase" style="color: var(--accent-1);">SEO</span><h3 class="font-bold mt-1">The Ultimate Guide to SEO</h3><p class="text-xs mt-2" style="color: var(--text-muted);">8 min read</p></div></a></div>
+                <div class="carousel-item pr-4"><a href="#" class="block bg-[color:var(--surface)] rounded-lg shadow-md overflow-hidden h-full"><img src="https://placehold.co/600x338/00D6EF/111111?text=Post+2" alt="" class="w-full h-40 object-cover"><div class="p-4"><span class="text-xs font-bold uppercase" style="color: var(--accent-1);">Performance</span><h3 class="font-bold mt-1">Core Web Vitals Explained</h3><p class="text-xs mt-2" style="color: var(--text-muted);">6 min read</p></div></a></div>
+                <div class="carousel-item pr-4"><a href="#" class="block bg-[color:var(--surface)] rounded-lg shadow-md overflow-hidden h-full"><img src="https://placehold.co/600x338/FF3C75/FFFFFF?text=Post+3" alt="" class="w-full h-40 object-cover"><div class="p-4"><span class="text-xs font-bold uppercase" style="color: var(--accent-1);">JavaScript</span><h3 class="font-bold mt-1">JavaScript Frameworks in 2025</h3><p class="text-xs mt-2" style="color: var(--text-muted);">12 min read</p></div></a></div>
+                <div class="carousel-item pr-4"><a href="#" class="block bg-[color:var(--surface)] rounded-lg shadow-md overflow-hidden h-full"><img src="https://placehold.co/600x338/925CFF/FFFFFF?text=Post+4" alt="" class="w-full h-40 object-cover"><div class="p-4"><span class="text-xs font-bold uppercase" style="color: var(--accent-1);">CSS</span><h3 class="font-bold mt-1">Advanced CSS Techniques</h3><p class="text-xs mt-2" style="color: var(--text-muted);">7 min read</p></div></a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- S-2: Courses & Webinars Grid -->
+    <section class="lp-section" style="background-color: var(--surface);">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold">Courses & Webinars</h2>
+                <p class="mt-4 text-lg max-w-2xl mx-auto" style="color: var(--text-muted);">Level up your skills with our structured learning paths and live events.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                <!-- Featured Course -->
+                <div class="lg:col-span-2 rounded-lg shadow-lg overflow-hidden bg-[color:var(--background)] flex flex-col md:flex-row">
+                    <picture class="w-full md:w-1/2">
+                        <source srcset="https://placehold.co/600x750/FFB800/111111?text=Featured.webp" type="image/webp">
+                        <img src="https://placehold.co/600x750/FFB800/111111?text=Featured" alt="" class="h-64 md:h-full object-cover">
+                    </picture>
+                    <div class="p-8 flex flex-col justify-center">
+                        <span class="px-3 py-1 text-xs font-bold rounded-full self-start" style="background-color: var(--accent-2); color: white;">FEATURED COURSE</span>
+                        <h3 class="text-3xl font-bold mt-4">The Complete SEO Bootcamp</h3>
+                        <p class="mt-2" style="color: var(--text-muted);">From zero to hero. Learn everything you need to rank on Google.</p>
+                        <div class="mt-4 text-2xl font-bold">$199 <span class="discount-badge text-lg line-through" style="color: var(--text-muted);">$299</span></div>
+                        <a href="#" class="btn btn-primary mt-6 self-start">Enroll Now</a>
+                    </div>
+                </div>
+                <!-- Other Items -->
+                <div class="w-full flex flex-col gap-8">
+                    <div class="rounded-lg shadow-lg overflow-hidden bg-[color:var(--background)] flex-1 flex flex-col"><a href="#"><img src="https://placehold.co/600x400/FF3C75/FFFFFF?text=Webinar" alt="" class="w-full h-40 object-cover"></a><div class="p-4 flex-1 flex flex-col"><div class="flex justify-between items-center mb-2"><span class="px-3 py-1 text-xs font-bold rounded-full" style="background-color: var(--accent-3); color: white;">WEBINAR</span><span class="font-bold text-green-500">FREE</span></div><h3 class="text-lg font-bold">Live Q&A: Performance Budgets</h3></div></div>
+                    <div class="rounded-lg shadow-lg overflow-hidden bg-[color:var(--background)] flex-1 flex flex-col"><a href="#"><img src="https://placehold.co/600x400/00D6EF/111111?text=Course" alt="" class="w-full h-40 object-cover"></a><div class="p-4 flex-1 flex flex-col"><div class="flex justify-between items-center mb-2"><span class="px-3 py-1 text-xs font-bold rounded-full" style="background-color: var(--accent-2); color: white;">COURSE</span><span class="font-bold">$249</span></div><h3 class="text-lg font-bold">Advanced JavaScript & Patterns</h3></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- S-5: Value Proposition Strip -->
+    <section class="lp-section">
+        <div class="max-w-7xl mx-auto">
+             <div class="scroll-carousel -mx-4 px-4">
+                <div class="carousel-item pr-4"><div class="p-6 bg-[color:var(--surface)] rounded-lg h-full"><i data-lucide="zap" class="w-10 h-10 mb-3" style="color: var(--accent-1);"></i><h3 class="font-bold">Fast & Efficient</h3><p class="text-sm mt-1" style="color: var(--text-muted);">Learn quickly with concise, to-the-point content.</p></div></div>
+                <div class="carousel-item pr-4"><div class="p-6 bg-[color:var(--surface)] rounded-lg h-full"><i data-lucide="code-2" class="w-10 h-10 mb-3" style="color: var(--accent-2);"></i><h3 class="font-bold">Practical & Actionable</h3><p class="text-sm mt-1" style="color: var(--text-muted);">Apply what you learn immediately with real-world examples.</p></div></div>
+                <div class="carousel-item pr-4"><div class="p-6 bg-[color:var(--surface)] rounded-lg h-full"><i data-lucide="users" class="w-10 h-10 mb-3" style="color: var(--accent-3);"></i><h3 class="font-bold">Community Focused</h3><p class="text-sm mt-1" style="color: var(--text-muted);">Join a thriving community of learners and creators.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- S-6: Testimonials Slider -->
+    <section class="lp-section" style="background-color: var(--surface);">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold">What Our Students Say</h2>
+            </div>
+            <div class="relative">
+                <div class="testimonial-slider">
+                    <div id="testimonial-track" class="testimonial-track">
+                        <!-- Slide 1 -->
+                        <div class="testimonial-card p-8 mx-4 rounded-lg"><div class="flex items-center mb-4"><img src="https://placehold.co/64x64/e6edf3/161b22?text=S" alt="Sarah L." class="w-16 h-16 rounded-full mr-4"><div class="flex-grow"><h4 class="font-bold">Sarah L.</h4><div class="flex text-yellow-400"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div></div></div><p style="color: var(--text-muted);">"This is the best SEO course I've ever taken. Clear, concise, and incredibly practical. My site's ranking improved within weeks!"</p></div>
+                        <!-- Slide 2 -->
+                        <div class="testimonial-card p-8 mx-4 rounded-lg"><div class="flex items-center mb-4"><img src="https://placehold.co/64x64/e6edf3/161b22?text=M" alt="Michael B." class="w-16 h-16 rounded-full mr-4"><div class="flex-grow"><h4 class="font-bold">Michael B.</h4><div class="flex text-yellow-400"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div></div></div><p style="color: var(--text-muted);">"The JavaScript course was a game-changer. I finally understood complex patterns that had confused me for years."</p></div>
+                        <!-- Slide 3 -->
+                        <div class="testimonial-card p-8 mx-4 rounded-lg"><div class="flex items-center mb-4"><img src="https://placehold.co/64x64/e6edf3/161b22?text=C" alt="Carlos G." class="w-16 h-16 rounded-full mr-4"><div class="flex-grow"><h4 class="font-bold">Carlos G.</h4><div class="flex text-yellow-400"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div></div></div><p style="color: var(--text-muted);">"The community is amazing. It's not just a course, it's a support system. Highly recommended for any developer."</p></div>
+                    </div>
+                </div>
+                <button id="testimonial-prev" class="absolute top-1/2 -translate-y-1/2 left-0 p-2 rounded-full bg-white/50 hover:bg-white/80 backdrop-blur-sm shadow-md"><i data-lucide="chevron-left"></i></button>
+                <button id="testimonial-next" class="absolute top-1/2 -translate-y-1/2 right-0 p-2 rounded-full bg-white/50 hover:bg-white/80 backdrop-blur-sm shadow-md"><i data-lucide="chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- S-7: Newsletter / YouTube Subscribe Banner -->
+    <section class="lp-section">
+        <div class="max-w-7xl mx-auto p-8 md:p-12 rounded-lg text-center" style="background: linear-gradient(90deg, var(--accent-1), var(--accent-3));">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white">Join Thousands of Developers</h2>
+            <p class="mt-4 text-lg max-w-2xl mx-auto text-white/80">Subscribe to get our best content delivered straight to your inbox.</p>
+            <a href="#" class="btn mt-8" style="background-color: white; color: var(--text-primary);">Subscribe Now</a>
+        </div>
+    </section>
+
+    <!-- S-9: SEO Rich Text Block -->
+    <section class="lp-section">
+        <div class="max-w-4xl mx-auto">
+            <div class="prose dark:prose-invert max-w-none" style="color: var(--text-muted);">
+                <h2>Learn Web Development and SEO the Right Way</h2>
+                <p>This is the SEO rich text block. Here, you can elaborate on your mission, the topics you cover, and why your approach is unique. This content is crucial for ranking on high-value, broad keywords like "learn web development" or "SEO tutorials". Use H2 and H3 tags to structure your content logically and include internal links to your main categories or important articles.</p>
+            </div>
+            <div class="mt-8">
+                <details class="faq-item">
+                    <summary><span>What topics do you cover?</span><i data-lucide="chevron-down" class="faq-icon"></i></summary>
+                    <div class="faq-answer"><div class="faq-answer-content"><p>We focus on modern JavaScript, performance optimization, and practical SEO strategies.</p></div></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span>Who are the courses for?</span><i data-lucide="chevron-down" class="faq-icon"></i></summary>
+                    <div class="faq-answer"><div class="faq-answer-content"><p>Our courses are designed for developers of all levels, from beginners looking to build a strong foundation to experienced pros wanting to stay on the cutting edge.</p></div></div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            // Trust Bar Animation
+            const trustBar = document.getElementById('trust-bar');
+            const trustBadges = document.querySelectorAll('.trust-badge');
+            const trustObserver = new IntersectionObserver(entries => {
+                if (entries[0].isIntersecting) {
+                    trustBadges.forEach((badge, index) => {
+                        setTimeout(() => {
+                            badge.classList.add('visible');
+                        }, index * 200);
+                    });
+                    trustObserver.unobserve(trustBar);
+                }
+            }, { threshold: 0.5 });
+            if (trustBar) trustObserver.observe(trustBar);
+
+            // Video Lazy Load
+            const videoContainer = document.getElementById('video-container');
+            if (videoContainer) {
+                videoContainer.addEventListener('click', () => {
+                    const iframe = document.createElement('iframe');
+                    iframe.setAttribute('src', 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1');
+                    iframe.setAttribute('title', 'YouTube video player');
+                    iframe.setAttribute('frameborder', '0');
+                    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+                    iframe.setAttribute('allowfullscreen', '');
+                    iframe.className = 'w-full h-full';
+                    videoContainer.innerHTML = '';
+                    videoContainer.appendChild(iframe);
+                }, { once: true });
+            }
+
+            // Testimonials Slider
+            const track = document.getElementById('testimonial-track');
+            const prevBtn = document.getElementById('testimonial-prev');
+            const nextBtn = document.getElementById('testimonial-next');
+            if (track) {
+                const slides = Array.from(track.children);
+                const slideWidth = slides[0].getBoundingClientRect().width;
+                let currentIndex = 0;
+                let intervalId;
+
+                const setSlidePosition = () => {
+                    track.style.transform = 'translateX(' + currentIndex * -slideWidth + 'px)';
+                }
+
+                const moveToSlide = (index) => {
+                    currentIndex = index;
+                    if (currentIndex < 0) {
+                        currentIndex = slides.length - 1;
+                    } else if (currentIndex >= slides.length) {
+                        currentIndex = 0;
+                    }
+                    setSlidePosition();
+                }
+
+                const startAutoRotate = () => {
+                    intervalId = setInterval(() => moveToSlide(currentIndex + 1), 6000);
+                }
+
+                const stopAutoRotate = () => {
+                    clearInterval(intervalId);
+                }
+
+                prevBtn.addEventListener('click', () => {
+                    stopAutoRotate();
+                    moveToSlide(currentIndex - 1);
+                    startAutoRotate();
+                });
+                nextBtn.addEventListener('click', () => {
+                    stopAutoRotate();
+                    moveToSlide(currentIndex + 1);
+                    startAutoRotate();
+                });
+
+                track.addEventListener('mouseenter', stopAutoRotate);
+                track.addEventListener('mouseleave', startAutoRotate);
+
+                startAutoRotate();
+            }
+        });
+    </script>
+</body>
+</html>

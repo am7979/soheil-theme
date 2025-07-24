@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Header & Footer</title>
+
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Library: Lucide (STABLE URL) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS for rapid prototyping and utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==============================================
+        COLOR & TYPOGRAPHY SYSTEM (from F-03)
+        ==============================================
+        */
+        :root {
+            --font-sans: 'Vazirmatn', sans-serif;
+            --primary: #FFB800;
+            --accent-1: #FF3C75;
+            --accent-2: #00D6EF;
+            --accent-3: #925CFF;
+            --background: #FFFFFF;
+            --surface: #F8F9FA;
+            --text-primary: #0D1117;
+            --text-muted: #57606a;
+            --border: #d0d7de;
+        }
+
+        [data-theme="dark"] {
+            --background: #161b22;
+            --surface: #21262d;
+            --text-primary: #e6edf3;
+            --text-muted: #848d97;
+            --border: #30363d;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* ==============================================
+        GLOBAL HEADER - REDESIGNED
+        ==============================================
+        */
+        .global-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            width: 100%;
+            /* Glassmorphism Effect */
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            transition: background-color 0.3s ease;
+        }
+        [data-theme="dark"] .global-header {
+            background-color: rgba(22, 27, 34, 0.8);
+        }
+
+        .desktop-nav {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .header-nav a {
+            position: relative;
+            color: var(--text-muted);
+            transition: color 0.2s ease;
+            font-weight: 500;
+        }
+        .header-nav a:hover {
+            color: var(--text-primary);
+        }
+        .header-nav a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--accent-1);
+            transform-origin: bottom right;
+            transition: transform 0.25s ease-out;
+        }
+        .header-nav a:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        /* Search Interaction */
+        #search-container {
+            position: relative;
+        }
+        #search-input {
+            width: 0;
+            padding: 0.5rem 0;
+            border: none;
+            background: transparent;
+            transition: all 0.3s ease-in-out;
+            opacity: 0;
+            border-bottom: 2px solid transparent;
+        }
+        #search-input:focus {
+            outline: none;
+            border-bottom-color: var(--primary);
+        }
+        #search-container.active #search-input {
+            width: 200px;
+            opacity: 1;
+            padding: 0.5rem;
+        }
+        #search-suggestions {
+            position: absolute;
+            top: 110%;
+            right: 0;
+            background-color: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            width: 250px;
+            padding: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: all 0.2s ease-out;
+        }
+        #search-container.active #search-suggestions {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .icon-btn:hover {
+            background-color: var(--surface);
+        }
+        #search-suggestions a:hover {
+            background-color: var(--surface);
+        }
+
+        /* Mobile Nav Drawer */
+        .mobile-nav-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--background);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 999;
+        }
+        .mobile-nav-drawer.is-open {
+            transform: translateX(0);
+        }
+        .mobile-nav-drawer a {
+            display: block;
+            padding: 1rem 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border);
+            transition: background-color 0.2s ease;
+        }
+        .mobile-nav-drawer a:hover {
+            background-color: var(--surface);
+        }
+
+        /* ==============================================
+        GLOBAL FOOTER
+        ==============================================
+        */
+        .global-footer {
+            background-color: var(--surface);
+            border-top: 1px solid var(--border);
+        }
+        .footer-accordion summary {
+            font-weight: 700;
+            cursor: pointer;
+            list-style: none;
+        }
+        .footer-accordion summary::-webkit-details-marker { display: none; }
+        .footer-accordion .footer-accordion-icon {
+            transition: transform 0.3s ease-out;
+        }
+        .footer-accordion[open] summary .footer-accordion-icon {
+            transform: rotate(-180deg);
+        }
+
+        /* YouTube CTA Button Style */
+        .youtube-cta .subscribe-btn:hover {
+          opacity: .9;
+          transform: translateY(-2px);
+          transition: all .2s ease-out;
+        }
+
+        /* ==============================================
+        BACK TO TOP BUTTON
+        ==============================================
+        */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            width: 48px;
+            height: 48px;
+            background-color: var(--primary);
+            color: var(--text-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 30;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .back-to-top:hover {
+            transform: translateY(0) scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- H-1 to H-5: Global Header -->
+    <header id="global-header" class="global-header">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center justify-between">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#" aria-label="Homepage">
+                        <svg width="120" height="32" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="32" height="32" rx="8" fill="var(--primary)"/>
+                            <text x="42" y="22" font-family="Vazirmatn, sans-serif" font-size="16" font-weight="800" fill="var(--text-primary)">YourLogo</text>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation (Centered) -->
+                <nav class="desktop-nav hidden md:block absolute left-1/2 -translate-x-1/2">
+                    <div class="header-nav flex items-baseline space-x-8">
+                        <a href="#">Articles</a>
+                        <a href="#">About</a>
+                        <a href="#">Services</a>
+                        <a href="#">Contact</a>
+                    </div>
+                </nav>
+
+                <!-- Right side icons (Desktop & Mobile) -->
+                <div class="flex items-center">
+                    <div class="flex items-center ml-4 md:ml-6 space-x-2">
+                        <!-- Search Component (Desktop/Tablet only) -->
+                        <div id="search-container" class="hidden md:flex items-center">
+                            <input type="search" id="search-input" placeholder="Search..." style="color: var(--text-primary); border-bottom-color: var(--border);">
+                            <button id="search-toggle-btn" class="icon-btn p-2 rounded-full" aria-label="Toggle search">
+                                <i data-lucide="search" class="search-icon block"></i>
+                                <i data-lucide="x" class="close-icon hidden"></i>
+                            </button>
+                            <div id="search-suggestions">
+                                <p class="text-xs font-bold uppercase tracking-wider p-2" style="color: var(--text-muted);">Top Searches</p>
+                                <a href="#" class="block p-2 text-sm rounded-md">Technical SEO</a>
+                                <a href="#" class="block p-2 text-sm rounded-md">Core Web Vitals</a>
+                                <a href="#" class="block p-2 text-sm rounded-md">JavaScript Frameworks</a>
+                            </div>
+                        </div>
+
+                        <button id="theme-toggle" class="icon-btn p-2 rounded-full" aria-label="Toggle theme">
+                            <i data-lucide="sun" class="block dark:hidden"></i>
+                            <i data-lucide="moon" class="hidden dark:block"></i>
+                        </button>
+                    </div>
+
+                    <!-- Mobile Burger Menu Button -->
+                    <div class="md:hidden ml-2">
+                        <button id="mobile-menu-btn" class="p-2 rounded-md" aria-label="Open main menu" aria-expanded="false">
+                            <i data-lucide="menu" class="block"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer">
+        <div class="flex justify-between items-center p-4 border-b" style="border-color: var(--border);">
+             <a href="#" aria-label="Homepage">
+                <svg width="120" height="32" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="var(--primary)"/>
+                    <text x="42" y="22" font-family="Vazirmatn, sans-serif" font-size="16" font-weight="800" fill="var(--text-primary)">YourLogo</text>
+                </svg>
+            </a>
+            <button id="mobile-menu-close-btn" class="p-2" aria-label="Close main menu">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <!-- Mobile Search Form -->
+        <div class="p-4 border-b" style="border-color: var(--border);">
+             <form class="flex gap-2">
+                <input type="search" placeholder="Search..." class="w-full p-2 rounded-md border" style="background-color: var(--surface); border-color: var(--border);" />
+                <button type="submit" class="p-2 rounded-md" style="background-color: var(--surface); border: 1px solid var(--border);"><i data-lucide="search"></i></button>
+            </form>
+        </div>
+        <nav>
+            <a href="#">Articles</a>
+            <a href="#">About</a>
+            <a href="#">Services</a>
+            <a href="#">Contact</a>
+        </nav>
+    </div>
+
+    <main class="py-10 px-4">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-4xl font-bold mb-4">Page Content</h1>
+            <p class="mb-4">This is placeholder content to demonstrate scrolling. Scroll down to see the sticky header shadow and the back-to-top button appear.</p>
+            <div class="h-screen bg-gray-200 dark:bg-gray-800 rounded-lg"></div>
+            <p>More content at the bottom of the page.</p>
+        </div>
+    </main>
+
+    <!-- F-1 to F-5: Global Footer -->
+    <footer class="global-footer py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- F-1: YouTube Subscribe CTA -->
+            <div class="youtube-cta rounded-lg mb-12 p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6" style="background-color: var(--primary);">
+              <div class="flex items-center gap-3 text-white text-xl font-bold">
+                 <i data-lucide="youtube"></i>
+                 <span>Subscribe to our YouTube Channel</span>
+              </div>
+              <a href="https://www.youtube.com/channel/CHANNEL_ID?sub_confirmation=1" target="_blank" rel="noopener" class="subscribe-btn px-6 py-3 rounded-md font-bold" style="background-color: var(--text-primary); color: var(--background);">
+                 Subscribe
+              </a>
+            </div>
+
+            <!-- F-2: Footer Navigation -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- About Column (spans 2 cols on desktop) -->
+                <div class="md:col-span-2">
+                    <a href="#" aria-label="Homepage" class="mb-4 inline-block">
+                        <svg width="120" height="32" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="32" height="32" rx="8" fill="var(--primary)"/>
+                            <text x="42" y="22" font-family="Vazirmatn, sans-serif" font-size="16" font-weight="800" fill="var(--text-primary)">YourLogo</text>
+                        </svg>
+                    </a>
+                    <p class="text-sm" style="color: var(--text-muted);">A blog about modern web development, SEO, and performance.</p>
+                </div>
+
+                <!-- Navigation Columns -->
+                <div class="md:hidden">
+                    <details class="footer-accordion py-2 border-b" style="border-color: var(--border);">
+                        <summary class="flex justify-between items-center"><span>Categories</span><i data-lucide="chevron-down" class="footer-accordion-icon"></i></summary>
+                        <ul class="mt-4 space-y-2">
+                            <li><a href="#" class="text-sm" style="color: var(--text-muted);">SEO</a></li>
+                            <li><a href="#" class="text-sm" style="color: var(--text-muted);">JavaScript</a></li>
+                        </ul>
+                    </details>
+                    <details class="footer-accordion py-2 border-b" style="border-color: var(--border);">
+                        <summary class="flex justify-between items-center"><span>Company</span><i data-lucide="chevron-down" class="footer-accordion-icon"></i></summary>
+                         <ul class="mt-4 space-y-2">
+                            <li><a href="#" class="text-sm" style="color: var(--text-muted);">About Us</a></li>
+                            <li><a href="#" class="text-sm" style="color: var(--text-muted);">Contact</a></li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="hidden md:block">
+                    <h4 class="font-bold mb-4">Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-sm" style="color: var(--text-muted);">SEO</a></li>
+                        <li><a href="#" class="text-sm" style="color: var(--text-muted);">JavaScript</a></li>
+                        <li><a href="#" class="text-sm" style="color: var(--text-muted);">Performance</a></li>
+                    </ul>
+                </div>
+                <div class="hidden md:block">
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-sm" style="color: var(--text-muted);">About Us</a></li>
+                        <li><a href="#" class="text-sm" style="color: var(--text-muted);">Contact</a></li>
+                        <li><a href="#" class="text-sm" style="color: var(--text-muted);">Resources</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- F-3 to F-5: Bottom Bar -->
+            <div class="mt-12 pt-8 border-t flex flex-col md:flex-row justify-between items-center gap-4" style="border-color: var(--border);">
+                <div class="text-sm text-center md:text-left" style="color: var(--text-muted);">
+                    <span>&copy; 2025 YourSite. All rights reserved.</span>
+                    <a href="#" class="ml-4">Privacy Policy</a>
+                    <a href="#" class="ml-4">Terms of Service</a>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                    <a href="#" aria-label="GitHub"><i data-lucide="github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- UX-1: Back to Top Button -->
+    <a href="#" id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i data-lucide="chevron-up"></i>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            // Theme Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            function applyTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('theme', theme);
+            }
+            themeToggle.addEventListener('click', () => {
+                const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                applyTheme(newTheme);
+            });
+            const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            applyTheme(savedTheme);
+
+            // Mobile Menu
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenuCloseBtn = document.getElementById('mobile-menu-close-btn');
+            const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+            mobileMenuBtn.addEventListener('click', () => mobileNavDrawer.classList.add('is-open'));
+            mobileMenuCloseBtn.addEventListener('click', () => mobileNavDrawer.classList.remove('is-open'));
+
+            // Back to Top Button
+            const backToTopBtn = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 600) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            });
+            backToTopBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Search Interaction
+            const searchContainer = document.getElementById('search-container');
+            const searchToggleBtn = document.getElementById('search-toggle-btn');
+            const searchInput = document.getElementById('search-input');
+            const desktopNav = document.querySelector('.desktop-nav');
+            const searchIcon = searchToggleBtn ? searchToggleBtn.querySelector('.search-icon') : null;
+            const closeIcon = searchToggleBtn ? searchToggleBtn.querySelector('.close-icon') : null;
+
+            function toggleSearch(isActive) {
+                if (searchContainer && searchIcon && closeIcon) {
+                    if (isActive) {
+                        searchContainer.classList.add('active');
+                        searchInput.focus();
+                        searchIcon.classList.add('hidden');
+                        closeIcon.classList.remove('hidden');
+                        if(desktopNav) desktopNav.style.transform = 'translateX(calc(-50% - 110px))'; // Move nav left
+                    } else {
+                        searchContainer.classList.remove('active');
+                        searchIcon.classList.remove('hidden');
+                        closeIcon.classList.add('hidden');
+                        if(desktopNav) desktopNav.style.transform = 'translateX(-50%)'; // Move nav back to center
+                    }
+                }
+            }
+
+            if (searchToggleBtn) {
+                searchToggleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isActive = searchContainer.classList.contains('active');
+                    if (isActive && searchInput.value === '') {
+                        toggleSearch(false);
+                    } else if (!isActive) {
+                        toggleSearch(true);
+                    }
+                });
+            }
+
+            document.addEventListener('click', (e) => {
+                if (searchContainer && !searchContainer.contains(e.target)) {
+                    toggleSearch(false);
+                }
+            });
+
+            // Track YouTube click in analytics
+            const ytBtn = document.querySelector('.subscribe-btn');
+            if (ytBtn) {
+                ytBtn.addEventListener('click', () => {
+                    if (window.gtag) {
+                        gtag('event', 'subscribe_youtube', {
+                            event_category: 'engagement'
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

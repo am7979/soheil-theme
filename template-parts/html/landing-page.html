@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F-07: Landing Page Template</title>
+
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Library: Lucide (STABLE URL) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS for rapid prototyping and utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==============================================
+        COLOR & TYPOGRAPHY SYSTEM
+        ==============================================
+        */
+        :root {
+            --font-sans: 'Vazirmatn', sans-serif;
+            --primary: #FFB800;
+            --accent-1: #FF3C75;
+            --accent-2: #00D6EF;
+            --accent-3: #925CFF;
+            --background: #FFFFFF;
+            --surface: #F8F9FA;
+            --text-primary: #0D1117;
+            --text-muted: #57606a;
+            --border: #d0d7de;
+        }
+
+        [data-theme="dark"] {
+            --background: #161b22;
+            --surface: #21262d;
+            --text-primary: #e6edf3;
+            --text-muted: #848d97;
+            --border: #30363d;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* ==============================================
+        LANDING PAGE BLOCK STYLES
+        ==============================================
+        */
+        .lp-section {
+            padding: 4rem 1rem; /* 64px vertical */
+        }
+        @media (min-width: 768px) {
+            .lp-section {
+                padding: 6rem 1.5rem; /* 96px vertical */
+            }
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            text-align: center;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--text-primary);
+        }
+        .btn-secondary {
+            background-color: var(--accent-1);
+            color: white;
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            background-color: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.5rem;
+        }
+        .faq-item summary {
+            padding: 1rem; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item .faq-icon {
+            transition: transform 0.3s ease-out;
+            flex-shrink: 0;
+        }
+        .faq-item[open] summary .faq-icon {
+            transform: rotate(-180deg);
+        }
+        .faq-item .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s ease-in-out;
+        }
+        .faq-item[open] .faq-answer {
+            grid-template-rows: 1fr;
+        }
+        .faq-answer-content {
+            overflow: hidden;
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+            margin-top: -1px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Block: Hero -->
+    <section class="lp-section text-center bg-cover bg-center text-white" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://placehold.co/1920x1080/161b22/FFFFFF?text=Hero+BG');">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-extrabold">Build Your Next Project Faster</h1>
+            <p class="mt-4 text-lg md:text-xl text-white/80">A versatile, block-based page template that powers all your static and marketing pages with ease.</p>
+            <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#" class="btn btn-primary">Get Started Now</a>
+                <a href="#" class="btn" style="background-color: var(--surface); color: var(--text-primary);">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Block: Features Grid -->
+    <section class="lp-section">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold">Everything You Need</h2>
+                <p class="mt-4 text-lg max-w-2xl mx-auto" style="color: var(--text-muted);">A library of pre-styled blocks to build any page you can imagine.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="text-center p-6">
+                    <i data-lucide="layout-template" class="w-12 h-12 mx-auto mb-4" style="color: var(--accent-1);"></i>
+                    <h3 class="text-xl font-bold">Responsive Blocks</h3>
+                    <p class="mt-2 text-sm" style="color: var(--text-muted);">All components are mobile-first and scale perfectly to any screen size.</p>
+                </div>
+                <div class="text-center p-6">
+                    <i data-lucide="palette" class="w-12 h-12 mx-auto mb-4" style="color: var(--accent-2);"></i>
+                    <h3 class="text-xl font-bold">Themeable</h3>
+                    <p class="mt-2 text-sm" style="color: var(--text-muted);">Easily switch between light and dark modes with a single click.</p>
+                </div>
+                <div class="text-center p-6">
+                    <i data-lucide="zap" class="w-12 h-12 mx-auto mb-4" style="color: var(--accent-3);"></i>
+                    <h3 class="text-xl font-bold">Lightning Fast</h3>
+                    <p class="mt-2 text-sm" style="color: var(--text-muted);">Optimized for performance with lazy-loading and critical CSS.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Block: Image + Text -->
+    <section class="lp-section" style="background-color: var(--surface);">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <img src="https://placehold.co/800x600/FFB800/111111?text=Image" alt="Feature" class="rounded-lg shadow-lg w-full h-auto">
+            </div>
+            <div>
+                <h2 class="text-3xl md:text-4xl font-extrabold">Drag, Drop, and Go Live</h2>
+                <p class="mt-4 text-lg" style="color: var(--text-muted);">Our intuitive block editor allows you to build stunning pages in minutes, not hours. Customize every aspect, from padding and margins to background colors and button styles.</p>
+                <a href="#" class="btn btn-secondary mt-6">Explore Blocks</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Block: Pricing Table -->
+    <section class="lp-section">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold">Simple, Transparent Pricing</h2>
+                <p class="mt-4 text-lg max-w-2xl mx-auto" style="color: var(--text-muted);">Choose the plan that's right for you.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Plan 1 -->
+                <div class="p-8 rounded-lg border" style="border-color: var(--border);">
+                    <h3 class="text-xl font-bold">Starter</h3>
+                    <p class="text-4xl font-extrabold my-4">$29<span class="text-lg font-normal" style="color: var(--text-muted);">/mo</span></p>
+                    <ul class="space-y-2 text-sm" style="color: var(--text-muted);">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> 10 Blocks</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> 1 User</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Basic Support</li>
+                    </ul>
+                    <a href="#" class="btn w-full mt-6" style="border: 1px solid var(--text-primary);">Choose Plan</a>
+                </div>
+                <!-- Plan 2 (Featured) -->
+                <div class="p-8 rounded-lg border-2" style="border-color: var(--primary);">
+                    <h3 class="text-xl font-bold">Pro</h3>
+                    <p class="text-4xl font-extrabold my-4">$99<span class="text-lg font-normal" style="color: var(--text-muted);">/mo</span></p>
+                    <ul class="space-y-2 text-sm" style="color: var(--text-muted);">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Unlimited Blocks</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> 10 Users</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Priority Support</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary w-full mt-6">Choose Plan</a>
+                </div>
+                <!-- Plan 3 -->
+                <div class="p-8 rounded-lg border" style="border-color: var(--border);">
+                    <h3 class="text-xl font-bold">Enterprise</h3>
+                    <p class="text-4xl font-extrabold my-4">Contact Us</p>
+                    <ul class="space-y-2 text-sm" style="color: var(--text-muted);">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Custom Features</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Unlimited Users</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Dedicated Support</li>
+                    </ul>
+                    <a href="#" class="btn w-full mt-6" style="border: 1px solid var(--text-primary);">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Block: CTA Banner -->
+    <section class="lp-section">
+        <div class="max-w-7xl mx-auto p-8 md:p-12 rounded-lg text-center text-white" style="background: linear-gradient(90deg, var(--accent-1), var(--accent-3));">
+            <h2 class="text-3xl md:text-4xl font-extrabold">Ready to Get Started?</h2>
+            <p class="mt-4 text-lg max-w-2xl mx-auto text-white/80">Launch your next landing page in minutes.</p>
+            <a href="#" class="btn mt-8" style="background-color: white; color: var(--text-primary);">Create Your Page</a>
+        </div>
+    </section>
+
+    <!-- Block: Contact Form -->
+    <section class="lp-section" style="background-color: var(--surface);">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold">Get in Touch</h2>
+                <p class="mt-4 text-lg" style="color: var(--text-muted);">Have questions? We'd love to hear from you.</p>
+            </div>
+            <form class="space-y-6">
+                <div>
+                    <label for="name" class="block text-sm font-bold mb-2">Name</label>
+                    <input type="text" id="name" class="w-full p-3 rounded-md border" style="background-color: var(--background); border-color: var(--border);">
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-bold mb-2">Email</label>
+                    <input type="email" id="email" class="w-full p-3 rounded-md border" style="background-color: var(--background); border-color: var(--border);">
+                </div>
+                <div>
+                    <label for="message" class="block text-sm font-bold mb-2">Message</label>
+                    <textarea id="message" rows="4" class="w-full p-3 rounded-md border" style="background-color: var(--background); border-color: var(--border);"></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn btn-secondary">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            // Dummy script to set theme for demo purposes
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO: No Index for 404 pages -->
+    <meta name="robots" content="noindex, follow">
+    <title>F-15: 404 Page Not Found</title>
+
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Library: Lucide (STABLE URL) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS for rapid prototyping and utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==============================================
+        COLOR & TYPOGRAPHY SYSTEM
+        ==============================================
+        */
+        :root {
+            --font-sans: 'Vazirmatn', sans-serif;
+            --primary: #FFB800;
+            --accent-1: #FF3C75;
+            --accent-2: #00D6EF;
+            --accent-3: #925CFF;
+            --background: #FFFFFF;
+            --surface: #F8F9FA;
+            --text-primary: #0D1117;
+            --text-muted: #57606a;
+            --border: #d0d7de;
+        }
+
+        [data-theme="dark"] {
+            --background: #161b22;
+            --surface: #21262d;
+            --text-primary: #e6edf3;
+            --text-muted: #848d97;
+            --border: #30363d;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ==============================================
+        404 PAGE COMPONENTS
+        ==============================================
+        */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            text-align: center;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--text-primary);
+        }
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--border);
+        }
+
+        /* CUSTOM 404 GLITCH ANIMATION */
+        .glitch-wrapper {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        .glitch {
+            font-size: 8rem;
+            font-weight: 800;
+            position: relative;
+            color: var(--text-primary);
+            letter-spacing: 0.1em;
+        }
+        .glitch::before,
+        .glitch::after {
+            content: '404';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--background);
+            overflow: hidden;
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--accent-1);
+            animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--accent-2), 2px 2px var(--accent-1);
+            animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim-1 {
+            0% { clip-path: inset(39% 0 26% 0); }
+            20% { clip-path: inset(43% 0 54% 0); }
+            40% { clip-path: inset(18% 0 25% 0); }
+            60% { clip-path: inset(43% 0 56% 0); }
+            80% { clip-path: inset(2% 0 33% 0); }
+            100% { clip-path: inset(55% 0 2% 0); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { clip-path: inset(81% 0 11% 0); }
+            20% { clip-path: inset(2% 0 49% 0); }
+            40% { clip-path: inset(89% 0 10% 0); }
+            60% { clip-path: inset(48% 0 48% 0); }
+            80% { clip-path: inset(1% 0 86% 0); }
+            100% { clip-path: inset(74% 0 20% 0); }
+        }
+
+        .post-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,.08);
+        }
+        [data-theme="dark"] .post-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,.3);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+        <!-- Custom Animation -->
+        <div class="glitch-wrapper">
+            <div class="glitch" data-text="404">404</div>
+        </div>
+
+        <!-- Message -->
+        <h1 class="text-3xl md:text-5xl font-extrabold">Whoops! Lost Signal?</h1>
+        <p class="mt-4 text-lg max-w-2xl mx-auto" style="color: var(--text-muted);">
+            Looks like this page went on a little adventure and got lost. Don't worry, we can help you find your way back.
+        </p>
+
+        <!-- Search Bar -->
+        <form class="w-full max-w-lg mx-auto mt-8">
+            <div class="relative">
+                <input type="search" id="search-404" placeholder="Try searching for something else..." class="w-full p-4 pl-12 text-lg rounded-full border" style="background-color: var(--surface); border-color: var(--border);" />
+                <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6" style="color: var(--text-muted);"></i>
+            </div>
+        </form>
+
+        <!-- Suggested Posts -->
+        <div class="mt-16">
+            <h2 class="text-2xl font-bold mb-6">Or check out these popular posts:</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
+                <!-- Post 1 -->
+                <a href="#" class="post-card group block">
+                    <img src="https://placehold.co/600x338/FFB800/111111?text=Post+1" alt="Post 1" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold group-hover:text-[color:var(--accent-1)] transition-colors">The Ultimate Guide to SEO</h3>
+                    </div>
+                </a>
+                <!-- Post 2 -->
+                <a href="#" class="post-card group block">
+                    <img src="https://placehold.co/600x338/00D6EF/111111?text=Post+2" alt="Post 2" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold group-hover:text-[color:var(--accent-1)] transition-colors">Core Web Vitals Explained</h3>
+                    </div>
+                </a>
+                <!-- Post 3 -->
+                <a href="#" class="post-card group block">
+                    <img src="https://placehold.co/600x338/FF3C75/FFFFFF?text=Post+3" alt="Post 3" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold group-hover:text-[color:var(--accent-1)] transition-colors">JavaScript Frameworks in 2025</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="mt-12 flex flex-col sm:flex-row justify-center gap-4">
+            <a href="#" class="btn btn-primary">
+                <i data-lucide="home"></i>
+                <span>Go to Homepage</span>
+            </a>
+            <a href="#" class="btn btn-secondary">
+                <i data-lucide="mail"></i>
+                <span>Contact Us</span>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            // Auto-focus on the search bar
+            const searchInput = document.getElementById('search-404');
+            if (searchInput) {
+                searchInput.focus();
+            }
+
+            // Dummy theme setup for demo
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            // Interactive Glitch Effect on Mouse Move
+            const glitchElement = document.querySelector('.glitch');
+            if (glitchElement) {
+                document.addEventListener('mousemove', (e) => {
+                    const { clientX, clientY } = e;
+                    const { innerWidth, innerHeight } = window;
+                    const xOffset = (clientX / innerWidth - 0.5) * 10;
+                    const yOffset = (clientY / innerHeight - 0.5) * 10;
+
+                    glitchElement.style.setProperty('--x-offset', `${xOffset}px`);
+                    glitchElement.style.setProperty('--y-offset', `${yOffset}px`);
+
+                    glitchElement.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

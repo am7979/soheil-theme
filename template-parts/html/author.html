@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F-08: Author Archive Page</title>
+
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Library: Lucide (STABLE URL) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS for rapid prototyping and utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==============================================
+        COLOR & TYPOGRAPHY SYSTEM
+        ==============================================
+        */
+        :root {
+            --font-sans: 'Vazirmatn', sans-serif;
+            --primary: #FFB800;
+            --accent-1: #FF3C75;
+            --accent-2: #00D6EF;
+            --accent-3: #925CFF;
+            --background: #FFFFFF;
+            --surface: #F8F9FA;
+            --text-primary: #0D1117;
+            --text-muted: #57606a;
+            --border: #d0d7de;
+            --author-accent: var(--accent-1); /* Default, can be overridden */
+        }
+
+        [data-theme="dark"] {
+            --background: #161b22;
+            --surface: #21262d;
+            --text-primary: #e6edf3;
+            --text-muted: #848d97;
+            --border: #30363d;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* ==============================================
+        AUTHOR PAGE COMPONENTS
+        ==============================================
+        */
+        .author-hero {
+            background-size: cover;
+            background-position: center;
+        }
+        .author-avatar {
+            border: 4px solid var(--background);
+        }
+
+        .post-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,.08);
+        }
+        [data-theme="dark"] .post-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,.3);
+        }
+        .post-card-title {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .pagination a, .pagination span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .pagination a:hover {
+            background-color: var(--accent-1);
+            color: white;
+            border-color: var(--accent-1);
+        }
+        .pagination .current {
+            background-color: var(--primary);
+            color: var(--text-primary);
+            border-color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* IMPROVED BUTTON STYLE */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem; /* 14px 32px */
+            border-radius: 9999px; /* Pill shape */
+            font-weight: 700;
+            text-align: center;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="max-w-7xl mx-auto">
+        <!-- A-1: Hero Banner -->
+        <section class="author-hero h-48 md:h-64" style="background-image: url('https://placehold.co/1920x400/161b22/FFFFFF?text=Cover+Image');">
+            <!-- This div is just for the background image -->
+        </section>
+
+        <!-- Author Info Section -->
+        <section class="px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto -mt-16 md:-mt-20">
+                <div class="flex flex-col md:flex-row items-center md:items-end gap-4 md:gap-8">
+                    <img src="https://placehold.co/164x164/e6edf3/161b22?text=Avatar" alt="Author Avatar" class="author-avatar w-32 h-32 md:w-40 md:h-40 rounded-full object-cover">
+                    <div class="flex-grow text-center md:text-left">
+                        <h1 class="text-3xl md:text-4xl font-extrabold" style="font-weight: 800;">Alex Doe</h1>
+                        <p class="text-lg" style="color: var(--text-muted);">Tech Educator & YouTuber</p>
+                    </div>
+                    <!-- IMPROVED BUTTON HTML -->
+                    <a href="#" class="btn shrink-0 w-full md:w-auto" style="background-color: var(--author-accent); color: white;">
+                        <i data-lucide="youtube"></i>
+                        <span>Subscribe on YouTube</span>
+                    </a>
+                </div>
+
+                <div class="mt-8 p-6 rounded-lg" style="background-color: var(--surface);">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- A-2 & A-3: Bio & Socials -->
+                        <div class="md:col-span-2">
+                            <h2 class="text-xl font-bold mb-2">About Me</h2>
+                            <p class="text-sm mb-4" style="color: var(--text-muted);">
+                                I'm a full-stack developer and content creator passionate about making complex topics simple. My goal is to help developers level up their skills through high-quality tutorials on YouTube and in-depth articles on this blog. I focus on modern JavaScript, performance optimization, and practical SEO strategies.
+                            </p>
+                            <div class="flex items-center gap-4">
+                                <a href="#" aria-label="Twitter" style="color: var(--text-muted);"><i data-lucide="twitter"></i></a>
+                                <a href="#" aria-label="LinkedIn" style="color: var(--text-muted);"><i data-lucide="linkedin"></i></a>
+                                <a href="#" aria-label="GitHub" style="color: var(--text-muted);"><i data-lucide="github"></i></a>
+                                <a href="#" aria-label="Website" style="color: var(--text-muted);"><i data-lucide="globe"></i></a>
+                            </div>
+                        </div>
+                        <!-- A-4: Metrics -->
+                        <div>
+                             <h2 class="text-xl font-bold mb-2">My Stats</h2>
+                             <div class="space-y-2">
+                                <div class="flex items-center gap-3 text-sm">
+                                    <i data-lucide="file-text" class="w-5 h-5" style="color: var(--author-accent);"></i>
+                                    <div>
+                                        <span class="font-bold">78</span>
+                                        <span style="color: var(--text-muted);">Posts Published</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 text-sm">
+                                    <i data-lucide="eye" class="w-5 h-5" style="color: var(--author-accent);"></i>
+                                    <div>
+                                        <span class="font-bold">1.2M</span>
+                                        <span style="color: var(--text-muted);">Total Views</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 text-sm">
+                                    <i data-lucide="clock" class="w-5 h-5" style="color: var(--author-accent);"></i>
+                                    <div>
+                                        <span class="font-bold">7 min</span>
+                                        <span style="color: var(--text-muted);">Avg. Read Time</span>
+                                    </div>
+                                </div>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- A-5 & A-6: Posts Section -->
+        <section class="px-4 sm:px-6 lg:px-8 py-12">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-3xl font-extrabold mb-8">Articles by Alex</h2>
+
+                <!-- Filter & Sort Bar -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-between items-center mb-8 p-4 rounded-lg" style="background-color: var(--surface); border: 1px solid var(--border);">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="filter"></i>
+                        <span class="font-bold">Filter by Category:</span>
+                        <select class="p-2 rounded-md border" style="background-color: var(--background); border-color: var(--border);">
+                            <option>All Categories</option>
+                            <option>SEO</option>
+                            <option>JavaScript</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-2">
+                         <i data-lucide="arrow-up-down"></i>
+                        <span class="font-bold">Sort by:</span>
+                        <select class="p-2 rounded-md border" style="background-color: var(--background); border-color: var(--border);">
+                            <option>Newest</option>
+                            <option>Most Popular</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Posts Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Post Card 1 -->
+                    <a href="#" class="post-card group block">
+                        <div class="relative">
+                            <img src="https://placehold.co/600x338/FFB800/111111?text=Post+1" alt="Post 1" class="w-full h-auto aspect-[16/9] object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="post-card-title text-xl font-bold mb-2 group-hover:text-[color:var(--accent-1)] transition-colors">The Ultimate Guide to Technical SEO</h3>
+                            <div class="text-xs" style="color: var(--text-muted);">
+                                <span>July 19, 2025 &bull; 8 min read</span>
+                            </div>
+                        </div>
+                    </a>
+                    <!-- Post Card 2 -->
+                    <a href="#" class="post-card group block">
+                        <div class="relative">
+                            <img src="https://placehold.co/600x338/00D6EF/111111?text=Post+2" alt="Post 2" class="w-full h-auto aspect-[16/9] object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="post-card-title text-xl font-bold mb-2 group-hover:text-[color:var(--accent-1)] transition-colors">Understanding Core Web Vitals</h3>
+                             <div class="text-xs" style="color: var(--text-muted);">
+                                <span>July 10, 2025 &bull; 6 min read</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Pagination -->
+                <nav class="pagination flex justify-center gap-2 mt-12" aria-label="Pagination">
+                    <span class="current">1</span>
+                    <a href="#">2</a>
+                    <a href="#">3</a>
+                </nav>
+
+                <!-- A-9: SEO Text Block -->
+                <div class="mt-16 p-8 rounded-lg" style="background-color: var(--surface); border: 1px solid var(--border);">
+                    <h2 class="text-2xl font-bold mb-4">More About Alex Doe</h2>
+                    <div class="prose dark:prose-invert max-w-none" style="color: var(--text-muted);">
+                        <p>This is the optional SEO text block where the author can provide more context about their expertise, the topics they cover, and why readers should follow their work. It's great for long-tail keywords.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            // Dummy script to set theme for demo purposes
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>

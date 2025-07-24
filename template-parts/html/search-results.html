@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F-06: Search Results Page</title>
+
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Library: Lucide (STABLE URL) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS for rapid prototyping and utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==============================================
+        COLOR & TYPOGRAPHY SYSTEM (from F-03)
+        ==============================================
+        */
+        :root {
+            --font-sans: 'Vazirmatn', sans-serif;
+            --primary: #FFB800;
+            --accent-1: #FF3C75;
+            --accent-2: #00D6EF;
+            --accent-3: #925CFF;
+            --background: #FFFFFF;
+            --surface: #F8F9FA;
+            --text-primary: #0D1117;
+            --text-muted: #57606a;
+            --border: #d0d7de;
+        }
+
+        [data-theme="dark"] {
+            --background: #161b22;
+            --surface: #212d;
+            --text-primary: #e6edf3;
+            --text-muted: #848d97;
+            --border: #30363d;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* ==============================================
+        SEARCH RESULTS PAGE COMPONENTS
+        ==============================================
+        */
+        .search-result-item {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .search-result-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,.08);
+        }
+        [data-theme="dark"] .search-result-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,.3);
+        }
+
+        /* Keyword Highlight */
+        .search-result-item mark {
+            background-color: var(--primary);
+            color: var(--text-primary);
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+
+        /* Pagination */
+        .pagination a, .pagination span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .pagination a:hover {
+            background-color: var(--accent-1);
+            color: white;
+            border-color: var(--accent-1);
+        }
+        .pagination .current {
+            background-color: var(--primary);
+            color: var(--text-primary);
+            border-color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Sidebar Widget */
+        .sidebar-widget {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+        }
+
+        /* Sticky Sidebar */
+        @media (min-width: 1024px) {
+            .sidebar-sticky {
+                position: sticky;
+                top: 5rem; /* Adjust based on global header height */
+            }
+        }
+
+        /* Search Suggestions Dropdown */
+        .search-hero-suggestions {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background-color: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: all 0.2s ease-out;
+            z-index: 20;
+        }
+        .search-hero-suggestions.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .search-hero-suggestions a:hover {
+            background-color: var(--surface);
+        }
+
+        /* Mobile Filter Drawer */
+        .filter-drawer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--background);
+            border-top: 1px solid var(--border);
+            transform: translateY(100%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 60;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .filter-drawer.is-open {
+            transform: translateY(0);
+        }
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 55;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal-backdrop.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SR-1: Search Hero Block -->
+    <section class="py-12" style="background-color: var(--surface);">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div aria-live="polite">
+                <h1 class="text-3xl font-bold">
+                    42 results for "<span class="text-[color:var(--accent-1)]">core web vitals</span>"
+                </h1>
+            </div>
+            <form class="w-full mt-6 relative" id="search-hero-form">
+                <div class="relative">
+                    <input type="search" value="core web vitals" id="search-hero-input" class="w-full p-4 pl-12 text-lg rounded-full border" style="background-color: var(--background); border-color: var(--border);" />
+                    <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6" style="color: var(--text-muted);"></i>
+                </div>
+                <!-- Search Suggestions Dropdown -->
+                <div id="search-hero-suggestions" class="search-hero-suggestions">
+                    <p class="text-xs font-bold uppercase tracking-wider p-2 text-left" style="color: var(--text-muted);">Top Searches</p>
+                    <a href="#" class="block p-2 text-sm rounded-md text-left">Technical SEO</a>
+                    <a href="#" class="block p-2 text-sm rounded-md text-left">Core Web Vitals</a>
+                    <a href="#" class="block p-2 text-sm rounded-md text-left">JavaScript Frameworks</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
+
+            <!-- SR-2: Filter Sidebar (Desktop) -->
+            <aside class="hidden lg:block lg:col-span-1">
+                <div class="sidebar-sticky space-y-8">
+                    <div class="sidebar-widget">
+                        <h3 class="text-xl font-bold mb-4">Filter Results</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold mb-2">Category</h4>
+                                <div class="space-y-1">
+                                    <label class="flex items-center"><input type="checkbox" class="mr-2"> SEO</label>
+                                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Performance</label>
+                                    <label class="flex items-center"><input type="checkbox" class="mr-2"> JavaScript</label>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Content Type</h4>
+                                <div class="space-y-1">
+                                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Posts</label>
+                                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Pages</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="lg:col-span-3">
+
+                <!-- SR-3: Sort & Mobile Filter Trigger -->
+                <div class="flex justify-between items-center mb-8">
+                    <button id="filter-drawer-btn" class="lg:hidden flex items-center gap-2 p-2 px-4 rounded-md border" style="background-color: var(--surface); border-color: var(--border);">
+                        <i data-lucide="filter"></i>
+                        <span class="font-bold text-sm">Filters</span>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-sm">Sort by:</span>
+                        <select class="p-2 rounded-md border text-sm" style="background-color: var(--background); border-color: var(--border);">
+                            <option>Best Match</option>
+                            <option>Newest</option>
+                            <option>Oldest</option>
+                            <option>Most Viewed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- SR-4: Results List -->
+                <div class="space-y-6">
+                    <!-- Result Item 1 -->
+                    <a href="#" class="search-result-item block p-6">
+                        <div class="flex gap-6">
+                            <img src="https://placehold.co/96x96/00D6EF/111111?text=" alt="" class="hidden sm:block w-24 h-24 object-cover rounded-md">
+                            <div>
+                                <h2 class="text-xl font-bold mb-1 group-hover:text-[color:var(--accent-1)] transition-colors">Understanding <mark>Core Web Vitals</mark></h2>
+                                <div class="text-xs mb-2" style="color: var(--text-muted);">
+                                    <span>In <span style="color: var(--accent-2);">Performance</span></span> &bull;
+                                    <span>July 10, 2025</span> &bull;
+                                    <span>6 min read</span>
+                                </div>
+                                <p class="text-sm" style="color: var(--text-muted);">
+                                    Learn what LCP, FID, and CLS mean and how to optimize them for a better user experience. Our guide to <mark>core web vitals</mark> breaks it down simply.
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Result Item 2 -->
+                    <a href="#" class="search-result-item block p-6">
+                        <div class="flex gap-6">
+                            <img src="https://placehold.co/96x96/FFB800/111111?text=" alt="" class="hidden sm:block w-24 h-24 object-cover rounded-md">
+                            <div>
+                                <h2 class="text-xl font-bold mb-1 group-hover:text-[color:var(--accent-1)] transition-colors">How Page Speed Affects <mark>Core Web Vitals</mark></h2>
+                                <div class="text-xs mb-2" style="color: var(--text-muted);">
+                                    <span>In <span style="color: var(--accent-2);">SEO</span></span> &bull;
+                                    <span>June 22, 2025</span> &bull;
+                                    <span>9 min read</span>
+                                </div>
+                                <p class="text-sm" style="color: var(--text-muted);">
+                                    Page speed is a critical factor for SEO and user experience. We explore its direct impact on all three <mark>core web vitals</mark> metrics.
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- SR-5: Pagination -->
+                <nav class="pagination flex justify-center gap-2 mt-12" aria-label="Pagination">
+                    <span class="current">1</span>
+                    <a href="#">2</a>
+                    <a href="#">3</a>
+                    <a href="#" aria-label="Next Page">&rsaquo;</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Filter Drawer -->
+    <div id="modal-backdrop" class="modal-backdrop"></div>
+    <div id="filter-drawer" class="filter-drawer p-4">
+        <div class="flex justify-between items-center pb-4 border-b" style="border-color: var(--border);">
+            <h3 class="text-xl font-bold">Filter Results</h3>
+            <button id="filter-drawer-close-btn" class="p-2"><i data-lucide="x"></i></button>
+        </div>
+        <div class="py-4 space-y-6">
+            <div>
+                <h4 class="font-semibold mb-2">Category</h4>
+                <div class="space-y-1">
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> SEO</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Performance</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> JavaScript</label>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-2">Content Type</h4>
+                <div class="space-y-1">
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Posts</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Pages</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            // Dummy script to set theme for demo purposes
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            // Search Suggestions Logic
+            const searchHeroForm = document.getElementById('search-hero-form');
+            const searchHeroInput = document.getElementById('search-hero-input');
+            const searchHeroSuggestions = document.getElementById('search-hero-suggestions');
+
+            if (searchHeroInput && searchHeroSuggestions) {
+                searchHeroInput.addEventListener('focus', () => {
+                    searchHeroSuggestions.classList.add('visible');
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!searchHeroForm.contains(e.target)) {
+                        searchHeroSuggestions.classList.remove('visible');
+                    }
+                });
+            }
+
+            // Mobile Filter Drawer Logic
+            const filterDrawerBtn = document.getElementById('filter-drawer-btn');
+            const filterDrawerCloseBtn = document.getElementById('filter-drawer-close-btn');
+            const filterDrawer = document.getElementById('filter-drawer');
+            const modalBackdrop = document.getElementById('modal-backdrop');
+
+            const toggleDrawer = () => {
+                filterDrawer.classList.toggle('is-open');
+                modalBackdrop.classList.toggle('is-open');
+            };
+
+            if (filterDrawerBtn) filterDrawerBtn.addEventListener('click', toggleDrawer);
+            if (filterDrawerCloseBtn) filterDrawerCloseBtn.addEventListener('click', toggleDrawer);
+            if (modalBackdrop) modalBackdrop.addEventListener('click', toggleDrawer);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F-08: About Us Page</title>
+
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Library: Lucide (STABLE URL) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS for rapid prototyping and utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==============================================
+        COLOR & TYPOGRAPHY SYSTEM
+        ==============================================
+        */
+        :root {
+            --font-sans: 'Vazirmatn', sans-serif;
+            --primary: #FFB800;
+            --accent-1: #FF3C75;
+            --accent-2: #00D6EF;
+            --accent-3: #925CFF;
+            --background: #FFFFFF;
+            --surface: #F8F9FA;
+            --text-primary: #0D1117;
+            --text-muted: #57606a;
+            --border: #d0d7de;
+        }
+
+        [data-theme="dark"] {
+            --background: #161b22;
+            --surface: #21262d;
+            --text-primary: #e6edf3;
+            --text-muted: #848d97;
+            --border: #30363d;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* ==============================================
+        ABOUT US PAGE BLOCK STYLES
+        ==============================================
+        */
+        .lp-section {
+            padding: 4rem 1rem; /* 64px vertical */
+        }
+        @media (min-width: 768px) {
+            .lp-section {
+                padding: 6rem 1.5rem; /* 96px vertical */
+            }
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            text-align: center;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--text-primary);
+        }
+
+        /* Mission Statement Drop Cap */
+        .mission-statement p:first-of-type::first-letter {
+            font-size: 4rem;
+            font-weight: 800;
+            float: left;
+            line-height: 1;
+            margin-right: 0.5rem;
+            color: var(--primary);
+        }
+
+        /* Story Timeline */
+        .timeline-item {
+            position: relative;
+            padding-left: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-left: 2px solid var(--border);
+        }
+        .timeline-item:last-child {
+            border-left: 2px solid transparent;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -9px; /* (16px dot width / 2) + (2px border width) */
+            top: 4px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: var(--accent-2);
+            border: 3px solid var(--background);
+        }
+
+        /* Stats Counter */
+        .stat-counter {
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        /* Media Mentions Marquee */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee {
+            display: flex;
+            animation: marquee 30s linear infinite;
+        }
+        .marquee:hover {
+            animation-play-state: paused;
+        }
+        .marquee-item {
+            flex-shrink: 0;
+            width: 150px;
+            margin: 0 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AB-1: Hero Banner -->
+    <section class="lp-section text-center bg-cover bg-center text-white min-h-[60vh] flex items-center justify-center" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1920x1080/161b22/FFFFFF?text=Our+Team');">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-extrabold">About Us</h1>
+            <p class="mt-4 text-lg md:text-xl text-white/80">We're a passionate team dedicated to making complex topics simple and accessible for everyone.</p>
+        </div>
+    </section>
+
+    <!-- AB-2: Mission Statement -->
+    <section class="lp-section">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold">Our Mission</h2>
+            <div class="mission-statement mt-6 text-lg" style="color: var(--text-muted);">
+                <p>To empower developers and creators by providing high-quality, practical, and engaging educational content. We believe that learning should be an inspiring journey, not a chore. Through our articles and videos, we break down complex concepts into easy-to-understand tutorials that help you build better, faster, and smarter.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AB-3: Story Timeline -->
+    <section class="lp-section" style="background-color: var(--surface);">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold">Our Journey</h2>
+                <p class="mt-4 text-lg" style="color: var(--text-muted);">How we got from a simple idea to a thriving community.</p>
+            </div>
+            <div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="font-bold text-lg">2021 - The Spark</div>
+                    <p class="text-sm" style="color: var(--text-muted);">Our founder, Alex, published the first tutorial on YouTube, driven by a passion for sharing knowledge.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="font-bold text-lg">2022 - First Milestone</div>
+                    <p class="text-sm" style="color: var(--text-muted);">Reached 10,000 subscribers on YouTube and launched this official blog to host in-depth articles.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="font-bold text-lg">2024 - Team Growth</div>
+                    <p class="text-sm" style="color: var(--text-muted);">Expanded the team with Jane, a content strategist, and John, a video editor, to scale up production.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="font-bold text-lg">2025 - Looking Ahead</div>
+                    <p class="text-sm" style="color: var(--text-muted);">Planning to launch our first premium course and expand our content to cover new technologies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AB-5: Stats Counters -->
+    <section class="lp-section">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+                <div>
+                    <div class="stat-counter" data-target="100000">0</div>
+                    <div class="text-lg font-bold" style="color: var(--text-muted);">Subscribers</div>
+                </div>
+                <div>
+                    <div class="stat-counter" data-target="250">0</div>
+                    <div class="text-lg font-bold" style="color: var(--text-muted);">Videos Published</div>
+                </div>
+                <div>
+                    <div class="stat-counter" data-target="150">0</div>
+                    <div class="text-lg font-bold" style="color: var(--text-muted);">Articles Written</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AB-6: Team Profiles -->
+    <section class="lp-section" style="background-color: var(--surface);">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold">Meet the Team</h2>
+                <p class="mt-4 text-lg max-w-2xl mx-auto" style="color: var(--text-muted);">The people behind the content.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Team Member 1 -->
+                <div class="text-center">
+                    <img src="https://placehold.co/256x256/e6edf3/161b22?text=Alex" alt="Alex Doe" class="w-40 h-40 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-bold">Alex Doe</h3>
+                    <p class="font-semibold" style="color: var(--primary);">Founder & Creator</p>
+                    <p class="text-sm mt-2" style="color: var(--text-muted);">The visionary who started it all. Alex leads content creation and technical strategy.</p>
+                </div>
+                <!-- Team Member 2 -->
+                <div class="text-center">
+                    <img src="https://placehold.co/256x256/e6edf3/161b22?text=Jane" alt="Jane Smith" class="w-40 h-40 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-bold">Jane Smith</h3>
+                    <p class="font-semibold" style="color: var(--primary);">Content Strategist</p>
+                    <p class="text-sm mt-2" style="color: var(--text-muted);">Jane ensures every piece of content is valuable, well-researched, and easy to understand.</p>
+                </div>
+                <!-- Team Member 3 -->
+                <div class="text-center">
+                    <img src="https://placehold.co/256x256/e6edf3/161b22?text=John" alt="John Appleseed" class="w-40 h-40 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-bold">John Appleseed</h3>
+                    <p class="font-semibold" style="color: var(--primary);">Video Producer</p>
+                    <p class="text-sm mt-2" style="color: var(--text-muted);">The magic behind our videos. John handles editing, motion graphics, and production.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AB-7: Media Mentions -->
+    <section class="lp-section">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-2xl font-bold mb-8" style="color: var(--text-muted);">As Featured In</h2>
+            <div class="relative w-full overflow-hidden">
+                <div class="marquee">
+                    <div class="marquee-item"><img src="https://placehold.co/120x40/d0d7de/57606a?text=Logo+1" alt="Company 1"></div>
+                    <div class="marquee-item"><img src="https://placehold.co/120x40/d0d7de/57606a?text=Logo+2" alt="Company 2"></div>
+                    <div class="marquee-item"><img src="https://placehold.co/120x40/d0d7de/57606a?text=Logo+3" alt="Company 3"></div>
+                    <div class="marquee-item"><img src="https://placehold.co/120x40/d0d7de/57606a?text=Logo+4" alt="Company 4"></div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="marquee-item"><img src="https://placehold.co/120x40/d0d7de/57606a?text=Logo+1" alt="Company 1"></div>
+                    <div class="marquee-item"><img src="https://placehold.co/120x40/d0d7de/57606a?text=Logo+2" alt="Company 2"></div>
+                    <div class="marquee-item"><img src="https://placehold.co/120x40/d0d7de/57606a?text=Logo+3" alt="Company 3"></div>
+                    <div class="marquee-item"><img src="https://placehold.co/120x40/d0d7de/57606a?text=Logo+4" alt="Company 4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AB-8: Call-to-Action Banner -->
+    <section class="lp-section">
+        <div class="max-w-7xl mx-auto p-8 md:p-12 rounded-lg text-center text-white" style="background: linear-gradient(90deg, var(--accent-1), var(--accent-3));">
+            <h2 class="text-3xl md:text-4xl font-extrabold">Join Our Community</h2>
+            <p class="mt-4 text-lg max-w-2xl mx-auto text-white/80">Subscribe to our YouTube channel and never miss a tutorial.</p>
+            <a href="#" class="btn mt-8" style="background-color: white; color: var(--text-primary);">Subscribe on YouTube</a>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            // Dummy script to set theme for demo purposes
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            // Stats Counter Animation
+            const counters = document.querySelectorAll('.stat-counter');
+            const speed = 200; // The lower the slower
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const updateCount = () => {
+                            const target = +counter.getAttribute('data-target');
+                            const count = +counter.innerText;
+                            const inc = target / speed;
+
+                            if (count < target) {
+                                counter.innerText = Math.ceil(count + inc);
+                                setTimeout(updateCount, 1);
+                            } else {
+                                counter.innerText = target.toLocaleString();
+                            }
+                        };
+                        updateCount();
+                        observer.unobserve(counter); // Animate only once
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => {
+                observer.observe(counter);
+            });
+        });
+    </script>
+</body>
+</html>

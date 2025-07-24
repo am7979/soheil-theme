@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F-10: FAQ Page</title>
+
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Library: Lucide (STABLE URL) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS for rapid prototyping and utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==============================================
+        COLOR & TYPOGRAPHY SYSTEM
+        ==============================================
+        */
+        :root {
+            --font-sans: 'Vazirmatn', sans-serif;
+            --primary: #FFB800;
+            --accent-1: #FF3C75;
+            --accent-2: #00D6EF;
+            --accent-3: #925CFF;
+            --background: #FFFFFF;
+            --surface: #F8F9FA;
+            --text-primary: #0D1117;
+            --text-muted: #57606a;
+            --border: #d0d7de;
+        }
+
+        [data-theme="dark"] {
+            --background: #161b22;
+            --surface: #21262d;
+            --text-primary: #e6edf3;
+            --text-muted: #848d97;
+            --border: #30363d;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* ==============================================
+        FAQ PAGE COMPONENTS
+        ==============================================
+        */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            text-align: center;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--text-primary);
+        }
+
+        /* Category Tabs */
+        .faq-tabs button {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            border: 1px solid var(--border);
+            background-color: var(--surface);
+            transition: all 0.2s ease;
+        }
+        .faq-tabs button.active {
+            background-color: var(--primary);
+            color: var(--text-primary);
+            border-color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* FAQ Accordion - IMPROVED ANIMATION */
+        .faq-item {
+            background-color: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.5rem;
+        }
+        .faq-item summary {
+            padding: 1rem; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item .faq-icon {
+            transition: transform 0.3s ease-out;
+            flex-shrink: 0;
+        }
+        .faq-item[open] summary .faq-icon {
+            transform: rotate(-180deg);
+        }
+        .faq-item .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s ease-in-out;
+        }
+        .faq-item[open] .faq-answer {
+            grid-template-rows: 1fr;
+        }
+        .faq-answer-content {
+            overflow: hidden;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Q-1: Hero Title -->
+    <section class="py-20 md:py-32 text-center" style="background-color: var(--surface);">
+        <div class="max-w-3xl mx-auto px-4">
+            <h1 class="text-4xl md:text-5xl font-extrabold">Frequently Asked Questions</h1>
+            <p class="mt-4 text-lg md:text-xl" style="color: var(--text-muted);">Have a question? We're here to help.</p>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Q-3: Dynamic Search -->
+            <div class="mb-8">
+                <div class="relative">
+                    <input type="search" id="faq-search" placeholder="Search questions..." class="w-full p-4 pl-12 text-lg rounded-full border" style="background-color: var(--surface); border-color: var(--border);" />
+                    <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6" style="color: var(--text-muted);"></i>
+                </div>
+            </div>
+
+            <!-- Q-4: Category Tabs -->
+            <div class="faq-tabs flex flex-wrap justify-center gap-2 mb-12">
+                <button data-category="all" class="active">All</button>
+                <button data-category="general">General</button>
+                <button data-category="technical">Technical</button>
+                <button data-category="billing">Billing</button>
+            </div>
+
+            <!-- Q-2: Accordion List -->
+            <div id="faq-list" class="space-y-4">
+                <details class="faq-item" data-category="general">
+                    <summary>
+                        <span>What is this platform about?</span>
+                        <i data-lucide="chevron-down" class="faq-icon"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>This is a theme designed for content creators, focusing on SEO, performance, and a great reading experience. It provides various templates like this FAQ page to build a comprehensive website.</p>
+                        </div>
+                    </div>
+                </details>
+                <details class="faq-item" data-category="technical">
+                    <summary>
+                        <span>What technologies are used?</span>
+                        <i data-lucide="chevron-down" class="faq-icon"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>The front-end is built with modern HTML, CSS (using Tailwind CSS for utility classes), and vanilla JavaScript for interactivity. It's designed to be a lightweight and fast WordPress theme.</p>
+                        </div>
+                    </div>
+                </details>
+                <details class="faq-item" data-category="billing">
+                    <summary>
+                        <span>Is there a free version?</span>
+                        <i data-lucide="chevron-down" class="faq-icon"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Currently, this is a premium theme. We may consider a free version with limited features in the future. Please subscribe to our newsletter for updates!</p>
+                        </div>
+                    </div>
+                </details>
+                <details class="faq-item" data-category="general">
+                    <summary>
+                        <span>How do I get support?</span>
+                        <i data-lucide="chevron-down" class="faq-icon"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>You can reach out to us via the contact page for any questions or support requests. We typically respond within 24 business hours.</p>
+                        </div>
+                    </div>
+                </details>
+                 <div class="faq-item hidden" id="no-results-message">
+                    <div class="p-8 text-center" style="color: var(--text-muted);">
+                        <i data-lucide="search-x" class="w-12 h-12 mx-auto mb-4"></i>
+                        <p class="font-bold">No questions found matching your search.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q-5: Contact CTA -->
+            <div class="mt-16 text-center p-8 rounded-lg" style="background-color: var(--surface);">
+                <h3 class="text-2xl font-bold">Still have a question?</h3>
+                <p class="mt-2" style="color: var(--text-muted);">If you can't find the answer you're looking for, please don't hesitate to reach out.</p>
+                <a href="#" class="btn btn-primary mt-6">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            // Dummy script to set theme for demo purposes
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            // FAQ Filtering Logic
+            const searchInput = document.getElementById('faq-search');
+            const tabs = document.querySelectorAll('.faq-tabs button');
+            const faqItems = document.querySelectorAll('#faq-list .faq-item:not(#no-results-message)');
+            const noResultsMessage = document.getElementById('no-results-message');
+            let currentCategory = 'all';
+
+            function filterFAQs() {
+                const searchTerm = searchInput.value.toLowerCase();
+                let hasVisibleItems = false;
+
+                faqItems.forEach(item => {
+                    const question = item.querySelector('summary span').textContent.toLowerCase();
+                    const answer = item.querySelector('.faq-answer-content p').textContent.toLowerCase();
+                    const category = item.getAttribute('data-category');
+
+                    const matchesCategory = currentCategory === 'all' || category === currentCategory;
+                    const matchesSearch = question.includes(searchTerm) || answer.includes(searchTerm);
+
+                    if (matchesCategory && matchesSearch) {
+                        item.style.display = 'block';
+                        hasVisibleItems = true;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                noResultsMessage.style.display = hasVisibleItems ? 'none' : 'block';
+            }
+
+            searchInput.addEventListener('input', () => {
+                // Debounce search input
+                setTimeout(filterFAQs, 150);
+            });
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    currentCategory = tab.getAttribute('data-category');
+                    filterFAQs();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

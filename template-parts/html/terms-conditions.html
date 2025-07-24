@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F-12: Terms & Conditions Page</title>
+
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Library: Lucide (STABLE URL) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS for rapid prototyping and utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==============================================
+        COLOR & TYPOGRAPHY SYSTEM
+        ==============================================
+        */
+        :root {
+            --font-sans: 'Vazirmatn', sans-serif;
+            --primary: #FFB800;
+            --accent-1: #FF3C75;
+            --accent-2: #00D6EF;
+            --accent-3: #925CFF;
+            --background: #FFFFFF;
+            --surface: #F8F9FA;
+            --text-primary: #0D1117;
+            --text-muted: #57606a;
+            --border: #d0d7de;
+        }
+
+        [data-theme="dark"] {
+            --background: #161b22;
+            --surface: #21262d;
+            --text-primary: #e6edf3;
+            --text-muted: #848d97;
+            --border: #30363d;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* ==============================================
+        TERMS & CONDITIONS PAGE COMPONENTS
+        ==============================================
+        */
+        .content-section h2 {
+            font-size: 1.875rem; /* text-3xl */
+            font-weight: 800;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            padding-top: 4rem; /* Offset for sticky header */
+            margin-top: -4rem; /* Negative margin to compensate */
+        }
+        .content-section p, .content-section ul {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+        .content-section ul {
+            list-style-position: inside;
+            list-style-type: disc;
+        }
+        .content-section a {
+            color: var(--accent-1);
+            text-decoration: underline;
+        }
+
+        /* Table of Contents */
+        .toc-sidebar {
+            position: sticky;
+            top: 5rem; /* Adjust based on global header height */
+        }
+        .toc-sidebar a {
+            display: block;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: background-color 0.2s, color 0.2s;
+            border-left: 2px solid transparent;
+        }
+        .toc-sidebar a:hover {
+            background-color: var(--surface);
+            color: var(--text-primary);
+        }
+        .toc-sidebar a.active {
+            color: var(--primary);
+            font-weight: 700;
+            border-left-color: var(--primary);
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                font-size: 12pt;
+                color: #000;
+                background-color: #fff;
+            }
+            .no-print {
+                display: none;
+            }
+            .content-section h2 {
+                padding-top: 0;
+                margin-top: 2rem;
+                page-break-before: auto;
+                page-break-after: avoid;
+            }
+            a {
+                color: #000 !important;
+                text-decoration: underline;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Title -->
+    <section class="py-20 md:py-24 text-center no-print" style="background-color: var(--surface);">
+        <div class="max-w-3xl mx-auto px-4">
+            <h1 class="text-4xl md:text-5xl font-extrabold">Terms & Conditions</h1>
+            <p class="mt-4 text-lg" style="color: var(--text-muted);">Effective Date: July 23, 2025</p>
+        </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
+
+            <!-- TOC Sidebar (Desktop) / Dropdown (Mobile) -->
+            <aside class="lg:col-span-1">
+                <!-- Mobile Dropdown -->
+                <div class="lg:hidden mb-8 no-print">
+                    <details class="border rounded-lg" style="border-color: var(--border);">
+                        <summary class="p-4 font-bold flex justify-between items-center cursor-pointer">
+                            <span>On this page</span>
+                            <i data-lucide="chevron-down"></i>
+                        </summary>
+                        <nav class="p-4 border-t" style="border-color: var(--border);">
+                            <a href="#accounts" class="block py-1">User Accounts</a>
+                            <a href="#content" class="block py-1">Content Ownership</a>
+                            <a href="#termination" class="block py-1">Termination</a>
+                            <a href="#liability" class="block py-1">Limitation of Liability</a>
+                            <a href="#governing-law" class="block py-1">Governing Law</a>
+                        </nav>
+                    </details>
+                </div>
+                <!-- Desktop Sidebar -->
+                <div class="hidden lg:block toc-sidebar no-print">
+                    <h3 class="font-bold mb-3">On this page</h3>
+                    <nav id="toc-nav">
+                        <a href="#accounts">1. User Accounts</a>
+                        <a href="#content">2. Content Ownership</a>
+                        <a href="#termination">3. Termination</a>
+                        <a href="#liability">4. Limitation of Liability</a>
+                        <a href="#governing-law">5. Governing Law</a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="lg:col-span-3">
+                <div class="content-section" id="accounts">
+                    <h2>1. User Accounts</h2>
+                    <p>When you create an account with us, you must provide us information that is accurate, complete, and current at all times. Failure to do so constitutes a breach of the Terms, which may result in immediate termination of your account on our Service.</p>
+                    <p>You are responsible for safeguarding the password that you use to access the Service and for any activities or actions under your password, whether your password is with our Service or a third-party service.</p>
+                </div>
+                <div class="content-section" id="content">
+                    <h2>2. Content Ownership</h2>
+                    <p>Our Service allows you to post, link, store, share and otherwise make available certain information, text, graphics, videos, or other material ("Content"). You are responsible for the Content that you post to the Service, including its legality, reliability, and appropriateness.</p>
+                </div>
+                <div class="content-section" id="termination">
+                    <h2>3. Termination</h2>
+                    <p>We may terminate or suspend your account immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms. Upon termination, your right to use the Service will immediately cease.</p>
+                </div>
+                <div class="content-section" id="liability">
+                    <h2>4. Limitation of Liability</h2>
+                    <p>In no event shall [YourSite Name], nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the Service.</p>
+                </div>
+                <div class="content-section" id="governing-law">
+                    <h2>5. Governing Law</h2>
+                    <p>These Terms shall be governed and construed in accordance with the laws of the jurisdiction in which [Your Company Name] is established, without regard to its conflict of law provisions.</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            // Dummy script to set theme for demo purposes
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            // TOC Scroll Spy
+            const tocLinks = document.querySelectorAll('#toc-nav a');
+            const headings = Array.from(tocLinks).map(link => {
+                const href = link.getAttribute('href');
+                return href ? document.querySelector(href) : null;
+            }).filter(Boolean);
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    const id = entry.target.getAttribute('id');
+                    const correspondingLink = document.querySelector(`#toc-nav a[href="#${id}"]`);
+                    if (correspondingLink) {
+                        if (entry.isIntersecting) {
+                            tocLinks.forEach(link => link.classList.remove('active'));
+                            correspondingLink.classList.add('active');
+                        }
+                    }
+                });
+            }, { rootMargin: "-20% 0px -80% 0px" });
+
+            headings.forEach(heading => {
+                if (heading) {
+                    observer.observe(heading);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

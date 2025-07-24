@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F-11: Privacy Policy Page</title>
+
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Library: Lucide (STABLE URL) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS for rapid prototyping and utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==============================================
+        COLOR & TYPOGRAPHY SYSTEM
+        ==============================================
+        */
+        :root {
+            --font-sans: 'Vazirmatn', sans-serif;
+            --primary: #FFB800;
+            --accent-1: #FF3C75;
+            --accent-2: #00D6EF;
+            --accent-3: #925CFF;
+            --background: #FFFFFF;
+            --surface: #F8F9FA;
+            --text-primary: #0D1117;
+            --text-muted: #57606a;
+            --border: #d0d7de;
+        }
+
+        [data-theme="dark"] {
+            --background: #161b22;
+            --surface: #21262d;
+            --text-primary: #e6edf3;
+            --text-muted: #848d97;
+            --border: #30363d;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* ==============================================
+        PRIVACY POLICY PAGE COMPONENTS
+        ==============================================
+        */
+        .content-section h2 {
+            font-size: 1.875rem; /* text-3xl */
+            font-weight: 800;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            padding-top: 4rem; /* Offset for sticky header */
+            margin-top: -4rem; /* Negative margin to compensate */
+        }
+        .content-section p, .content-section ul {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+        .content-section ul {
+            list-style-position: inside;
+            list-style-type: disc;
+        }
+        .content-section a {
+            color: var(--accent-1);
+            text-decoration: underline;
+        }
+
+        /* Table of Contents */
+        .toc-sidebar {
+            position: sticky;
+            top: 5rem; /* Adjust based on global header height */
+        }
+        .toc-sidebar a {
+            display: block;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: background-color 0.2s, color 0.2s;
+            border-left: 2px solid transparent;
+        }
+        .toc-sidebar a:hover {
+            background-color: var(--surface);
+            color: var(--text-primary);
+        }
+        .toc-sidebar a.active {
+            color: var(--primary);
+            font-weight: 700;
+            border-left-color: var(--primary);
+        }
+
+        /* GDPR Banner */
+        .gdpr-banner {
+            position: fixed;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0,0,0,.1);
+            z-index: 50;
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        }
+        .gdpr-banner.hidden {
+            opacity: 0;
+            transform: translateY(100%);
+            pointer-events: none;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                font-size: 12pt;
+                color: #000;
+                background-color: #fff;
+            }
+            .no-print {
+                display: none;
+            }
+            .content-section h2 {
+                padding-top: 0;
+                margin-top: 2rem;
+                page-break-before: auto;
+                page-break-after: avoid;
+            }
+            a {
+                color: #000 !important;
+                text-decoration: underline;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Title -->
+    <section class="py-20 md:py-24 text-center no-print" style="background-color: var(--surface);">
+        <div class="max-w-3xl mx-auto px-4">
+            <h1 class="text-4xl md:text-5xl font-extrabold">Privacy Policy</h1>
+            <p class="mt-4 text-lg" style="color: var(--text-muted);">Last updated: July 23, 2025</p>
+        </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
+
+            <!-- TOC Sidebar (Desktop) / Dropdown (Mobile) -->
+            <aside class="lg:col-span-1">
+                <!-- Mobile Dropdown -->
+                <div class="lg:hidden mb-8 no-print">
+                    <details class="border rounded-lg" style="border-color: var(--border);">
+                        <summary class="p-4 font-bold flex justify-between items-center cursor-pointer">
+                            <span>On this page</span>
+                            <i data-lucide="chevron-down"></i>
+                        </summary>
+                        <nav class="p-4 border-t" style="border-color: var(--border);">
+                            <a href="#introduction" class="block py-1">Introduction</a>
+                            <a href="#information-we-collect" class="block py-1">Information We Collect</a>
+                            <a href="#how-we-use-information" class="block py-1">How We Use Information</a>
+                            <a href="#cookies" class="block py-1">Cookies</a>
+                            <a href="#your-rights" class="block py-1">Your Rights</a>
+                            <a href="#contact-us" class="block py-1">Contact Us</a>
+                        </nav>
+                    </details>
+                </div>
+                <!-- Desktop Sidebar -->
+                <div class="hidden lg:block toc-sidebar no-print">
+                    <h3 class="font-bold mb-3">On this page</h3>
+                    <nav id="toc-nav">
+                        <a href="#introduction">Introduction</a>
+                        <a href="#information-we-collect">Information We Collect</a>
+                        <a href="#how-we-use-information">How We Use Information</a>
+                        <a href="#cookies">Cookies</a>
+                        <a href="#your-rights">Your Rights</a>
+                        <a href="#contact-us">Contact Us</a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="lg:col-span-3">
+                <div class="content-section" id="introduction">
+                    <h2>1. Introduction</h2>
+                    <p>Welcome to [YourSite Name]. We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about our policy, or our practices with regards to your personal information, please contact us at [contact@yoursite.com].</p>
+                    <p>When you visit our website and use our services, you trust us with your personal information. We take your privacy very seriously. In this privacy notice, we describe our privacy policy. We seek to explain to you in the clearest way possible what information we collect, how we use it and what rights you have in relation to it.</p>
+                </div>
+                <div class="content-section" id="information-we-collect">
+                    <h2>2. Information We Collect</h2>
+                    <p>We collect personal information that you voluntarily provide to us when you register on the website, express an interest in obtaining information about us or our products and services, when you participate in activities on the website or otherwise when you contact us.</p>
+                    <p>The personal information that we collect depends on the context of your interactions with us and the website, the choices you make and the products and features you use. The personal information we collect may include the following:</p>
+                    <ul>
+                        <li>Names</li>
+                        <li>Email addresses</li>
+                        <li>Usernames and passwords</li>
+                        <li>Contact preferences</li>
+                    </ul>
+                </div>
+                <div class="content-section" id="how-we-use-information">
+                    <h2>3. How We Use Your Information</h2>
+                    <p>We use personal information collected via our website for a variety of business purposes described below. We process your personal information for these purposes in reliance on our legitimate business interests, in order to enter into or perform a contract with you, with your consent, and/or for compliance with our legal obligations.</p>
+                </div>
+                <div class="content-section" id="cookies">
+                    <h2>4. Cookies and Similar Technologies</h2>
+                    <p>We may use cookies and similar tracking technologies (like web beacons and pixels) to access or store information. Specific information about how we use such technologies and how you can refuse certain cookies is set out in our Cookie Policy.</p>
+                </div>
+                <div class="content-section" id="your-rights">
+                    <h2>5. Your Privacy Rights</h2>
+                    <p>In some regions (like the European Economic Area), you have rights that allow you greater access to and control over your personal information. You may review, change, or terminate your account at any time.</p>
+                </div>
+                <div class="content-section" id="contact-us">
+                    <h2>6. Contact Us</h2>
+                    <p>If you have questions or comments about this policy, you may email us at [contact@yoursite.com] or by post to:</p>
+                    <p>[Your Company Name]<br>[Your Address]<br>[City, State, Zip Code]</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- GDPR/CCPA Banner -->
+    <div id="gdpr-banner" class="gdpr-banner p-4 rounded-lg max-w-lg no-print">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <p class="text-sm flex-grow" style="color: var(--text-muted);">We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies. <a href="#" class="underline">Learn more</a>.</p>
+            <button id="gdpr-accept" class="bg-[color:var(--primary)] text-[color:var(--text-primary)] font-bold py-2 px-4 rounded-full text-sm shrink-0">Accept</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            // Dummy script to set theme for demo purposes
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            // TOC Scroll Spy
+            const tocLinks = document.querySelectorAll('#toc-nav a');
+            const headings = Array.from(tocLinks).map(link => {
+                const href = link.getAttribute('href');
+                return href ? document.querySelector(href) : null;
+            }).filter(Boolean);
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    const id = entry.target.getAttribute('id');
+                    const correspondingLink = document.querySelector(`#toc-nav a[href="#${id}"]`);
+                    if (correspondingLink) {
+                        if (entry.isIntersecting) {
+                            tocLinks.forEach(link => link.classList.remove('active'));
+                            correspondingLink.classList.add('active');
+                        }
+                    }
+                });
+            }, { rootMargin: "-20% 0px -80% 0px" });
+
+            headings.forEach(heading => {
+                if (heading) {
+                    observer.observe(heading);
+                }
+            });
+
+            // GDPR Banner
+            const gdprBanner = document.getElementById('gdpr-banner');
+            const gdprAcceptBtn = document.getElementById('gdpr-accept');
+
+            if (localStorage.getItem('gdpr-accepted') !== 'true') {
+                gdprBanner.classList.remove('hidden');
+            } else {
+                 gdprBanner.classList.add('hidden');
+            }
+
+            gdprAcceptBtn.addEventListener('click', () => {
+                gdprBanner.classList.add('hidden');
+                localStorage.setItem('gdpr-accepted', 'true');
+            });
+        });
+    </script>
+</body>
+</html>

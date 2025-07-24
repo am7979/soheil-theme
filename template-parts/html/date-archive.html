@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F-14: Date Archive Page</title>
+
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Library: Lucide (STABLE URL) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS for rapid prototyping and utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==============================================
+        COLOR & TYPOGRAPHY SYSTEM
+        ==============================================
+        */
+        :root {
+            --font-sans: 'Vazirmatn', sans-serif;
+            --primary: #FFB800;
+            --accent-1: #FF3C75;
+            --accent-2: #00D6EF;
+            --accent-3: #925CFF;
+            --background: #FFFFFF;
+            --surface: #F8F9FA;
+            --text-primary: #0D1117;
+            --text-muted: #57606a;
+            --border: #d0d7de;
+        }
+
+        [data-theme="dark"] {
+            --background: #161b22;
+            --surface: #21262d;
+            --text-primary: #e6edf3;
+            --text-muted: #848d97;
+            --border: #30363d;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* ==============================================
+        DATE ARCHIVE PAGE COMPONENTS
+        ==============================================
+        */
+        .post-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,.08);
+        }
+        [data-theme="dark"] .post-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,.3);
+        }
+        .post-card-title {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Pagination */
+        .pagination a, .pagination span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .pagination a:hover {
+            background-color: var(--accent-1);
+            color: white;
+            border-color: var(--accent-1);
+        }
+        .pagination .current {
+            background-color: var(--primary);
+            color: var(--text-primary);
+            border-color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Calendar Widget */
+        .calendar-widget {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+        }
+        .calendar-widget .year-selector a.active {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .calendar-widget .month-grid a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+        .calendar-widget .month-grid a:hover {
+            background-color: var(--background);
+        }
+        .calendar-widget .month-grid a.active {
+            background-color: var(--primary);
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        /* Calendar Type Switcher - FIXED */
+        .calendar-switcher {
+            display: flex;
+            flex-wrap: wrap; /* Allow buttons to wrap */
+            gap: 4px; /* Add a small gap */
+            background-color: var(--background);
+            border-radius: 8px;
+            padding: 4px;
+            border: 1px solid var(--border);
+        }
+        .calendar-switcher button {
+            flex-grow: 1; /* Allow buttons to grow and fill space */
+            padding: 0.5rem;
+            border-radius: 6px;
+            border: none;
+            background-color: transparent;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .calendar-switcher button.active {
+            background-color: var(--primary);
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        /* Sticky Sidebar */
+        @media (min-width: 1024px) {
+            .sidebar-sticky {
+                position: sticky;
+                top: 5rem; /* Adjust based on global header height */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Title -->
+    <section class="py-20 md:py-24 text-center" style="background-color: var(--surface);">
+        <div class="max-w-3xl mx-auto px-4">
+            <h1 class="text-4xl md:text-5xl font-extrabold">Posts from July 2025</h1>
+            <p class="mt-4 text-lg" style="color: var(--text-muted);">An archive of all articles published this month.</p>
+        </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
+
+            <!-- Calendar Sidebar -->
+            <aside class="lg:col-span-1">
+                <div class="sidebar-sticky space-y-8">
+                    <div class="calendar-widget">
+                        <h3 class="text-xl font-bold mb-4">Browse by Date</h3>
+
+                        <!-- Calendar Type Switcher -->
+                        <div class="mb-6">
+                             <label class="font-semibold text-sm mb-2 block">Calendar Type</label>
+                             <div class="calendar-switcher" id="calendar-switcher">
+                                <button data-calendar="gregory" class="active">Gregorian</button>
+                                <button data-calendar="persian">Persian</button>
+                                <button data-calendar="islamic-umalqura">Islamic</button>
+                             </div>
+                        </div>
+
+                        <!-- Year Selector -->
+                        <div>
+                            <label for="year-select" class="font-semibold text-sm">Year</label>
+                            <select id="year-select" class="w-full p-2 mt-1 rounded-md border" style="background-color: var(--background); border-color: var(--border);">
+                                <option>2025</option>
+                                <option>2024</option>
+                                <option>2023</option>
+                            </select>
+                        </div>
+                        <!-- Month Grid -->
+                        <div class="mt-6">
+                            <h4 class="font-semibold text-sm mb-2">Month</h4>
+                            <div id="month-grid" class="month-grid grid grid-cols-3 gap-1 text-sm">
+                                <!-- Months will be dynamically inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="lg:col-span-3">
+
+                <!-- Posts List -->
+                <div class="space-y-8">
+                    <!-- Post Card 1 -->
+                    <a href="#" class="post-card group block">
+                        <div class="flex flex-col sm:flex-row">
+                            <img src="https://placehold.co/600x338/FFB800/111111?text=Post+1" alt="Post 1" class="w-full sm:w-1/3 h-auto object-cover">
+                            <div class="p-6 flex-1">
+                                <h2 class="post-card-title text-xl font-bold mb-2 group-hover:text-[color:var(--accent-1)] transition-colors">The Ultimate Guide to Technical SEO in 2025</h2>
+                                <p class="text-sm mb-4" style="color: var(--text-muted);">
+                                    Published on July 23, 2025 by Jane Doe. A deep dive into crawlability, indexing, schema...
+                                </p>
+                                <div class="text-xs" style="color: var(--text-muted);">
+                                    <span>In <span style="color: var(--accent-2);">SEO</span> &bull; 8 min read</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <!-- Post Card 2 -->
+                    <a href="#" class="post-card group block">
+                         <div class="flex flex-col sm:flex-row">
+                            <img src="https://placehold.co/600x338/00D6EF/111111?text=Post+2" alt="Post 2" class="w-full sm:w-1/3 h-auto object-cover">
+                            <div class="p-6 flex-1">
+                                <h2 class="post-card-title text-xl font-bold mb-2 group-hover:text-[color:var(--accent-1)] transition-colors">Understanding Core Web Vitals</h2>
+                                <p class="text-sm mb-4" style="color: var(--text-muted);">
+                                    Published on July 10, 2025 by John Smith. Learn what LCP, FID, and CLS mean...
+                                </p>
+                                <div class="text-xs" style="color: var(--text-muted);">
+                                    <span>In <span style="color: var(--accent-2);">Performance</span> &bull; 6 min read</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Pagination -->
+                <nav class="pagination flex justify-center gap-2 mt-12" aria-label="Pagination">
+                    <span class="current">1</span>
+                    <a href="#">2</a>
+                    <a href="#" aria-label="Next Page">&rsaquo;</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            // Dummy script to set theme for demo purposes
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            // Calendar Switcher Logic
+            const switcher = document.getElementById('calendar-switcher');
+            const monthGrid = document.getElementById('month-grid');
+            const today = new Date();
+
+            function renderCalendar(calendarType) {
+                const locale = calendarType === 'persian' ? 'fa-IR' : 'en-US';
+                const options = { month: 'short', calendar: calendarType };
+
+                monthGrid.innerHTML = ''; // Clear previous months
+
+                for (let i = 0; i < 12; i++) {
+                    const date = new Date(today.getFullYear(), i, 15); // Use mid-month to avoid timezone issues
+                    let monthName = new Intl.DateTimeFormat(locale, options).format(date);
+                    // A small fix for some Intl implementations that might add extra chars
+                    monthName = monthName.replace(/[^a-zA-Z\u0600-\u06FF]/g, '');
+
+
+                    const link = document.createElement('a');
+                    link.href = '#';
+                    link.textContent = monthName;
+
+                    // Highlight current month for the demo
+                    if (i === today.getMonth() && calendarType === 'gregory') {
+                        link.classList.add('active');
+                    }
+
+                    monthGrid.appendChild(link);
+                }
+            }
+
+            switcher.addEventListener('click', (e) => {
+                if (e.target.tagName === 'BUTTON') {
+                    // Update active button style
+                    switcher.querySelectorAll('button').forEach(btn => btn.classList.remove('active'));
+                    e.target.classList.add('active');
+
+                    const calendar = e.target.dataset.calendar;
+                    renderCalendar(calendar);
+                }
+            });
+
+            // Initial render
+            renderCalendar('gregory');
+        });
+    </script>
+</body>
+</html>

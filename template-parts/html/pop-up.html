@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F-17: Newsletter Subscribe Popup</title>
+
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Library: Lucide (STABLE URL) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS for rapid prototyping and utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==============================================
+        COLOR & TYPOGRAPHY SYSTEM
+        ==============================================
+        */
+        :root {
+            --font-sans: 'Vazirmatn', sans-serif;
+            --primary: #FFB800;
+            --accent-1: #FF3C75;
+            --accent-2: #00D6EF;
+            --accent-3: #925CFF;
+            --background: #FFFFFF;
+            --surface: #F8F9FA;
+            --text-primary: #0D1117;
+            --text-muted: #57606a;
+            --border: #d0d7de;
+        }
+
+        [data-theme="dark"] {
+            --background: #161b22;
+            --surface: #21262d;
+            --text-primary: #e6edf3;
+            --text-muted: #848d97;
+            --border: #30363d;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* ==============================================
+        NEWSLETTER POPUP COMPONENTS
+        ==============================================
+        */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .popup-overlay.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .popup-modal {
+            background-color: var(--background);
+            border-radius: 1rem;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow: hidden;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.3s ease-in-out;
+        }
+        .popup-overlay.visible .popup-modal {
+            transform: scale(1);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            text-align: center;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--text-primary);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="h-screen">
+
+    <div class="p-8">
+        <h1 class="text-3xl font-bold">Scroll down or move mouse out to trigger popup</h1>
+        <div class="h-[200vh] border-l-2 border-dashed mt-4"></div>
+    </div>
+
+    <!-- F-17: Newsletter Subscribe Popup -->
+    <div id="newsletter-popup" class="popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+        <div class="popup-modal grid grid-cols-1 md:grid-cols-2">
+            <!-- Close Button -->
+            <button id="popup-close-btn" class="absolute top-4 right-4 p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700" aria-label="Close popup">
+                <i data-lucide="x"></i>
+            </button>
+
+            <!-- Illustration -->
+            <div class="hidden md:block bg-cover bg-center" style="background-image: url('https://placehold.co/400x500/161b22/FFFFFF?text=Illustration');">
+            </div>
+
+            <!-- Content -->
+            <div class="p-8 md:p-12 flex flex-col justify-center text-center md:text-left">
+                <div id="popup-form-content">
+                    <i data-lucide="mail-check" class="w-12 h-12 mx-auto md:mx-0 mb-4" style="color: var(--primary);"></i>
+                    <h2 id="popup-title" class="text-3xl font-extrabold">Join Our Newsletter</h2>
+                    <p class="mt-2" style="color: var(--text-muted);">Get the latest articles, tutorials, and resources delivered straight to your inbox. No spam, ever.</p>
+
+                    <form id="popup-form" class="mt-6 space-y-4">
+                        <input type="email" id="popup-email" placeholder="your@email.com" required class="w-full p-3 rounded-md border" style="background-color: var(--surface); border-color: var(--border);">
+                        <div class="flex items-start text-left">
+                            <input type="checkbox" id="popup-consent" required class="mt-1 mr-2">
+                            <label for="popup-consent" class="text-xs" style="color: var(--text-muted);">I agree to receive emails and understand I can unsubscribe at any time.</label>
+                        </div>
+                        <button type="submit" id="popup-submit-btn" class="btn btn-primary w-full" disabled>Subscribe</button>
+                    </form>
+                </div>
+
+                <!-- Success State -->
+                <div id="popup-success-content" class="hidden text-center">
+                    <i data-lucide="party-popper" class="w-16 h-16 mx-auto mb-4" style="color: var(--primary);"></i>
+                    <h2 class="text-3xl font-extrabold">You're In!</h2>
+                    <p class="mt-2" style="color: var(--text-muted);">Thanks for subscribing. Check your inbox for a confirmation email.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            // Dummy script to set theme for demo purposes
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            // Newsletter Popup Logic
+            const popup = document.getElementById('newsletter-popup');
+            const closeBtn = document.getElementById('popup-close-btn');
+            const form = document.getElementById('popup-form');
+            const submitBtn = document.getElementById('popup-submit-btn');
+            const requiredFields = form.querySelectorAll('[required]');
+            const formContent = document.getElementById('popup-form-content');
+            const successContent = document.getElementById('popup-success-content');
+
+            const showPopup = () => {
+                const lastShown = localStorage.getItem('popupLastSeen');
+                const fourteenDays = 14 * 24 * 60 * 60 * 1000;
+                if (!lastShown || (Date.now() - lastShown > fourteenDays)) {
+                    popup.classList.add('visible');
+                }
+            };
+
+            const hidePopup = () => {
+                popup.classList.remove('visible');
+                localStorage.setItem('popupLastSeen', Date.now());
+            };
+
+            // Trigger Rules
+            let hasTriggered = false;
+            const triggerPopup = () => {
+                if (!hasTriggered) {
+                    showPopup();
+                    hasTriggered = true;
+                }
+            };
+
+            // 1. Exit Intent (Desktop)
+            document.addEventListener('mouseout', (e) => {
+                if (e.toElement === null && e.relatedTarget === null) {
+                    triggerPopup();
+                }
+            });
+
+            // 2. Scroll-based (Mobile)
+            window.addEventListener('scroll', () => {
+                const scrollPercent = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+                if (scrollPercent > 50) {
+                    triggerPopup();
+                }
+            });
+
+            // Event Listeners
+            closeBtn.addEventListener('click', hidePopup);
+            popup.addEventListener('click', (e) => {
+                if (e.target === popup) {
+                    hidePopup();
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && popup.classList.contains('visible')) {
+                    hidePopup();
+                }
+            });
+
+            // Form Validation
+            function validateForm() {
+                let allValid = true;
+                requiredFields.forEach(field => {
+                    if (field.type === 'checkbox') {
+                        if (!field.checked) allValid = false;
+                    } else {
+                        if (field.value.trim() === '' || !field.checkValidity()) allValid = false;
+                    }
+                });
+                submitBtn.disabled = !allValid;
+            }
+            requiredFields.forEach(field => field.addEventListener('input', validateForm));
+
+            // Form Submission
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // Simulate submission
+                submitBtn.innerText = 'Subscribing...';
+                setTimeout(() => {
+                    formContent.style.display = 'none';
+                    successContent.style.display = 'block';
+                    localStorage.setItem('popupLastSeen', Date.now()); // Prevent showing again after subscribing
+                    setTimeout(hidePopup, 3000); // Auto-close after 3 seconds
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>
