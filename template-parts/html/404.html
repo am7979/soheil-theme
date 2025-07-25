@@ -19,47 +19,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
-        /* ==============================================
-        COLOR & TYPOGRAPHY SYSTEM
-        ==============================================
-        */
-        :root {
-            --font-sans: 'Vazirmatn', sans-serif;
-            --primary: #FFB800;
-            --accent-1: #FF3C75;
-            --accent-2: #00D6EF;
-            --accent-3: #925CFF;
-            --background: #FFFFFF;
-            --surface: #F8F9FA;
-            --text-primary: #0D1117;
-            --text-muted: #57606a;
-            --border: #d0d7de;
-        }
-
-        [data-theme="dark"] {
-            --background: #161b22;
-            --surface: #21262d;
-            --text-primary: #e6edf3;
-            --text-muted: #848d97;
-            --border: #30363d;
-        }
 
         body {
-            font-family: var(--font-sans);
-            background-color: var(--background);
-            color: var(--text-primary);
-            transition: background-color 0.3s ease, color 0.3s ease;
-            overflow-x: hidden;
             display: flex;
             min-height: 100vh;
             align-items: center;
             justify-content: center;
         }
 
-        /* ==============================================
-        404 PAGE COMPONENTS
-        ==============================================
-        */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -77,7 +44,6 @@
         }
         .btn-primary {
             background-color: var(--primary);
-            color: var(--text-primary);
         }
         .btn-secondary {
             background-color: transparent;
@@ -93,7 +59,6 @@
             font-size: 8rem;
             font-weight: 800;
             position: relative;
-            color: var(--text-primary);
             letter-spacing: 0.1em;
         }
         .glitch::before,
