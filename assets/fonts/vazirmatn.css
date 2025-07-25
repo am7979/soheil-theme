@@ -1,0 +1,34 @@
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('Vazirmatn-Bold.eot');
+    src: url('Vazirmatn-Bold.eot?#iefix') format('embedded-opentype'),
+        url('Vazirmatn-Bold.woff2') format('woff2'),
+        url('Vazirmatn-Bold.woff') format('woff'),
+        url('Vazirmatn-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+
+    /* ↓↓↓ تنظیم متریک‌های عمودی فونت ↓↓↓ */
+    ascent-override: 90%;
+    descent-override: 10%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('Vazirmatn-Regular.eot');
+    src: url('Vazirmatn-Regular.eot?#iefix') format('embedded-opentype'),
+        url('Vazirmatn-Regular.woff2') format('woff2'),
+        url('Vazirmatn-Regular.woff') format('woff'),
+        url('Vazirmatn-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+
+    /* ↓↓↓ تنظیم متریک‌های عمودی فونت ↓↓↓ */
+    ascent-override: 90%;
+    descent-override: 10%;
+    line-gap-override: 0%;
+}
+
