@@ -10,3 +10,7 @@ modifying existing ones, follow these rules:
 3. Keep this `AGENTS.md` up to date whenever the development workflow or theme
    structure changes. The README references this file.
 4. Prefer simple, readable PHP without heavy dependencies.
+5. Use `pages-checklist.md` to track the status of converting HTML layouts under
+   `template-parts/html/` into WordPress templates. Update it as pages are
+   implemented and remember to refresh translations when new strings are
+   introduced.
