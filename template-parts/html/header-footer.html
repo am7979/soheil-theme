@@ -234,6 +234,21 @@
         .back-to-top:hover {
             transform: translateY(0) scale(1.1);
         }
+
+        /* Form Inputs */
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+            background-color: var(--background);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-1);
+            box-shadow: 0 0 0 3px rgba(255, 60, 117, 0.2);
+        }
     </style>
 </head>
 <body>
@@ -267,7 +282,7 @@
                     <div class="flex items-center ml-4 md:ml-6 space-x-2">
                         <!-- Search Component (Desktop/Tablet only) -->
                         <div id="search-container" class="hidden md:flex items-center">
-                            <input type="search" id="search-input" placeholder="Search..." style="color: var(--text-primary); border-bottom-color: var(--border);">
+                            <input type="search" id="search-input" placeholder="Search..." class="form-input" style="color: var(--text-primary); border-bottom-color: var(--border);">
                             <button id="search-toggle-btn" class="icon-btn p-2 rounded-full" aria-label="Toggle search">
                                 <i data-lucide="search" class="search-icon block"></i>
                                 <i data-lucide="x" class="close-icon hidden"></i>
@@ -313,7 +328,7 @@
         <!-- Mobile Search Form -->
         <div class="p-4 border-b" style="border-color: var(--border);">
              <form class="flex gap-2">
-                <input type="search" placeholder="Search..." class="w-full p-2 rounded-md border" style="background-color: var(--surface); border-color: var(--border);" />
+                <input type="search" placeholder="Search..." class="form-input w-full p-2 rounded-md" style="background-color: var(--surface);" />
                 <button type="submit" class="p-2 rounded-md" style="background-color: var(--surface); border: 1px solid var(--border);"><i data-lucide="search"></i></button>
             </form>
         </div>

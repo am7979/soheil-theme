@@ -111,6 +111,21 @@
             opacity: 0.5;
             cursor: not-allowed;
         }
+
+        /* Form Inputs */
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+            background-color: var(--background);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-1);
+            box-shadow: 0 0 0 3px rgba(255, 60, 117, 0.2);
+        }
     </style>
 </head>
 <body class="h-screen">
@@ -140,7 +155,7 @@
                     <p class="mt-2" style="color: var(--text-muted);">Get the latest articles, tutorials, and resources delivered straight to your inbox. No spam, ever.</p>
 
                     <form id="popup-form" class="mt-6 space-y-4">
-                        <input type="email" id="popup-email" placeholder="your@email.com" required class="w-full p-3 rounded-md border" style="background-color: var(--surface); border-color: var(--border);">
+                        <input type="email" id="popup-email" placeholder="your@email.com" required class="form-input w-full p-3 rounded-md" style="background-color: var(--surface);">
                         <div class="flex items-start text-left">
                             <input type="checkbox" id="popup-consent" required class="mt-1 mr-2">
                             <label for="popup-consent" class="text-xs" style="color: var(--text-muted);">I agree to receive emails and understand I can unsubscribe at any time.</label>

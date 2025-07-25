@@ -175,6 +175,21 @@
             opacity: 1;
             pointer-events: auto;
         }
+
+        /* Form Inputs */
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+            background-color: var(--background);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-1);
+            box-shadow: 0 0 0 3px rgba(255, 60, 117, 0.2);
+        }
     </style>
 </head>
 <body>
@@ -189,7 +204,7 @@
             </div>
             <form class="w-full mt-6 relative" id="search-hero-form">
                 <div class="relative">
-                    <input type="search" value="core web vitals" id="search-hero-input" class="w-full p-4 pl-12 text-lg rounded-full border" style="background-color: var(--background); border-color: var(--border);" />
+                    <input type="search" value="core web vitals" id="search-hero-input" class="form-input w-full p-4 pl-12 text-lg rounded-full" style="background-color: var(--background);" />
                     <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6" style="color: var(--text-muted);"></i>
                 </div>
                 <!-- Search Suggestions Dropdown -->
