@@ -32,3 +32,11 @@ languages/       Translation files (.po and .pot only)
 
 This theme is a placeholder and does not contain production ready styles or
 scripts. Feel free to expand it to meet your needs.
+
+## Page development
+
+All new pages should be created as PHP templates using the markup found under
+`template-parts/html/`. Place any associated styles into `style.css` rather than
+separate files. Elementor may be used only as a fallback when a design cannot be
+implemented with PHP templates alone. See `AGENTS.md` for detailed workflow
+guidelines.

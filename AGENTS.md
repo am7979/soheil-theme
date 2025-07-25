@@ -16,12 +16,14 @@ modifying existing ones, follow these rules:
    introduced.
 
 6. When converting static HTML layouts:
-   - Translate each file to a PHP template.
+   - Translate each file to a PHP template located under `template-parts/html/`.
    - Move all styles into `style.css`, reusing existing rules where possible and merging duplicates.
-   - Confirm the PHP version matches the original design before creating or modifying Elementor widgets.
+   - Build the page using PHP templates by default. Only fall back to Elementor widgets if the design cannot be reproduced in PHP.
+   - Confirm the PHP implementation matches the original design before creating or modifying any Elementor widgets.
 
 7. When implementing page designs provided as raw HTML:
-   - Use the markup solely as a visual guide. Start with a blank Elementor page and rebuild it using theme widgets.
+   - Use the HTML file as a guide and create a matching PHP template in the theme first.
+   - Resort to a blank Elementor page only when necessary and rebuild the design using theme widgets.
    - Create any needed widgets first, using the theme's default colours and styling.
    - Reproduce the design entirely through these widgets instead of custom HTML snippets.
    - Provide light and dark mode styles for every page.
