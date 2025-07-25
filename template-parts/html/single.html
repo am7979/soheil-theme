@@ -23,48 +23,11 @@
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
-        /* ==============================================
-        IMPROVED COLOR & TYPOGRAPHY SYSTEM
-        ==============================================
-        */
-        :root {
-            --font-sans: 'Vazirmatn', sans-serif;
-            /* Primary Brand Colors */
-            --primary: #FFB800;
-            --accent-1: #FF3C75;
-            --accent-2: #00D6EF;
-            --accent-3: #925CFF;
-
-            /* Light Theme Neutrals (WCAG AA Compliant) */
-            --background: #FFFFFF;
-            --surface: #F8F9FA;
-            --text-primary: #0D1117; /* Darker for better contrast */
-            --text-muted: #57606a;   /* Softer muted color */
-            --border: #d0d7de;       /* Softer border */
-        }
-
-        [data-theme="dark"] {
-            /* Dark Theme Neutrals (WCAG AA Compliant & Less Harsh) */
-            --background: #161b22; /* Not pure black, easier on the eyes */
-            --surface: #21262d;    /* Lighter surface for cards */
-            --text-primary: #e6edf3; /* Off-white */
-            --text-muted: #848d97;   /* Muted gray */
-            --border: #30363d;       /* Clear but not harsh border */
-        }
 
         body {
-            font-family: var(--font-sans);
-            background-color: var(--background);
-            color: var(--text-primary);
             line-height: 1.8;
-            transition: background-color 0.3s ease, color 0.3s ease;
-            overflow-x: hidden; /* Prevent horizontal scroll */
         }
 
-        /* ==============================================
-        CORE LAYOUT & COMPONENTS
-        ==============================================
-        */
         #reading-progress-bar {
             position: fixed; top: 0; left: 0; height: 4px; background-color: var(--primary); width: 0%; z-index: 100; transition: width 0.1s linear;
         }
@@ -142,7 +105,6 @@
             bottom: 110%;
             left: 50%;
             transform: translateX(-50%);
-            background-color: var(--text-primary);
             color: var(--background);
             padding: 0.25rem 0.75rem;
             border-radius: 6px;
@@ -198,7 +160,6 @@
             }
             .desktop-toc a:hover {
                 background-color: var(--surface);
-                color: var(--text-primary);
             }
             .desktop-toc a.active {
                 color: var(--primary);
