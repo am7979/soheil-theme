@@ -74,3 +74,14 @@ function soheil_language_attributes( $output ) {
     return sprintf( 'lang="%s" dir="%s"', esc_attr( $language ), esc_attr( $dir ) );
 }
 add_filter( 'language_attributes', 'soheil_language_attributes' );
+
+/**
+ * Enqueue theme stylesheet.
+ */
+function soheil_enqueue_assets() {
+    $handle = 'soheil-style';
+    $src    = get_stylesheet_uri();
+    wp_register_style( $handle, $src, array(), null );
+    wp_enqueue_style( $handle );
+}
+add_action( 'wp_enqueue_scripts', 'soheil_enqueue_assets' );
