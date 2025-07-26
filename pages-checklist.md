@@ -19,10 +19,10 @@ Additionally, whenever new text is added during this process, update the transla
   - [x] WordPress template or auto-generated page
   - [x] Styles merged into `style.css`
   - [x] Fallback HTML and `template-parts/json/about.json`
-- **amp.html**
-  - [ ] WordPress template or auto-generated page
-  - [ ] Styles merged into `style.css`
-  - [ ] Fallback HTML and `template-parts/json/amp.json`
+ - **amp.html**
+   - [x] WordPress template or auto-generated page
+   - [x] Styles merged into `style.css`
+   - [x] Fallback HTML and `template-parts/json/amp.json`
 - **author.html**
   - [ ] WordPress template or auto-generated page
   - [ ] Styles merged into `style.css`

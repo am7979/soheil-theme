@@ -131,3 +131,34 @@ function soheil_create_about_page() {
     }
 }
 add_action( 'after_switch_theme', 'soheil_create_about_page' );
+
+/**
+ * Register AMP endpoint and template handling.
+ */
+function soheil_add_amp_endpoint() {
+    add_rewrite_endpoint( 'amp', EP_PERMALINK );
+}
+add_action( 'init', 'soheil_add_amp_endpoint' );
+
+function soheil_amp_query_vars( $vars ) {
+    $vars[] = 'amp';
+    return $vars;
+}
+add_filter( 'query_vars', 'soheil_amp_query_vars' );
+
+function soheil_amp_template( $template ) {
+    if ( get_query_var( 'amp' ) && is_single() ) {
+        $amp = locate_template( 'single-amp.php' );
+        if ( $amp ) {
+            return $amp;
+        }
+    }
+    return $template;
+}
+add_filter( 'template_include', 'soheil_amp_template' );
+
+function soheil_flush_rewrites() {
+    soheil_add_amp_endpoint();
+    flush_rewrite_rules();
+}
+add_action( 'after_switch_theme', 'soheil_flush_rewrites' );
