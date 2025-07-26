@@ -140,3 +140,73 @@ msgstr ""
 #: template-parts/content-none.php:4
 msgid "It seems we can\\x26rsquo;t find what you\\x26rsquo;re looking for."
 msgstr ""
+msgid "2025 - Looking Ahead"
+msgstr ""
+
+#: page-about.php:42
+msgid "Planning to launch our first premium course and expand our content to cover new technologies."
+msgstr ""
+
+#: page-about.php:48
+msgid "Subscribers"
+msgstr ""
+
+#: page-about.php:53
+msgid "Videos Published"
+msgstr ""
+
+#: page-about.php:58
+msgid "Articles Written"
+msgstr ""
+
+#: page-about.php:65
+msgid "Meet the Team"
+msgstr ""
+
+#: page-about.php:66
+msgid "The people behind the content."
+msgstr ""
+
+#: page-about.php:71
+msgid "Founder & Creator"
+msgstr ""
+
+#: page-about.php:72
+msgid "The visionary who started it all. Alex leads content creation and technical strategy."
+msgstr ""
+
+#: page-about.php:78
+msgid "Content Strategist"
+msgstr ""
+
+#: page-about.php:79
+msgid "Jane ensures every piece of content is valuable, well-researched, and easy to understand."
+msgstr ""
+
+#: page-about.php:85
+msgid "Video Producer"
+msgstr ""
+
+#: page-about.php:86
+msgid "The magic behind our videos. John handles editing, motion graphics, and production."
+msgstr ""
+
+#: page-about.php:92
+msgid "As Featured In"
+msgstr ""
+
+#: page-about.php:101
+msgid "Join Our Community"
+msgstr ""
+
+#: page-about.php:102
+msgid "Subscribe to our YouTube channel and never miss a tutorial."
+msgstr ""
+
+#: page-about.php:103
+msgid "Subscribe on YouTube"
+msgstr ""
+
+#: functions.php:102
+msgid "About"
+msgstr ""

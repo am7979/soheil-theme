@@ -295,3 +295,58 @@ Text Domain: soheil
     box-shadow: 0 4px 12px rgba(0,0,0,.3);
 }
 
+.lp-section {
+    padding: 4rem 1rem;
+}
+@media (min-width: 768px) {
+    .lp-section {
+        padding: 6rem 1.5rem;
+    }
+}
+.mission-statement p:first-of-type::first-letter {
+    font-size: 4rem;
+    font-weight: 800;
+    float: left;
+    line-height: 1;
+    margin-right: 0.5rem;
+    color: var(--primary);
+}
+.timeline-item {
+    position: relative;
+    padding-left: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-left: 2px solid var(--border);
+}
+.timeline-item:last-child {
+    border-left: 2px solid transparent;
+}
+.timeline-dot {
+    position: absolute;
+    left: -9px;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: var(--accent-2);
+    border: 3px solid var(--background);
+}
+.stat-counter {
+    font-size: 3rem;
+    font-weight: 800;
+}
+@keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+}
+.marquee {
+    display: flex;
+    animation: marquee 30s linear infinite;
+}
+.marquee:hover {
+    animation-play-state: paused;
+}
+.marquee-item {
+    flex-shrink: 0;
+    width: 150px;
+    margin: 0 2rem;
+}
