@@ -1,25 +1,83 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Copyright (C) 2025 EsteemDev
+# This file is distributed under the same license as the Soheil theme.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-26 07:36+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Project-Id-Version: Soheil 0.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/soheil-theme\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2025-07-26T07:41:44+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: soheil\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Soheil"
+msgstr ""
+
+#. Theme URI of the theme
+#. Author URI of the theme
+#: style.css
+msgid "https://esteemdev.ir/"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Placeholder theme for Soheil. This theme is bilingual (English and Persian). Users can select the active language from the theme customizer. YouTube channel: https://youtube.com/@esteem_fa"
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "EsteemDev"
+msgstr ""
+
+#: 404.php:8
+msgid "Whoops! Lost Signal?"
+msgstr ""
+
+#: 404.php:10
+msgid "Looks like this page went on a little adventure and got lost. Don't worry, we can help you find your way back."
+msgstr ""
+
+#: 404.php:16
+msgid "Or check out these popular posts:"
+msgstr ""
+
+#: 404.php:42
+msgid "Go to Homepage"
+msgstr ""
+
+#: 404.php:46
+msgid "Contact Us"
+msgstr ""
 
 #: comments.php:12
 #, php-format
 msgid "One comment on \"%1$s\""
+msgstr ""
+
+#: comments.php:14
+#, php-format
+msgctxt "comments title"
+msgid "%1$s comment on \"%2$s\""
+msgid_plural "%1$s comments on \"%2$s\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: footer.php:6
+msgid "Subscribe to our YouTube Channel"
+msgstr ""
+
+#: footer.php:9
+msgid "Subscribe"
+msgstr ""
+
+#: footer.php:29
+msgid "Back to top"
 msgstr ""
 
 #: functions.php:21
@@ -42,12 +100,9 @@ msgstr ""
 msgid "Footer Widget Area"
 msgstr ""
 
-#: 404.php:4
-msgid "Oops! That page can\\x26rsquo;t be found."
-msgstr ""
-
-#: 404.php:5
-msgid "It looks like nothing was found at this location."
+#: header.php:34
+msgctxt "placeholder"
+msgid "Search..."
 msgstr ""
 
 #: header.php:35
@@ -66,27 +121,25 @@ msgstr ""
 msgid "Close main menu"
 msgstr ""
 
+#: search.php:6
+#, php-format
+msgid "Search Results for: %s"
+msgstr ""
+
+#: searchform.php:3
+msgctxt "label"
+msgid "Search for:"
+msgstr ""
+
+#: searchform.php:4
+msgctxt "placeholder"
+msgid "Try searching for something else..."
+msgstr ""
+
 #: template-parts/content-none.php:2
 msgid "Nothing Found"
 msgstr ""
 
 #: template-parts/content-none.php:4
 msgid "It seems we can\\x26rsquo;t find what you\\x26rsquo;re looking for."
-msgstr ""
-
-#: footer.php:6
-msgid "Subscribe to our YouTube Channel"
-msgstr ""
-
-#: footer.php:9
-msgid "Subscribe"
-msgstr ""
-
-#: footer.php:29
-msgid "Back to top"
-msgstr ""
-
-#: search.php:6
-#, php-format
-msgid "Search Results for: %s"
 msgstr ""
