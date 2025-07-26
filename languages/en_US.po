@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Soheil 0.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/soheil-theme\n"
-"POT-Creation-Date: 2025-07-26T09:19:01+00:00\n"
+"POT-Creation-Date: 2025-07-26T09:51:33+00:00\n"
 "Language: en_US\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
@@ -340,6 +340,51 @@ msgstr ""
 #: searchform.php:4
 msgctxt "placeholder"
 msgid "Try searching for something else..."
+msgstr ""
+
+#: home.php:10
+msgid "Blog"
+msgstr ""
+
+#: home.php:13
+msgid "From the Blog"
+msgstr ""
+
+#: home.php:15
+msgid "The latest articles, guides, and resources on modern web development, SEO, and performance."
+msgstr ""
+
+#: home.php:19
+msgid "Filter by:"
+msgstr ""
+
+
+#: home.php:45
+msgid "By %1$s • %2$s"
+msgstr ""
+
+#: home.php:60
+msgid "More About Our Blog"
+msgstr ""
+
+#: home.php:62
+msgid "This is where you can add custom, SEO-rich content to provide more context for the blog index or category archive page. This text block helps establish topical authority and can answer common questions related to the category."
+msgstr ""
+
+#: home.php:63
+msgid "You can include headings, lists, and even FAQ blocks here to capture long-tail keywords and provide additional value to users who scroll to the bottom of the page."
+msgstr ""
+
+#: home.php:67
+msgid "Ad"
+msgstr ""
+
+#: home.php:72
+msgid "Categories"
+msgstr ""
+
+#: home.php:77
+msgid "Popular Posts"
 msgstr ""
 
 #: single-amp.php:34
