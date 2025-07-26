@@ -439,3 +439,39 @@ Text Domain: soheil
         font-size: 0.9rem;
         color: #57606a;
     }
+.author-hero {
+    background-size: cover;
+    background-position: center;
+}
+.author-avatar {
+    border: 4px solid var(--background);
+}
+.post-card-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.pagination a,
+.pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    transition: background-color 0.2s, color 0.2s;
+}
+.pagination a:hover {
+    background-color: var(--accent-1);
+    color: #fff;
+    border-color: var(--accent-1);
+}
+.pagination .current {
+    background-color: var(--primary);
+    color: var(--text-primary);
+    border-color: var(--primary);
+    font-weight: 700;
+}

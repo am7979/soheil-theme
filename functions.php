@@ -162,3 +162,10 @@ function soheil_flush_rewrites() {
     flush_rewrite_rules();
 }
 add_action( 'after_switch_theme', 'soheil_flush_rewrites' );
+
+function soheil_reading_time() {
+    $content = get_post_field( 'post_content', get_the_ID() );
+    $word_count = str_word_count( wp_strip_all_tags( $content ) );
+    $minutes = ceil( $word_count / 200 );
+    return sprintf( _n( '%s min read', '%s mins read', $minutes, 'soheil' ), $minutes );
+}
