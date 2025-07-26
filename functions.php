@@ -16,6 +16,11 @@ function soheil_setup() {
     add_theme_support( 'post-thumbnails' );
     add_theme_support( 'automatic-feed-links' );
     add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption' ) );
+
+    register_nav_menus( array(
+        'primary' => __( 'Primary Menu', 'soheil' ),
+        'footer'  => __( 'Footer Menu', 'soheil' ),
+    ) );
 }
 endif;
 add_action( 'after_setup_theme', 'soheil_setup' );
@@ -79,9 +84,33 @@ add_filter( 'language_attributes', 'soheil_language_attributes' );
  * Enqueue theme stylesheet.
  */
 function soheil_enqueue_assets() {
+    wp_enqueue_style( 'vazirmatn', get_template_directory_uri() . '/assets/fonts/vazirmatn.css', array(), null );
+
     $handle = 'soheil-style';
     $src    = get_stylesheet_uri();
-    wp_register_style( $handle, $src, array(), null );
+    wp_register_style( $handle, $src, array( 'vazirmatn' ), null );
     wp_enqueue_style( $handle );
+
+    wp_enqueue_script( 'lucide', 'https://unpkg.com/lucide@latest', array(), null, true );
+    wp_enqueue_script( 'soheil-theme', get_template_directory_uri() . '/assets/js/theme.js', array( 'lucide' ), null, true );
 }
 add_action( 'wp_enqueue_scripts', 'soheil_enqueue_assets' );
+
+/**
+ * Register widget areas.
+ */
+function soheil_widgets_init() {
+    register_sidebar( array(
+        'name'          => __( 'Header Widget Area', 'soheil' ),
+        'id'            => 'header-widget-area',
+        'before_widget' => '<div class="header-widget">',
+        'after_widget'  => '</div>',
+    ) );
+    register_sidebar( array(
+        'name'          => __( 'Footer Widget Area', 'soheil' ),
+        'id'            => 'footer-widget-area',
+        'before_widget' => '<div class="footer-widget">',
+        'after_widget'  => '</div>',
+    ) );
+}
+add_action( 'widgets_init', 'soheil_widgets_init' );
