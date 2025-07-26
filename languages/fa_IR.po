@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Soheil 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-24 13:59+0000\n"
+"POT-Creation-Date: 2025-07-26 07:36+0000\n"
 "Language: fa_IR\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
@@ -11,16 +11,24 @@ msgstr ""
 msgid "One comment on \"%1$s\""
 msgstr ""
 
-#: comments.php:14
-#, php-format
-msgctxt "comments title"
-msgid "%1$s comment on \"%2$s\""
-msgid_plural "%1$s comments on \"%2$s\""
-msgstr[0] ""
-msgstr[1] ""
+#: functions.php:21
+msgid "Primary Menu"
+msgstr ""
 
-#: functions.php:56
+#: functions.php:22
+msgid "Footer Menu"
+msgstr ""
+
+#: functions.php:61
 msgid "Site Language"
+msgstr ""
+
+#: functions.php:104
+msgid "Header Widget Area"
+msgstr ""
+
+#: functions.php:110
+msgid "Footer Widget Area"
 msgstr ""
 
 #: 404.php:4
@@ -31,9 +39,20 @@ msgstr ""
 msgid "It looks like nothing was found at this location."
 msgstr ""
 
-#: search.php:6
-#, php-format
-msgid "Search Results for: %s"
+#: header.php:35
+msgid "Toggle search"
+msgstr ""
+
+#: header.php:40
+msgid "Toggle theme"
+msgstr ""
+
+#: header.php:46
+msgid "Open main menu"
+msgstr ""
+
+#: header.php:58
+msgid "Close main menu"
 msgstr ""
 
 #: template-parts/content-none.php:2
@@ -42,4 +61,21 @@ msgstr ""
 
 #: template-parts/content-none.php:4
 msgid "It seems we can\\x26rsquo;t find what you\\x26rsquo;re looking for."
+msgstr ""
+
+#: footer.php:6
+msgid "Subscribe to our YouTube Channel"
+msgstr ""
+
+#: footer.php:9
+msgid "Subscribe"
+msgstr ""
+
+#: footer.php:29
+msgid "Back to top"
+msgstr ""
+
+#: search.php:6
+#, php-format
+msgid "Search Results for: %s"
 msgstr ""

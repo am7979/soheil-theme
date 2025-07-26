@@ -1,12 +1,72 @@
 <!DOCTYPE html>
 <html <?php language_attributes(); ?> >
 <head>
-    <meta charset="<?php bloginfo( 'charset' ); ?>">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="<?php bloginfo( 'charset' ); ?>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() . '/assets/fonts/vazirmatn.css' ); ?>" />
     <?php wp_head(); ?>
 </head>
-<body <?php body_class(); ?> >
+<body <?php body_class(); ?> data-theme="light">
 <?php wp_body_open(); ?>
-<header class="site-header">
-    <h1 class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></h1>
+<header id="global-header" class="global-header">
+    <div class="container flex h-16 items-center justify-between">
+        <div class="flex-shrink-0">
+            <?php if ( has_custom_logo() ) {
+                the_custom_logo();
+            } else { ?>
+                <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-title"><?php bloginfo( 'name' ); ?></a>
+            <?php } ?>
+        </div>
+        <nav class="desktop-nav hidden md:block absolute left-1/2 -translate-x-1/2">
+            <?php
+            wp_nav_menu( array(
+                'theme_location' => 'primary',
+                'menu_class'     => 'header-nav flex space-x-8',
+                'container'      => false,
+                'fallback_cb'    => false,
+            ) );
+            ?>
+        </nav>
+        <div class="flex items-center">
+            <?php dynamic_sidebar( 'header-widget-area' ); ?>
+            <div class="flex items-center ml-4 md:ml-6 space-x-2">
+                <div id="search-container" class="hidden md:flex items-center">
+                    <input type="search" id="search-input" placeholder="<?php echo esc_attr_x( 'Search...', 'placeholder', 'soheil' ); ?>" class="form-input" />
+                    <button id="search-toggle-btn" class="icon-btn p-2 rounded-full" aria-label="<?php esc_attr_e( 'Toggle search', 'soheil' ); ?>">
+                        <i data-lucide="search" class="search-icon block"></i>
+                        <i data-lucide="x" class="close-icon hidden"></i>
+                    </button>
+                </div>
+                <button id="theme-toggle" class="icon-btn p-2 rounded-full" aria-label="<?php esc_attr_e( 'Toggle theme', 'soheil' ); ?>">
+                    <i data-lucide="sun" class="block dark:hidden"></i>
+                    <i data-lucide="moon" class="hidden dark:block"></i>
+                </button>
+            </div>
+            <div class="md:hidden ml-2">
+                <button id="mobile-menu-btn" class="p-2 rounded-md" aria-label="<?php esc_attr_e( 'Open main menu', 'soheil' ); ?>" aria-expanded="false">
+                    <i data-lucide="menu" class="block"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 </header>
+<div id="mobile-nav-drawer" class="mobile-nav-drawer">
+    <div class="flex justify-between items-center p-4 border-b" style="border-color: var(--border);">
+        <?php if ( has_custom_logo() ) { the_custom_logo(); } else { ?>
+            <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-title"><?php bloginfo( 'name' ); ?></a>
+        <?php } ?>
+        <button id="mobile-menu-close-btn" class="p-2" aria-label="<?php esc_attr_e( 'Close main menu', 'soheil' ); ?>"><i data-lucide="x"></i></button>
+    </div>
+    <div class="p-4 border-b" style="border-color: var(--border);">
+        <?php get_search_form(); ?>
+    </div>
+    <nav>
+        <?php
+        wp_nav_menu( array(
+            'theme_location' => 'primary',
+            'container'      => false,
+            'fallback_cb'    => false,
+        ) );
+        ?>
+    </nav>
+</div>
