@@ -30,3 +30,4 @@ modifying existing ones, follow these rules:
    - Load the `vazirmatn` font locally from `assets/fonts/vazirmatn.css` with all required weights, falling back to Google Fonts only if the local sheet fails.
    - Ensure SEO options (titles, descriptions, canonical tags) are configured on each page, ideally via Rank Math SEO.
    - Allow all page text to be customizable by the user.
+   - Use placeholder for images (placehold.co).
