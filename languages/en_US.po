@@ -210,3 +210,16 @@ msgstr ""
 #: functions.php:102
 msgid "About"
 msgstr ""
+
+#: single-amp.php:36
+msgid "View Full Version"
+msgstr "View Full Version"
+
+#: single-amp.php:27
+msgid "Home"
+msgstr "Home"
+
+#: single-amp.php:30
+#, php-format
+msgid "By %s"
+msgstr "By %s"
