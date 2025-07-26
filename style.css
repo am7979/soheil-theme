@@ -218,3 +218,79 @@ Text Domain: soheil
 .back-to-top:hover {
     transform: translateY(0) scale(1.1);
 }
+
+/* About Page Styles */
+.lp-section {
+    padding: 4rem 1rem;
+}
+@media (min-width: 768px) {
+    .lp-section {
+        padding: 6rem 1.5rem;
+    }
+}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 2rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    text-align: center;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--text-primary);
+}
+.mission-statement p:first-of-type::first-letter {
+    font-size: 4rem;
+    font-weight: 800;
+    float: left;
+    line-height: 1;
+    margin-right: 0.5rem;
+    color: var(--primary);
+}
+.timeline-item {
+    position: relative;
+    padding-left: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-left: 2px solid var(--border);
+}
+.timeline-item:last-child {
+    border-left: 2px solid transparent;
+}
+.timeline-dot {
+    position: absolute;
+    left: -9px;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: var(--accent-2);
+    border: 3px solid var(--background);
+}
+.stat-counter {
+    font-size: 3rem;
+    font-weight: 800;
+}
+@keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+}
+.marquee {
+    display: flex;
+    animation: marquee 30s linear infinite;
+}
+.marquee:hover {
+    animation-play-state: paused;
+}
+.marquee-item {
+    flex-shrink: 0;
+    width: 150px;
+    margin: 0 2rem;
+}

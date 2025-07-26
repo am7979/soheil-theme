@@ -114,3 +114,22 @@ function soheil_widgets_init() {
     ) );
 }
 add_action( 'widgets_init', 'soheil_widgets_init' );
+
+/**
+ * Create the About page on theme activation.
+ */
+function soheil_create_about_page() {
+    $slug = 'about';
+    if ( ! get_page_by_path( $slug ) ) {
+        $page_id = wp_insert_post( array(
+            'post_title'  => __( 'About', 'soheil' ),
+            'post_status' => 'publish',
+            'post_type'   => 'page',
+            'post_name'   => $slug,
+        ) );
+        if ( $page_id && ! is_wp_error( $page_id ) ) {
+            update_post_meta( $page_id, '_wp_page_template', 'page-about.php' );
+        }
+    }
+}
+add_action( 'after_switch_theme', 'soheil_create_about_page' );

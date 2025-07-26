@@ -79,3 +79,123 @@ msgstr ""
 #, php-format
 msgid "Search Results for: %s"
 msgstr ""
+
+#: functions.php:121
+msgid "About"
+msgstr "About"
+
+#: page-about.php:8
+msgid "About Us"
+msgstr "About Us"
+
+#: page-about.php:9
+msgid "We're a passionate team dedicated to making complex topics simple and accessible for everyone."
+msgstr "We're a passionate team dedicated to making complex topics simple and accessible for everyone."
+
+#: page-about.php:13
+msgid "Our Mission"
+msgstr "Our Mission"
+
+#: page-about.php:15
+msgid "To empower developers and creators by providing high-quality, practical, and engaging educational content. We believe that learning should be an inspiring journey, not a chore. Through our articles and videos, we break down complex concepts into easy-to-understand tutorials that help you build better, faster, and smarter."
+msgstr "To empower developers and creators by providing high-quality, practical, and engaging educational content. We believe that learning should be an inspiring journey, not a chore. Through our articles and videos, we break down complex concepts into easy-to-understand tutorials that help you build better, faster, and smarter."
+
+#: page-about.php:21
+msgid "Our Journey"
+msgstr "Our Journey"
+
+#: page-about.php:22
+msgid "How we got from a simple idea to a thriving community."
+msgstr "How we got from a simple idea to a thriving community."
+
+#: page-about.php:27
+msgid "2021 - The Spark"
+msgstr "2021 - The Spark"
+
+#: page-about.php:28
+msgid "Our founder, Alex, published the first tutorial on YouTube, driven by a passion for sharing knowledge."
+msgstr "Our founder, Alex, published the first tutorial on YouTube, driven by a passion for sharing knowledge."
+
+#: page-about.php:31
+msgid "2022 - First Milestone"
+msgstr "2022 - First Milestone"
+
+#: page-about.php:32
+msgid "Reached 10,000 subscribers on YouTube and launched this official blog to host in-depth articles."
+msgstr "Reached 10,000 subscribers on YouTube and launched this official blog to host in-depth articles."
+
+#: page-about.php:35
+msgid "2024 - Team Growth"
+msgstr "2024 - Team Growth"
+
+#: page-about.php:36
+msgid "Expanded the team with Jane, a content strategist, and John, a video editor, to scale up production."
+msgstr "Expanded the team with Jane, a content strategist, and John, a video editor, to scale up production."
+
+#: page-about.php:39
+msgid "2025 - Looking Ahead"
+msgstr "2025 - Looking Ahead"
+
+#: page-about.php:40
+msgid "Planning to launch our first premium course and expand our content to cover new technologies."
+msgstr "Planning to launch our first premium course and expand our content to cover new technologies."
+
+#: page-about.php:46
+msgid "Subscribers"
+msgstr "Subscribers"
+
+#: page-about.php:50
+msgid "Videos Published"
+msgstr "Videos Published"
+
+#: page-about.php:54
+msgid "Articles Written"
+msgstr "Articles Written"
+
+#: page-about.php:60
+msgid "Meet the Team"
+msgstr "Meet the Team"
+
+#: page-about.php:61
+msgid "The people behind the content."
+msgstr "The people behind the content."
+
+#: page-about.php:66
+msgid "Founder & Creator"
+msgstr "Founder & Creator"
+
+#: page-about.php:67
+msgid "The visionary who started it all. Alex leads content creation and technical strategy."
+msgstr "The visionary who started it all. Alex leads content creation and technical strategy."
+
+#: page-about.php:72
+msgid "Content Strategist"
+msgstr "Content Strategist"
+
+#: page-about.php:73
+msgid "Jane ensures every piece of content is valuable, well-researched, and easy to understand."
+msgstr "Jane ensures every piece of content is valuable, well-researched, and easy to understand."
+
+#: page-about.php:78
+msgid "Video Producer"
+msgstr "Video Producer"
+
+#: page-about.php:79
+msgid "The magic behind our videos. John handles editing, motion graphics, and production."
+msgstr "The magic behind our videos. John handles editing, motion graphics, and production."
+
+#: page-about.php:86
+msgid "As Featured In"
+msgstr "As Featured In"
+
+#: page-about.php:93
+msgid "Join Our Community"
+msgstr "Join Our Community"
+
+#: page-about.php:94
+msgid "Subscribe to our YouTube channel and never miss a tutorial."
+msgstr "Subscribe to our YouTube channel and never miss a tutorial."
+
+#: page-about.php:95
+msgid "Subscribe on YouTube"
+msgstr "Subscribe on YouTube"
