@@ -524,3 +524,36 @@ msgstr ""
 #: template-parts/content-none.php:4
 msgid "It seems we can\\x26rsquo;t find what you\\x26rsquo;re looking for."
 msgstr ""
+
+#. Template Name of the theme
+msgid "Date Archive Page"
+msgstr ""
+
+#: functions.php:159
+msgid "Date Archive"
+msgstr ""
+
+#: page-date-archive.php:19
+#, php-format
+msgid "Posts from %1$s %2$s"
+msgstr ""
+
+#: page-date-archive.php:20
+msgid "An archive of all articles published this month."
+msgstr ""
+
+#: page-date-archive.php:27
+msgid "Browse by Date"
+msgstr ""
+
+#: page-date-archive.php:29
+msgid "Year"
+msgstr ""
+
+#: page-date-archive.php:34
+msgid "Month"
+msgstr ""
+
+#: page-date-archive.php:67
+msgid "Pagination"
+msgstr ""

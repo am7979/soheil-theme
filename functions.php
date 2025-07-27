@@ -150,6 +150,23 @@ function soheil_create_contact_page() {
 add_action( 'after_switch_theme', 'soheil_create_contact_page' );
 
 /**
+ * Auto-create the Date Archive page on theme activation.
+ */
+function soheil_create_date_archive_page() {
+    $slug = 'date-archive';
+    if ( null === get_page_by_path( $slug ) ) {
+        wp_insert_post( array(
+            'post_title'   => __( 'Date Archive', 'soheil' ),
+            'post_name'    => $slug,
+            'post_status'  => 'publish',
+            'post_type'    => 'page',
+            'page_template' => 'page-date-archive.php',
+        ) );
+    }
+}
+add_action( 'after_switch_theme', 'soheil_create_date_archive_page' );
+
+/**
  * Register AMP endpoint and template handling.
  */
 function soheil_add_amp_endpoint() {
