@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-07-27T07:24:10+00:00\n"
+"POT-Creation-Date: 2025-07-27T07:57:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: soheil\n"
@@ -55,6 +55,8 @@ msgstr ""
 #: page-contact.php:21
 #: page-faq.php:91
 #: page-landing.php:101
+#: page-privacy-policy.php:32
+#: page-privacy-policy.php:44
 msgid "Contact Us"
 msgstr ""
 
@@ -81,16 +83,19 @@ msgstr ""
 #: archive.php:46
 #: author.php:105
 #: home.php:30
+#: search.php:55
 msgid "Sort by:"
 msgstr ""
 
 #: archive.php:48
 #: author.php:107
 #: home.php:32
+#: search.php:58
 msgid "Newest"
 msgstr ""
 
 #: archive.php:49
+#: search.php:60
 msgid "Most Viewed"
 msgstr ""
 
@@ -184,10 +189,11 @@ msgid "Subscribe to our YouTube Channel"
 msgstr ""
 
 #: footer.php:9
+#: template-parts/popup.php:27
 msgid "Subscribe"
 msgstr ""
 
-#: footer.php:29
+#: footer.php:30
 msgid "Back to top"
 msgstr ""
 
@@ -295,31 +301,41 @@ msgstr ""
 msgid "Site Language"
 msgstr ""
 
-#: functions.php:104
+#: functions.php:98
+msgid "Subscribing..."
+msgstr ""
+
+#: functions.php:108
 msgid "Header Widget Area"
 msgstr ""
 
-#: functions.php:110
+#: functions.php:114
 msgid "Footer Widget Area"
 msgstr ""
 
-#: functions.php:125
+#: functions.php:129
 msgid "About"
 msgstr ""
 
-#: functions.php:142
+#: functions.php:146
 msgid "Contact"
 msgstr ""
 
-#: functions.php:159
+#: functions.php:163
 msgid "Date Archive"
 msgstr ""
 
-#: functions.php:176
+#: functions.php:180
 msgid "FAQ"
 msgstr ""
 
-#: functions.php:221
+#: functions.php:197
+#: page-contact.php:65
+#: page-privacy-policy.php:10
+msgid "Privacy Policy"
+msgstr ""
+
+#: functions.php:242
 #, php-format
 msgid "%s min read"
 msgid_plural "%s mins read"
@@ -550,10 +566,6 @@ msgstr ""
 msgid "I agree to the"
 msgstr ""
 
-#: page-contact.php:65
-msgid "Privacy Policy"
-msgstr ""
-
 #: page-contact.php:69
 #: page-landing.php:147
 msgid "Send Message"
@@ -629,11 +641,13 @@ msgid "by"
 msgstr ""
 
 #: page-date-archive.php:81
+#: search.php:79
 #, php-format
 msgid "In %s"
 msgstr ""
 
 #: page-date-archive.php:91
+#: search.php:95
 msgid "Pagination"
 msgstr ""
 
@@ -866,103 +880,41 @@ msgstr ""
 msgid "Have questions? We'd love to hear from you."
 msgstr ""
 
-#: search.php:6
-#, php-format
-msgid "Search Results for: %s"
-msgstr ""
-
-#: searchform.php:3
-msgctxt "label"
-msgid "Search for:"
-msgstr ""
-
-#: searchform.php:4
-msgctxt "placeholder"
-msgid "Try searching for something else..."
-msgstr ""
-
-#: single-amp.php:41
-#, php-format
-msgid "By %s"
-msgstr ""
-
-#: single-amp.php:58
-msgid "View Full Version"
-msgstr ""
-
-#: template-parts/content-none.php:2
-msgid "Nothing Found"
-msgstr ""
-
-#: template-parts/content-none.php:4
-msgid "It seems we can\\x26rsquo;t find what you\\x26rsquo;re looking for."
-msgstr ""
-
-#: template-parts/popup.php:8
-msgid "Close popup"
-msgstr ""
-
-#: template-parts/popup.php:13
-msgid "Join Our Newsletter"
-msgstr ""
-
-#: template-parts/popup.php:14
-msgid "Get the latest articles, tutorials, and resources delivered straight to your inbox. No spam, ever."
-msgstr ""
-
-#: template-parts/popup.php:20
-msgid "I agree to receive emails and understand I can unsubscribe at any time."
-msgstr ""
-
-#: template-parts/popup.php:22 functions.php:95
-msgid "Subscribe"
-msgstr ""
-
-#: functions.php:97
-msgid "Subscribing..."
-msgstr ""
-
-#: template-parts/popup.php:25
-msgid "You're In!"
-msgstr ""
-
-#: template-parts/popup.php:26
-msgid "Thanks for subscribing. Check your inbox for a confirmation email."
-msgstr ""
-
 #. Template Name of the theme
 msgid "Privacy Policy Page"
-msgstr ""
-
-#: page-privacy-policy.php:10
-msgid "Privacy Policy"
 msgstr ""
 
 #: page-privacy-policy.php:12
 msgid "Last updated: July 23, 2025"
 msgstr ""
 
-#: page-privacy-policy.php:23 page-privacy-policy.php:37
+#: page-privacy-policy.php:23
+#: page-privacy-policy.php:37
 msgid "On this page"
 msgstr ""
 
-#: page-privacy-policy.php:27 page-privacy-policy.php:39
+#: page-privacy-policy.php:27
+#: page-privacy-policy.php:39
 msgid "Introduction"
 msgstr ""
 
-#: page-privacy-policy.php:28 page-privacy-policy.php:40
+#: page-privacy-policy.php:28
+#: page-privacy-policy.php:40
 msgid "Information We Collect"
 msgstr ""
 
-#: page-privacy-policy.php:29 page-privacy-policy.php:41
+#: page-privacy-policy.php:29
+#: page-privacy-policy.php:41
 msgid "How We Use Information"
 msgstr ""
 
-#: page-privacy-policy.php:30 page-privacy-policy.php:42
+#: page-privacy-policy.php:30
+#: page-privacy-policy.php:42
 msgid "Cookies"
 msgstr ""
 
-#: page-privacy-policy.php:31 page-privacy-policy.php:43
+#: page-privacy-policy.php:31
+#: page-privacy-policy.php:43
 msgid "Your Rights"
 msgstr ""
 
@@ -1052,4 +1004,103 @@ msgstr ""
 
 #: page-privacy-policy.php:93
 msgid "Accept"
+msgstr ""
+
+#: search.php:12
+#, php-format
+msgid "%1$s result for \"%2$s\""
+msgid_plural "%1$s results for \"%2$s\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: search.php:27
+#: search.php:104
+msgid "Filter Results"
+msgstr ""
+
+#: search.php:30
+#: search.php:109
+msgid "Category"
+msgstr ""
+
+#: search.php:38
+#: search.php:117
+msgid "Content Type"
+msgstr ""
+
+#: search.php:40
+#: search.php:119
+msgid "Posts"
+msgstr ""
+
+#: search.php:41
+#: search.php:120
+msgid "Pages"
+msgstr ""
+
+#: search.php:52
+msgid "Filters"
+msgstr ""
+
+#: search.php:57
+msgid "Best Match"
+msgstr ""
+
+#: search.php:59
+msgid "Oldest"
+msgstr ""
+
+#: searchform.php:3
+msgctxt "label"
+msgid "Search for:"
+msgstr ""
+
+#: searchform.php:4
+msgctxt "placeholder"
+msgid "Try searching for something else..."
+msgstr ""
+
+#: single-amp.php:41
+#, php-format
+msgid "By %s"
+msgstr ""
+
+#: single-amp.php:58
+msgid "View Full Version"
+msgstr ""
+
+#: template-parts/content-none.php:2
+msgid "Nothing Found"
+msgstr ""
+
+#: template-parts/content-none.php:4
+msgid "It seems we can\\x26rsquo;t find what you\\x26rsquo;re looking for."
+msgstr ""
+
+#: template-parts/popup.php:8
+msgid "Close popup"
+msgstr ""
+
+#: template-parts/popup.php:15
+msgid "Join Our Newsletter"
+msgstr ""
+
+#: template-parts/popup.php:17
+msgid "Get the latest articles, tutorials, and resources delivered straight to your inbox. No spam, ever."
+msgstr ""
+
+#: template-parts/popup.php:20
+msgid "you@example.com"
+msgstr ""
+
+#: template-parts/popup.php:24
+msgid "I agree to receive emails and understand I can unsubscribe at any time."
+msgstr ""
+
+#: template-parts/popup.php:32
+msgid "You're In!"
+msgstr ""
+
+#: template-parts/popup.php:34
+msgid "Thanks for subscribing. Check your inbox for a confirmation email."
 msgstr ""
