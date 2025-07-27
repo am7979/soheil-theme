@@ -268,6 +268,25 @@ function soheil_reading_time() {
 }
 
 /**
+ * Store post headings for quick access.
+ */
+function soheil_save_headings( $post_id, $post, $update ) {
+    if ( wp_is_post_autosave( $post_id ) || wp_is_post_revision( $post_id ) ) {
+        return;
+    }
+
+    $headings = array();
+    if ( preg_match_all( '/<h[1-6][^>]*>(.*?)<\/h[1-6]>/', $post->post_content, $matches ) ) {
+        foreach ( $matches[1] as $heading ) {
+            $headings[] = wp_strip_all_tags( $heading );
+        }
+    }
+
+    update_post_meta( $post_id, 'soheil_headings', implode( "\n", $headings ) );
+}
+add_action( 'save_post', 'soheil_save_headings', 10, 3 );
+
+/**
  * REST API endpoint for live search.
  */
 function soheil_rest_search( WP_REST_Request $request ) {
@@ -300,9 +319,10 @@ function soheil_rest_search( WP_REST_Request $request ) {
 
     foreach ( $query->posts as $post ) {
         $results[] = array(
-            'id'    => $post->ID,
-            'title' => get_the_title( $post ),
-            'link'  => get_permalink( $post ),
+            'id'       => $post->ID,
+            'title'    => get_the_title( $post ),
+            'link'     => get_permalink( $post ),
+            'headings' => get_post_meta( $post->ID, 'soheil_headings', true ),
         );
     }
 
