@@ -93,6 +93,10 @@ function soheil_enqueue_assets() {
 
     wp_enqueue_script( 'lucide', 'https://unpkg.com/lucide@latest', array(), null, true );
     wp_enqueue_script( 'soheil-theme', get_template_directory_uri() . '/assets/js/theme.js', array( 'lucide' ), null, true );
+    wp_enqueue_script( 'soheil-popup', get_template_directory_uri() . '/assets/js/popup.js', array(), null, true );
+    wp_localize_script( 'soheil-popup', 'soheilPopup', array(
+        'subscribing' => __( 'Subscribing...', 'soheil' ),
+    ) );
 }
 add_action( 'wp_enqueue_scripts', 'soheil_enqueue_assets' );
 

@@ -26,6 +26,7 @@
         </nav>
     </div>
 </footer>
+<?php get_template_part( 'template-parts/popup' ); ?>
 <a href="#" id="back-to-top" class="back-to-top" aria-label="<?php esc_attr_e( 'Back to top', 'soheil' ); ?>">
     <i data-lucide="chevron-up"></i>
 </a>
