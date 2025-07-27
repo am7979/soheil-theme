@@ -32,11 +32,11 @@
             <div class="flex items-center ml-4 md:ml-6 space-x-2">
                 <div id="search-container" class="hidden md:flex items-center">
                     <input type="search" id="search-input" placeholder="<?php echo esc_attr_x( 'Search...', 'placeholder', 'soheil' ); ?>" class="form-input" />
-                    <button id="search-toggle-btn" class="icon-btn p-2 rounded-full" aria-label="<?php esc_attr_e( 'Toggle search', 'soheil' ); ?>">
+                    <button id="search-toggle-btn" class="icon-btn p-2 rounded-full" aria-label="<?php esc_attr_e( 'Toggle search', 'soheil' ); ?>" aria-expanded="false" aria-controls="search-container">
                         <i data-lucide="search" class="search-icon block"></i>
                         <i data-lucide="x" class="close-icon hidden"></i>
                     </button>
-                    <div id="search-suggestions">
+                    <div id="search-suggestions" role="listbox" aria-live="polite">
                         <p class="text-xs font-bold uppercase tracking-wider p-2" style="color: var(--text-muted);">
                             <?php esc_html_e( 'Top Searches', 'soheil' ); ?>
                         </p>
