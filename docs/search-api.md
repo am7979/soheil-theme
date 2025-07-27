@@ -38,6 +38,13 @@ Results are cached server-side for ten minutes and the JavaScript helper caches
 queries within the session. Repeated requests for the same term will be served
 instantly without a new network call.
 
+Every network request is wrapped with `performance.now()` in `assets/js/search.js`
+to measure its latency. After each fetch completes a message like
+`Live search request latency: 45.3ms` is logged to the browser console. The
+script also records `live-search-start` and `live-search-end` marks which can be
+viewed in the Performance tab or retrieved with
+`performance.getEntriesByName('live-search-fetch')`.
+
 ## Search index generator
 
 The theme ships with a PHP script that can export a static search index. Run it
