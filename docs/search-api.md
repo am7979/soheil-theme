@@ -24,3 +24,17 @@ The header search field is initialized automatically. Results replace the defaul
 Results are cached server-side for ten minutes and the JavaScript helper caches
 queries within the session. Repeated requests for the same term will be served
 instantly without a new network call.
+
+## Search index generator
+
+The theme ships with a PHP script that can export a static search index. Run it
+from the WordPress root using WP‑CLI:
+
+```sh
+wp eval-file wp-content/themes/soheil-theme/bin/generate-search-index.php
+```
+
+This command writes `assets/search-index.json` in the theme directory. The
+generated file lists all published posts and pages along with their titles,
+permalinks, tags, categories and stored headings.
+
