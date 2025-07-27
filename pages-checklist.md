@@ -35,10 +35,10 @@ Additionally, whenever new text is added during this process, update the transla
   - [x] WordPress template or auto-generated page
   - [x] Styles merged into `style.css`
   - [x] Fallback HTML and `template-parts/json/category-tag-archive.json`
-- **contact.html**
-  - [ ] WordPress template or auto-generated page
-  - [ ] Styles merged into `style.css`
-  - [ ] Fallback HTML and `template-parts/json/contact.json`
+  - **contact.html**
+    - [x] WordPress template or auto-generated page
+    - [x] Styles merged into `style.css`
+    - [x] Fallback HTML and `template-parts/json/contact.json`
 - **date-archive.html**
   - [ ] WordPress template or auto-generated page
   - [ ] Styles merged into `style.css`
