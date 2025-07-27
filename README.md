@@ -43,4 +43,5 @@ guidelines.
 
 ## Search API
 
-See [docs/search-api.md](docs/search-api.md) for details on integrating the live search endpoint and generating the static index.
+See [docs/search-api.md](docs/search-api.md) for details on integrating the live
+search endpoint, generating the static index and clearing search logs.

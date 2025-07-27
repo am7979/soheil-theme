@@ -51,3 +51,14 @@ This command writes `assets/search-index.json` in the theme directory. The
 generated file lists all published posts and pages along with their titles,
 permalinks, tags, categories and stored headings.
 
+## Search logs
+
+Every search request is logged in the `soheil_search_logs` option with the term
+used and the number of results found. To clear these logs run:
+
+```sh
+wp option delete soheil_search_logs
+```
+
+This command removes all stored entries and frees space in the database.
+

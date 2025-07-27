@@ -323,6 +323,28 @@ add_action( 'save_post', 'soheil_clear_search_transients', 20 );
 add_action( 'deleted_post', 'soheil_clear_search_transients' );
 
 /**
+ * Log a search term and result count.
+ *
+ * @param string $term  Search term.
+ * @param int    $count Number of results.
+ */
+function soheil_log_search( $term, $count ) {
+    $enabled = apply_filters( 'soheil_enable_search_logging', true );
+    if ( ! $enabled ) {
+        return;
+    }
+
+    $logs   = get_option( 'soheil_search_logs', array() );
+    $logs[] = array(
+        'time'  => current_time( 'mysql' ),
+        'term'  => $term,
+        'count' => (int) $count,
+    );
+
+    update_option( 'soheil_search_logs', $logs );
+}
+
+/**
  * REST API endpoint for live search.
  */
 function soheil_rest_search( WP_REST_Request $request ) {
@@ -407,6 +429,8 @@ function soheil_rest_search( WP_REST_Request $request ) {
     );
 
     set_transient( $cache_key, $response, 10 * MINUTE_IN_SECONDS );
+
+    soheil_log_search( $term, $query->found_posts );
 
     return rest_ensure_response( $response );
 }
