@@ -568,3 +568,51 @@ Text Domain: soheil
     border-top: 1px solid var(--border);
     margin-top: -1px;
 }
+
+/* Date Archive Page */
+.calendar-widget {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+}
+.calendar-widget .month-grid a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.5rem;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+.calendar-widget .month-grid a:hover {
+    background-color: var(--background);
+}
+.calendar-widget .month-grid a.active {
+    background-color: var(--primary);
+    color: var(--text-primary);
+    font-weight: 700;
+}
+.calendar-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    background-color: var(--background);
+    border-radius: 8px;
+    padding: 4px;
+    border: 1px solid var(--border);
+}
+.calendar-switcher button {
+    flex-grow: 1;
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: none;
+    background-color: transparent;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+.calendar-switcher button.active {
+    background-color: var(--primary);
+    color: var(--text-primary);
+    font-weight: 700;
+}
