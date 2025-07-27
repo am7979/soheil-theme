@@ -72,9 +72,9 @@ Additionally, whenever new text is added during this process, update the transla
     - [x] Styles merged into `style.css`
     - [x] Fallback HTML and `template-parts/json/search-results.json`
 - **single.html**
-  - [ ] WordPress template or auto-generated page
-  - [ ] Styles merged into `style.css`
-  - [ ] Fallback HTML and `template-parts/json/single.json`
+  - [x] WordPress template or auto-generated page
+  - [x] Styles merged into `style.css`
+  - [x] Fallback HTML and `template-parts/json/single.json`
 - **terms-conditions.html**
   - [ ] WordPress template or auto-generated page
   - [ ] Styles merged into `style.css`

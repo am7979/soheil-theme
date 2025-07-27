@@ -1217,3 +1217,37 @@ msgstr "You're In!"
 #: template-parts/popup.php:34
 msgid "Thanks for subscribing. Check your inbox for a confirmation email."
 msgstr "Thanks for subscribing. Check your inbox for a confirmation email."
+
+#: single.php:24
+msgid "Copied!"
+msgstr ""
+
+#: single.php:72
+#, fuzzy
+msgid "In this article"
+msgstr "On this page"
+
+#: single.php:82
+msgid "&larr; Previous Post"
+msgstr ""
+
+#: single.php:83
+msgid "Next Post &rarr;"
+msgstr ""
+
+#: single.php:98
+#, fuzzy
+msgid "You Might Also Like"
+msgstr "Your Rights"
+
+#: single.php:152
+msgid "Search"
+msgstr ""
+
+#: single.php:153
+msgid "Search articles..."
+msgstr ""
+
+#: single.php:158
+msgid "Ad Banner 300x250"
+msgstr ""
