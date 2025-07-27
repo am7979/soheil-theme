@@ -325,13 +325,18 @@ add_action( 'deleted_post', 'soheil_clear_search_transients' );
  */
 function soheil_rest_search( WP_REST_Request $request ) {
     $term       = sanitize_text_field( $request->get_param( 'q' ) );
-    $post_types = $request->get_param( 'type' );
+    $post_types = $request->get_param( 'post_type' );
+    if ( ! $post_types ) {
+        $post_types = $request->get_param( 'type' );
+    }
     $post_types = $post_types ? array_map( 'sanitize_text_field', (array) $post_types ) : array( 'post', 'page' );
+    $categories = $request->get_param( 'category' );
+    $categories = $categories ? array_map( 'sanitize_text_field', (array) $categories ) : array();
     $ids        = $request->get_param( 'ids' );
     $ids        = $ids ? array_map( 'intval', explode( ',', $ids ) ) : array();
     $fuzzy      = (bool) $request->get_param( 'fuzzy' );
 
-    $cache_key = 'soheil_search_' . md5( $term . '|' . implode( ',', $post_types ) . '|' . implode( ',', $ids ) . '|' . (int) $fuzzy );
+    $cache_key = 'soheil_search_' . md5( $term . '|' . implode( ',', $post_types ) . '|' . implode( ',', $categories ) . '|' . implode( ',', $ids ) . '|' . (int) $fuzzy );
     $cached    = get_transient( $cache_key );
     if ( false !== $cached ) {
         return rest_ensure_response( $cached );
@@ -343,6 +348,9 @@ function soheil_rest_search( WP_REST_Request $request ) {
         'posts_per_page' => $fuzzy ? 20 : 5,
         'orderby'        => $fuzzy ? 'title' : 'relevance',
     );
+    if ( ! empty( $categories ) ) {
+        $args['category_name'] = implode( ',', $categories );
+    }
 
     if ( ! empty( $ids ) ) {
         $args['post__in'] = $ids;

@@ -25,23 +25,23 @@ global $wp_query;
                 <div class="sidebar-sticky space-y-8">
                     <div class="sidebar-widget">
                         <h3 class="text-xl font-bold mb-4"><?php esc_html_e( 'Filter Results', 'soheil' ); ?></h3>
-                        <div class="space-y-4">
+                        <form id="search-filter-form" class="space-y-4">
                             <div>
                                 <h4 class="font-semibold mb-2"><?php esc_html_e( 'Category', 'soheil' ); ?></h4>
                                 <div class="space-y-1">
                                     <?php foreach ( get_categories() as $cat ) : ?>
-                                        <label class="flex items-center"><input type="checkbox" class="mr-2"> <?php echo esc_html( $cat->name ); ?></label>
+                                        <label class="flex items-center"><input type="checkbox" name="category[]" value="<?php echo esc_attr( $cat->slug ); ?>" class="mr-2"> <?php echo esc_html( $cat->name ); ?></label>
                                     <?php endforeach; ?>
                                 </div>
                             </div>
                             <div>
                                 <h4 class="font-semibold mb-2"><?php esc_html_e( 'Content Type', 'soheil' ); ?></h4>
                                 <div class="space-y-1">
-                                    <label class="flex items-center"><input type="checkbox" class="mr-2"> <?php esc_html_e( 'Posts', 'soheil' ); ?></label>
-                                    <label class="flex items-center"><input type="checkbox" class="mr-2"> <?php esc_html_e( 'Pages', 'soheil' ); ?></label>
+                                    <label class="flex items-center"><input type="checkbox" name="post_type[]" value="post" class="mr-2"> <?php esc_html_e( 'Posts', 'soheil' ); ?></label>
+                                    <label class="flex items-center"><input type="checkbox" name="post_type[]" value="page" class="mr-2"> <?php esc_html_e( 'Pages', 'soheil' ); ?></label>
                                 </div>
                             </div>
-                        </div>
+                        </form>
                     </div>
                 </div>
             </aside>
@@ -104,23 +104,23 @@ global $wp_query;
             <h3 class="text-xl font-bold"><?php esc_html_e( 'Filter Results', 'soheil' ); ?></h3>
             <button id="filter-drawer-close-btn" class="p-2"><i data-lucide="x"></i></button>
         </div>
-        <div class="py-4 space-y-6">
+        <form id="drawer-filter-form" class="py-4 space-y-6">
             <div>
                 <h4 class="font-semibold mb-2"><?php esc_html_e( 'Category', 'soheil' ); ?></h4>
                 <div class="space-y-1">
                     <?php foreach ( get_categories() as $cat ) : ?>
-                        <label class="flex items-center"><input type="checkbox" class="mr-2"> <?php echo esc_html( $cat->name ); ?></label>
+                        <label class="flex items-center"><input type="checkbox" name="category[]" value="<?php echo esc_attr( $cat->slug ); ?>" class="mr-2"> <?php echo esc_html( $cat->name ); ?></label>
                     <?php endforeach; ?>
                 </div>
             </div>
             <div>
                 <h4 class="font-semibold mb-2"><?php esc_html_e( 'Content Type', 'soheil' ); ?></h4>
                 <div class="space-y-1">
-                    <label class="flex items-center"><input type="checkbox" class="mr-2"> <?php esc_html_e( 'Posts', 'soheil' ); ?></label>
-                    <label class="flex items-center"><input type="checkbox" class="mr-2"> <?php esc_html_e( 'Pages', 'soheil' ); ?></label>
+                    <label class="flex items-center"><input type="checkbox" name="post_type[]" value="post" class="mr-2"> <?php esc_html_e( 'Posts', 'soheil' ); ?></label>
+                    <label class="flex items-center"><input type="checkbox" name="post_type[]" value="page" class="mr-2"> <?php esc_html_e( 'Pages', 'soheil' ); ?></label>
                 </div>
             </div>
-        </div>
+        </form>
     </div>
 </main>
 <?php get_footer(); ?>
