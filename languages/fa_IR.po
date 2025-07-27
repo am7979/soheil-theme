@@ -662,3 +662,91 @@ msgstr ""
 msgid "If you can't find the answer you're looking for, please don't hesitate to reach out."
 msgstr ""
 
+
+#: front-page.php:8
+msgid "Master Modern"
+msgstr ""
+
+#: front-page.php:9
+msgid "Web Development & SEO"
+msgstr ""
+
+#: front-page.php:12
+msgid "High-quality tutorials, in-depth articles, and practical courses to help you build faster, smarter, and rank higher."
+msgstr ""
+
+#: front-page.php:16
+msgid "Explore Courses"
+msgstr ""
+
+#: front-page.php:17
+msgid "Read Latest Articles"
+msgstr ""
+
+#: front-page.php:30
+msgid "4.9 Star Rating"
+msgstr ""
+
+#: front-page.php:30
+msgid "Based on 500+ reviews"
+msgstr ""
+
+#: front-page.php:33
+msgid "25K+ Subscribers"
+msgstr ""
+
+#: front-page.php:33
+msgid "On our YouTube channel"
+msgstr ""
+
+#: front-page.php:36
+msgid "5K+ Students"
+msgstr ""
+
+#: front-page.php:36
+msgid "Enrolled in our courses"
+msgstr ""
+
+#: front-page.php:44
+msgid "Latest Articles"
+msgstr ""
+
+#: front-page.php:45
+msgid "View All"
+msgstr ""
+
+#: front-page.php:78
+msgid "Learn Web Development and SEO the Right Way"
+msgstr ""
+
+#: front-page.php:79
+msgid "This is the SEO rich text block. Here, you can elaborate on your mission, the topics you cover, and why your approach is unique. This content is crucial for ranking on high-value, broad keywords like \"learn web development\" or \"SEO tutorials\". Use H2 and H3 tags to structure your content logically and include internal links to your main categories or important articles."
+msgstr ""
+
+#: front-page.php:84
+msgid "What topics do you cover?"
+msgstr ""
+
+#: front-page.php:85
+msgid "We focus on modern JavaScript, performance optimization, and practical SEO strategies."
+msgstr ""
+
+#: front-page.php:87
+msgid "Who are the courses for?"
+msgstr ""
+
+#: front-page.php:88
+msgid "Our courses are designed for developers of all levels, from beginners looking to build a strong foundation to experienced pros wanting to stay on the cutting edge."
+msgstr ""
+
+#: front-page.php:96
+msgid "Join Thousands of Developers"
+msgstr ""
+
+#: front-page.php:97
+msgid "Subscribe to get our best content delivered straight to your inbox."
+msgstr ""
+
+#: front-page.php:100
+msgid "Subscribe Now"
+msgstr ""

@@ -631,3 +631,47 @@ Text Domain: soheil
     border-color: var(--primary);
     font-weight: 700;
 }
+
+/* Home Page */
+.gradient-underline {
+    background-image: linear-gradient(to top, var(--primary) 30%, transparent 30%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+.trust-badge {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.trust-badge.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.scroll-carousel {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1.5rem;
+}
+.scroll-carousel::-webkit-scrollbar { height: 8px; }
+.scroll-carousel::-webkit-scrollbar-thumb { background-color: var(--border); border-radius: 4px; }
+.scroll-carousel .carousel-item {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+}
+@media (min-width: 640px) { .scroll-carousel .carousel-item { flex-basis: 50%; } }
+@media (min-width: 1024px) { .scroll-carousel .carousel-item { flex-basis: 33.33%; } }
+@keyframes pulse { 50% { opacity: .7; } }
+.discount-badge {
+    animation: pulse 2s cubic-bezier(0.4,0,0.6,1) infinite;
+}
+.testimonial-slider { overflow: hidden; }
+.testimonial-track { display: flex; transition: transform 0.5s ease-in-out; }
+.testimonial-card {
+    flex-shrink: 0;
+    width: 100%;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+}
+@media (min-width: 768px) { .testimonial-card { width: 50%; } }
+@media (min-width: 1024px) { .testimonial-card { width: 33.33%; } }
