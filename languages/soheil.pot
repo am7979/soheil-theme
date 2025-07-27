@@ -897,3 +897,35 @@ msgstr ""
 #: template-parts/content-none.php:4
 msgid "It seems we can\\x26rsquo;t find what you\\x26rsquo;re looking for."
 msgstr ""
+
+#: template-parts/popup.php:8
+msgid "Close popup"
+msgstr ""
+
+#: template-parts/popup.php:13
+msgid "Join Our Newsletter"
+msgstr ""
+
+#: template-parts/popup.php:14
+msgid "Get the latest articles, tutorials, and resources delivered straight to your inbox. No spam, ever."
+msgstr ""
+
+#: template-parts/popup.php:20
+msgid "I agree to receive emails and understand I can unsubscribe at any time."
+msgstr ""
+
+#: template-parts/popup.php:22 functions.php:95
+msgid "Subscribe"
+msgstr ""
+
+#: functions.php:97
+msgid "Subscribing..."
+msgstr ""
+
+#: template-parts/popup.php:25
+msgid "You're In!"
+msgstr ""
+
+#: template-parts/popup.php:26
+msgid "Thanks for subscribing. Check your inbox for a confirmation email."
+msgstr ""
