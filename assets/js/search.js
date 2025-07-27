@@ -7,6 +7,7 @@
         const input = document.getElementById(inputId);
         const container = document.getElementById(suggestionsId);
         if(!input || !container || !window.soheilSearch) return;
+        const filterForm = opts?.filterForm ? document.getElementById(opts.filterForm) : document.getElementById('search-filter-form');
         const original = container.innerHTML;
         const cache = new Map();
         let timer;
@@ -32,7 +33,8 @@
             clearTimeout(timer);
             if(term.length >= minLength){
                 timer = setTimeout(() => {
-                    const cacheKey = term + ':' + (opts?.type || '') + ':' + (opts?.ids?.join(',') || '') + ':' + (fuzzy ? '1' : '0');
+                    const filterParams = filterForm ? new URLSearchParams(new FormData(filterForm)) : null;
+                    const cacheKey = term + ':' + (opts?.type || '') + ':' + (opts?.ids?.join(',') || '') + ':' + (fuzzy ? '1' : '0') + ':' + (filterParams ? filterParams.toString() : '');
                     if(cache.has(cacheKey)){
                         render(term, cache.get(cacheKey));
                         return;
@@ -40,9 +42,12 @@
                     if(controller) controller.abort();
                     controller = new AbortController();
                     const params = new URLSearchParams({q: term});
-                    if(opts && opts.type) params.set('type', opts.type);
+                    if(opts && opts.type) params.set('post_type', opts.type);
                     if(opts && opts.ids) params.set('ids', opts.ids.join(','));
                     if(fuzzy) params.set('fuzzy','1');
+                    if(filterParams){
+                        filterParams.forEach((v,k)=>params.append(k,v));
+                    }
                     fetch(soheilSearch.endpoint + '?' + params.toString(), {signal: controller.signal})
                         .then(r => r.json())
                         .then(items => {
