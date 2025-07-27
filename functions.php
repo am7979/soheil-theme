@@ -104,6 +104,7 @@ function soheil_enqueue_assets() {
     wp_localize_script( 'soheil-search', 'soheilSearch', array(
         'endpoint'     => esc_url_raw( rest_url( 'soheil/v1/search' ) ),
         'resultsLabel' => __( 'Search Results', 'soheil' ),
+        'similarLabel' => __( 'Similar Results', 'soheil' ),
         'topLabel'     => __( 'Top Searches', 'soheil' ),
         'noResults'    => __( 'Nothing Found', 'soheil' ),
         'debounce'     => (int) $debounce,
@@ -328,8 +329,9 @@ function soheil_rest_search( WP_REST_Request $request ) {
     $post_types = $post_types ? array_map( 'sanitize_text_field', (array) $post_types ) : array( 'post', 'page' );
     $ids        = $request->get_param( 'ids' );
     $ids        = $ids ? array_map( 'intval', explode( ',', $ids ) ) : array();
+    $fuzzy      = (bool) $request->get_param( 'fuzzy' );
 
-    $cache_key = 'soheil_search_' . md5( $term . '|' . implode( ',', $post_types ) . '|' . implode( ',', $ids ) );
+    $cache_key = 'soheil_search_' . md5( $term . '|' . implode( ',', $post_types ) . '|' . implode( ',', $ids ) . '|' . (int) $fuzzy );
     $cached    = get_transient( $cache_key );
     if ( false !== $cached ) {
         return rest_ensure_response( $cached );
@@ -338,8 +340,8 @@ function soheil_rest_search( WP_REST_Request $request ) {
     $args = array(
         's'              => $term,
         'post_type'      => $post_types,
-        'posts_per_page' => 5,
-        'orderby'        => 'relevance',
+        'posts_per_page' => $fuzzy ? 20 : 5,
+        'orderby'        => $fuzzy ? 'title' : 'relevance',
     );
 
     if ( ! empty( $ids ) ) {
@@ -351,12 +353,32 @@ function soheil_rest_search( WP_REST_Request $request ) {
     $results = array();
 
     foreach ( $query->posts as $post ) {
-        $results[] = array(
+        $item = array(
             'id'       => $post->ID,
             'title'    => get_the_title( $post ),
             'link'     => get_permalink( $post ),
             'headings' => get_post_meta( $post->ID, 'soheil_headings', true ),
         );
+
+        if ( $fuzzy ) {
+            $item['score'] = levenshtein( mb_strtolower( $term ), mb_strtolower( $post->post_title ) );
+        }
+
+        $results[] = $item;
+    }
+
+    if ( $fuzzy ) {
+        usort(
+            $results,
+            function ( $a, $b ) {
+                return $a['score'] <=> $b['score'];
+            }
+        );
+        $results = array_slice( $results, 0, 5 );
+        foreach ( $results as &$r ) {
+            unset( $r['score'] );
+        }
+        unset( $r );
     }
 
     wp_reset_postdata();
