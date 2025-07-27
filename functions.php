@@ -277,6 +277,12 @@ function soheil_rest_search( WP_REST_Request $request ) {
     $ids        = $request->get_param( 'ids' );
     $ids        = $ids ? array_map( 'intval', explode( ',', $ids ) ) : array();
 
+    $cache_key = 'soheil_search_' . md5( $term . '|' . implode( ',', $post_types ) . '|' . implode( ',', $ids ) );
+    $cached    = get_transient( $cache_key );
+    if ( false !== $cached ) {
+        return rest_ensure_response( $cached );
+    }
+
     $args = array(
         's'              => $term,
         'post_type'      => $post_types,
@@ -301,6 +307,8 @@ function soheil_rest_search( WP_REST_Request $request ) {
     }
 
     wp_reset_postdata();
+
+    set_transient( $cache_key, $results, 10 * MINUTE_IN_SECONDS );
 
     return rest_ensure_response( $results );
 }
