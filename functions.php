@@ -291,6 +291,35 @@ function soheil_save_headings( $post_id, $post, $update ) {
 add_action( 'save_post', 'soheil_save_headings', 10, 3 );
 
 /**
+ * Clear cached search results.
+ */
+function soheil_clear_search_transients( $post_id = 0 ) {
+    if ( $post_id && ( wp_is_post_autosave( $post_id ) || wp_is_post_revision( $post_id ) ) ) {
+        return;
+    }
+
+    global $wpdb;
+    $like       = $wpdb->esc_like( 'soheil_search_' ) . '%';
+    $transients = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", '_transient_' . $like ) );
+
+    foreach ( $transients as $option ) {
+        $key = substr( $option, strlen( '_transient_' ) );
+        delete_transient( $key );
+    }
+
+    if ( is_multisite() ) {
+        $transients = $wpdb->get_col( $wpdb->prepare( "SELECT meta_key FROM {$wpdb->sitemeta} WHERE meta_key LIKE %s", '_site_transient_' . $like ) );
+        foreach ( $transients as $option ) {
+            $key = substr( $option, strlen( '_site_transient_' ) );
+            delete_site_transient( $key );
+        }
+    }
+}
+
+add_action( 'save_post', 'soheil_clear_search_transients', 20 );
+add_action( 'deleted_post', 'soheil_clear_search_transients' );
+
+/**
  * REST API endpoint for live search.
  */
 function soheil_rest_search( WP_REST_Request $request ) {
