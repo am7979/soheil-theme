@@ -12,6 +12,9 @@
         let timer;
         let controller;
 
+        const debounce = opts?.debounce ?? window.soheilSearch.debounce ?? 300;
+        const minLength = opts?.minLength ?? window.soheilSearch.minLength ?? 3;
+
         function render(term, items){
             let html = '<p class="text-xs font-bold uppercase tracking-wider p-2" style="color: var(--text-muted);">' + soheilSearch.resultsLabel + '</p>';
             if(items.length){
@@ -25,7 +28,7 @@
         input.addEventListener('input', () => {
             const term = input.value.trim();
             clearTimeout(timer);
-            if(term.length >= 3){
+            if(term.length >= minLength){
                 timer = setTimeout(() => {
                     const cacheKey = term + ':' + (opts?.type || '') + ':' + (opts?.ids?.join(',') || '');
                     if(cache.has(cacheKey)){
@@ -44,7 +47,7 @@
                             render(term, items);
                         })
                         .catch(() => {});
-                }, 300);
+                }, debounce);
             } else {
                 container.innerHTML = original;
             }

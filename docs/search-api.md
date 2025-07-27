@@ -17,7 +17,16 @@ Example request:
 ```javascript
 initLiveSearch('my-input','my-results',{type:'product'});
 ```
-The header search field is initialized automatically. Results replace the default suggestions once three or more characters are typed.
+The header search field is initialized automatically. Results replace the default suggestions once a minimum number of characters are typed.
+
+The optional `opts` parameter supports:
+
+- `type` – comma separated post types
+- `ids` – array of post IDs
+- `debounce` – delay in milliseconds before a request is triggered (default `300`)
+- `minLength` – minimum characters required to run a search (default `3`)
+
+You can modify the default `debounce` and `minLength` globally via the `soheil_search_debounce` and `soheil_search_min_length` filters in PHP.
 
 ## Performance notes
 
