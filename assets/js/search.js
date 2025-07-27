@@ -69,6 +69,10 @@
             if(filterParams){
                 filterParams.forEach((v,k)=>params.append(k,v));
             }
+            const startTime = performance.now();
+            if(window.performance && performance.mark){
+                performance.mark('live-search-start');
+            }
             fetch(soheilSearch.endpoint + '?' + params.toString(), {signal: controller.signal})
                 .then(r => r.json())
                 .then(data => {
@@ -77,7 +81,15 @@
                     currentPage = page;
                     render(term, data.items, append);
                 })
-                .catch(() => {});
+                .catch(() => {})
+                .finally(() => {
+                    const latency = performance.now() - startTime;
+                    if(window.performance && performance.mark){
+                        performance.mark('live-search-end');
+                        performance.measure('live-search-fetch', 'live-search-start', 'live-search-end');
+                    }
+                    console.log('Live search request latency: ' + latency.toFixed(2) + 'ms');
+                });
         }
 
         input.addEventListener('input', () => {
