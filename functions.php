@@ -99,11 +99,15 @@ function soheil_enqueue_assets() {
     ) );
 
     wp_enqueue_script( 'soheil-search', get_template_directory_uri() . '/assets/js/search.js', array(), null, true );
+    $debounce   = apply_filters( 'soheil_search_debounce', 300 );
+    $min_length = apply_filters( 'soheil_search_min_length', 3 );
     wp_localize_script( 'soheil-search', 'soheilSearch', array(
         'endpoint'     => esc_url_raw( rest_url( 'soheil/v1/search' ) ),
         'resultsLabel' => __( 'Search Results', 'soheil' ),
         'topLabel'     => __( 'Top Searches', 'soheil' ),
         'noResults'    => __( 'Nothing Found', 'soheil' ),
+        'debounce'     => (int) $debounce,
+        'minLength'    => (int) $min_length,
     ) );
 }
 add_action( 'wp_enqueue_scripts', 'soheil_enqueue_assets' );
