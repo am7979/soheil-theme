@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Soheil 0.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/soheil-theme\n"
-"POT-Creation-Date: 2025-07-27T07:57:20+00:00\n"
+"POT-Creation-Date: 2025-07-27T09:15:05+00:00\n"
 "PO-Revision-Date: 2025-07-26T10:17:22+00:00\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -58,7 +58,7 @@ msgstr ""
 msgid "Contact Us"
 msgstr ""
 
-#: archive.php:14 archive.php:28 home.php:10 single-amp.php:34
+#: archive.php:14 archive.php:28 home.php:10 single-amp.php:34 single.php:32
 msgid "Home"
 msgstr ""
 
@@ -336,7 +336,11 @@ msgstr ""
 msgid "Privacy Policy"
 msgstr ""
 
-#: functions.php:242
+#: functions.php:214 page-terms-conditions.php:10
+msgid "Terms & Conditions"
+msgstr ""
+
+#: functions.php:259
 #, php-format
 msgid "%s min read"
 msgid_plural "%s mins read"
@@ -393,7 +397,7 @@ msgid ""
 "topical authority and can answer common questions related to the category."
 msgstr ""
 
-#: home.php:77
+#: home.php:77 single.php:156
 msgid "Ad"
 msgstr ""
 
@@ -928,6 +932,7 @@ msgid "Last updated: July 23, 2025"
 msgstr ""
 
 #: page-privacy-policy.php:23 page-privacy-policy.php:37
+#: page-terms-conditions.php:23 page-terms-conditions.php:36
 msgid "On this page"
 msgstr ""
 
@@ -1072,6 +1077,101 @@ msgstr ""
 msgid "Accept"
 msgstr ""
 
+#. Template Name of the theme
+msgid "Terms & Conditions Page"
+msgstr ""
+
+#: page-terms-conditions.php:12
+msgid "Effective Date: July 23, 2025"
+msgstr ""
+
+#: page-terms-conditions.php:27
+msgid "User Accounts"
+msgstr ""
+
+#: page-terms-conditions.php:28
+msgid "Content Ownership"
+msgstr ""
+
+#: page-terms-conditions.php:29
+msgid "Termination"
+msgstr ""
+
+#: page-terms-conditions.php:30
+msgid "Limitation of Liability"
+msgstr ""
+
+#: page-terms-conditions.php:31
+msgid "Governing Law"
+msgstr ""
+
+#: page-terms-conditions.php:38 page-terms-conditions.php:48
+msgid "1. User Accounts"
+msgstr ""
+
+#: page-terms-conditions.php:39 page-terms-conditions.php:53
+msgid "2. Content Ownership"
+msgstr ""
+
+#: page-terms-conditions.php:40 page-terms-conditions.php:57
+msgid "3. Termination"
+msgstr ""
+
+#: page-terms-conditions.php:41 page-terms-conditions.php:61
+msgid "4. Limitation of Liability"
+msgstr ""
+
+#: page-terms-conditions.php:42 page-terms-conditions.php:65
+msgid "5. Governing Law"
+msgstr ""
+
+#: page-terms-conditions.php:49
+msgid ""
+"When you create an account with us, you must provide us information that is "
+"accurate, complete, and current at all times. Failure to do so constitutes a "
+"breach of the Terms, which may result in immediate termination of your "
+"account on our Service."
+msgstr ""
+
+#: page-terms-conditions.php:50
+msgid ""
+"You are responsible for safeguarding the password that you use to access the "
+"Service and for any activities or actions under your password, whether your "
+"password is with our Service or a third-party service."
+msgstr ""
+
+#: page-terms-conditions.php:54
+msgid ""
+"Our Service allows you to post, link, store, share and otherwise make "
+"available certain information, text, graphics, videos, or other material "
+"(\"Content\"). You are responsible for the Content that you post to the "
+"Service, including its legality, reliability, and appropriateness."
+msgstr ""
+
+#: page-terms-conditions.php:58
+msgid ""
+"We may terminate or suspend your account immediately, without prior notice "
+"or liability, for any reason whatsoever, including without limitation if you "
+"breach the Terms. Upon termination, your right to use the Service will "
+"immediately cease."
+msgstr ""
+
+#: page-terms-conditions.php:62
+msgid ""
+"In no event shall [YourSite Name], nor its directors, employees, partners, "
+"agents, suppliers, or affiliates, be liable for any indirect, incidental, "
+"special, consequential or punitive damages, including without limitation, "
+"loss of profits, data, use, goodwill, or other intangible losses, resulting "
+"from your access to or use of or inability to access or use the Service."
+msgstr ""
+
+#: page-terms-conditions.php:66
+msgid ""
+"These Terms shall be governed and construed in accordance with the laws of "
+"the jurisdiction in which [Your Company Name] is established, without regard "
+"to its conflict of law provisions."
+msgstr ""
+
 #: search.php:12
 #, php-format
 msgid "%1$s result for \"%2$s\""
@@ -1121,13 +1221,45 @@ msgctxt "placeholder"
 msgid "Try searching for something else..."
 msgstr ""
 
-#: single-amp.php:41
+#: single-amp.php:41 single.php:44
 #, php-format
 msgid "By %s"
 msgstr ""
 
 #: single-amp.php:58
 msgid "View Full Version"
+msgstr ""
+
+#: single.php:24
+msgid "Copied!"
+msgstr ""
+
+#: single.php:72
+msgid "In this article"
+msgstr ""
+
+#: single.php:82
+msgid "&larr; Previous Post"
+msgstr ""
+
+#: single.php:83
+msgid "Next Post &rarr;"
+msgstr ""
+
+#: single.php:98
+msgid "You Might Also Like"
+msgstr ""
+
+#: single.php:152
+msgid "Search"
+msgstr ""
+
+#: single.php:153
+msgid "Search articles..."
+msgstr ""
+
+#: single.php:158
+msgid "Ad Banner 300x250"
 msgstr ""
 
 #: template-parts/content-none.php:2
@@ -1170,35 +1302,3 @@ msgstr "عضو شدید!"
 #: template-parts/popup.php:34
 msgid "Thanks for subscribing. Check your inbox for a confirmation email."
 msgstr "با تشکر از عضویت شما. لطفاً برای تأیید ایمیل خود را بررسی کنید."
-
-#: single.php:24
-msgid "Copied!"
-msgstr ""
-
-#: single.php:72
-msgid "In this article"
-msgstr ""
-
-#: single.php:82
-msgid "&larr; Previous Post"
-msgstr ""
-
-#: single.php:83
-msgid "Next Post &rarr;"
-msgstr ""
-
-#: single.php:98
-msgid "You Might Also Like"
-msgstr ""
-
-#: single.php:152
-msgid "Search"
-msgstr ""
-
-#: single.php:153
-msgid "Search articles..."
-msgstr ""
-
-#: single.php:158
-msgid "Ad Banner 300x250"
-msgstr ""

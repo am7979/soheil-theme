@@ -205,6 +205,23 @@ function soheil_create_privacy_policy_page() {
 add_action( 'after_switch_theme', 'soheil_create_privacy_policy_page' );
 
 /**
+ * Auto-create the Terms & Conditions page on theme activation.
+ */
+function soheil_create_terms_conditions_page() {
+    $slug = 'terms-conditions';
+    if ( null === get_page_by_path( $slug ) ) {
+        wp_insert_post( array(
+            'post_title'   => __( 'Terms & Conditions', 'soheil' ),
+            'post_name'    => $slug,
+            'post_status'  => 'publish',
+            'post_type'    => 'page',
+            'page_template' => 'page-terms-conditions.php',
+        ) );
+    }
+}
+add_action( 'after_switch_theme', 'soheil_create_terms_conditions_page' );
+
+/**
  * Register AMP endpoint and template handling.
  */
 function soheil_add_amp_endpoint() {
