@@ -105,4 +105,34 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { threshold: 0.5 });
         counters.forEach(c => observer.observe(c));
     }
+
+    const progressBar = document.getElementById('reading-progress-bar');
+    if (progressBar) {
+        window.addEventListener('scroll', () => {
+            const height = document.documentElement.scrollHeight - window.innerHeight;
+            if (height > 0) {
+                const scrolled = (window.scrollY / height) * 100;
+                progressBar.style.width = scrolled + '%';
+            }
+        });
+    }
+
+    const copyDesktop = document.getElementById('copy-link-btn');
+    const tooltipDesktop = document.getElementById('copy-tooltip');
+    if (copyDesktop) {
+        copyDesktop.addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).catch(() => {
+                const t = document.createElement('input');
+                t.value = window.location.href;
+                document.body.appendChild(t);
+                t.select();
+                document.execCommand('copy');
+                document.body.removeChild(t);
+            });
+            if (tooltipDesktop) {
+                tooltipDesktop.classList.add('visible');
+                setTimeout(() => tooltipDesktop.classList.remove('visible'), 2000);
+            }
+        });
+    }
 });
