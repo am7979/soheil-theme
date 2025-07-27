@@ -167,6 +167,23 @@ function soheil_create_date_archive_page() {
 add_action( 'after_switch_theme', 'soheil_create_date_archive_page' );
 
 /**
+ * Auto-create the FAQ page on theme activation.
+ */
+function soheil_create_faq_page() {
+    $slug = 'faq';
+    if ( null === get_page_by_path( $slug ) ) {
+        wp_insert_post( array(
+            'post_title'   => __( 'FAQ', 'soheil' ),
+            'post_name'    => $slug,
+            'post_status'  => 'publish',
+            'post_type'    => 'page',
+            'page_template' => 'page-faq.php',
+        ) );
+    }
+}
+add_action( 'after_switch_theme', 'soheil_create_faq_page' );
+
+/**
  * Register AMP endpoint and template handling.
  */
 function soheil_add_amp_endpoint() {

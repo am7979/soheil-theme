@@ -43,10 +43,10 @@ Additionally, whenever new text is added during this process, update the transla
     - [x] WordPress template or auto-generated page
     - [x] Styles merged into `style.css`
     - [x] Fallback HTML and `template-parts/json/date-archive.json`
-- **faq.html**
-  - [ ] WordPress template or auto-generated page
-  - [ ] Styles merged into `style.css`
-  - [ ] Fallback HTML and `template-parts/json/faq.json`
+ - **faq.html**
+   - [x] WordPress template or auto-generated page
+   - [x] Styles merged into `style.css`
+   - [x] Fallback HTML and `template-parts/json/faq.json`
 - **header-footer.html**
   - [x] WordPress template or auto-generated page
   - [x] Styles merged into `style.css`
