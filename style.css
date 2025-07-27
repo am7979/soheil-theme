@@ -714,3 +714,84 @@ Text Domain: soheil
 .popup-overlay.visible .popup-modal {
     transform: scale(1);
 }
+
+/* Privacy Policy Styles */
+.content-section h2 {
+    font-size: 1.875rem;
+    font-weight: 800;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    padding-top: 4rem;
+    margin-top: -4rem;
+}
+.content-section p,
+.content-section ul {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+.content-section ul {
+    list-style-position: inside;
+    list-style-type: disc;
+}
+.content-section a {
+    color: var(--accent-1);
+    text-decoration: underline;
+}
+.toc-sidebar {
+    position: sticky;
+    top: 5rem;
+}
+.toc-sidebar a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+    border-left: 2px solid transparent;
+}
+.toc-sidebar a:hover {
+    background-color: var(--surface);
+    color: var(--text-primary);
+}
+.toc-sidebar a.active {
+    color: var(--primary);
+    font-weight: 700;
+    border-left-color: var(--primary);
+}
+.gdpr-banner {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+    z-index: 50;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+.gdpr-banner.hidden {
+    opacity: 0;
+    transform: translateY(100%);
+    pointer-events: none;
+}
+@media print {
+    body {
+        font-size: 12pt;
+        color: #000;
+        background-color: #fff;
+    }
+    .no-print {
+        display: none;
+    }
+    .content-section h2 {
+        padding-top: 0;
+        margin-top: 2rem;
+        page-break-before: auto;
+        page-break-after: avoid;
+    }
+    a {
+        color: #000 !important;
+        text-decoration: underline;
+    }
+}

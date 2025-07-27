@@ -188,6 +188,23 @@ function soheil_create_faq_page() {
 add_action( 'after_switch_theme', 'soheil_create_faq_page' );
 
 /**
+ * Auto-create the Privacy Policy page on theme activation.
+ */
+function soheil_create_privacy_policy_page() {
+    $slug = 'privacy-policy';
+    if ( null === get_page_by_path( $slug ) ) {
+        wp_insert_post( array(
+            'post_title'   => __( 'Privacy Policy', 'soheil' ),
+            'post_name'    => $slug,
+            'post_status'  => 'publish',
+            'post_type'    => 'page',
+            'page_template' => 'page-privacy-policy.php',
+        ) );
+    }
+}
+add_action( 'after_switch_theme', 'soheil_create_privacy_policy_page' );
+
+/**
  * Register AMP endpoint and template handling.
  */
 function soheil_add_amp_endpoint() {

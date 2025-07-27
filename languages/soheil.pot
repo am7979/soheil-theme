@@ -929,3 +929,127 @@ msgstr ""
 #: template-parts/popup.php:26
 msgid "Thanks for subscribing. Check your inbox for a confirmation email."
 msgstr ""
+
+#. Template Name of the theme
+msgid "Privacy Policy Page"
+msgstr ""
+
+#: page-privacy-policy.php:10
+msgid "Privacy Policy"
+msgstr ""
+
+#: page-privacy-policy.php:12
+msgid "Last updated: July 23, 2025"
+msgstr ""
+
+#: page-privacy-policy.php:23 page-privacy-policy.php:37
+msgid "On this page"
+msgstr ""
+
+#: page-privacy-policy.php:27 page-privacy-policy.php:39
+msgid "Introduction"
+msgstr ""
+
+#: page-privacy-policy.php:28 page-privacy-policy.php:40
+msgid "Information We Collect"
+msgstr ""
+
+#: page-privacy-policy.php:29 page-privacy-policy.php:41
+msgid "How We Use Information"
+msgstr ""
+
+#: page-privacy-policy.php:30 page-privacy-policy.php:42
+msgid "Cookies"
+msgstr ""
+
+#: page-privacy-policy.php:31 page-privacy-policy.php:43
+msgid "Your Rights"
+msgstr ""
+
+#: page-privacy-policy.php:50
+msgid "1. Introduction"
+msgstr ""
+
+#: page-privacy-policy.php:51
+msgid "Welcome to [YourSite Name]. We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about our policy, or our practices with regards to your personal information, please contact us at [contact@yoursite.com]."
+msgstr ""
+
+#: page-privacy-policy.php:52
+msgid "When you visit our website and use our services, you trust us with your personal information. We take your privacy very seriously. In this privacy notice, we describe our privacy policy. We seek to explain to you in the clearest way possible what information we collect, how we use it and what rights you have in relation to it."
+msgstr ""
+
+#: page-privacy-policy.php:55
+msgid "2. Information We Collect"
+msgstr ""
+
+#: page-privacy-policy.php:56
+msgid "We collect personal information that you voluntarily provide to us when you register on the website, express an interest in obtaining information about us or our products and services, when you participate in activities on the website or otherwise when you contact us."
+msgstr ""
+
+#: page-privacy-policy.php:57
+msgid "The personal information that we collect depends on the context of your interactions with us and the website, the choices you make and the products and features you use. The personal information we collect may include the following:"
+msgstr ""
+
+#: page-privacy-policy.php:59
+msgid "Names"
+msgstr ""
+
+#: page-privacy-policy.php:60
+msgid "Email addresses"
+msgstr ""
+
+#: page-privacy-policy.php:61
+msgid "Usernames and passwords"
+msgstr ""
+
+#: page-privacy-policy.php:62
+msgid "Contact preferences"
+msgstr ""
+
+#: page-privacy-policy.php:66
+msgid "3. How We Use Your Information"
+msgstr ""
+
+#: page-privacy-policy.php:67
+msgid "We use personal information collected via our website for a variety of business purposes described below. We process your personal information for these purposes in reliance on our legitimate business interests, in order to enter into or perform a contract with you, with your consent, and/or for compliance with our legal obligations."
+msgstr ""
+
+#: page-privacy-policy.php:70
+msgid "4. Cookies and Similar Technologies"
+msgstr ""
+
+#: page-privacy-policy.php:71
+msgid "We may use cookies and similar tracking technologies like web beacons and pixels to access or store information. Specific information about how we use such technologies and how you can refuse certain cookies is set out in our Cookie Policy."
+msgstr ""
+
+#: page-privacy-policy.php:74
+msgid "5. Your Privacy Rights"
+msgstr ""
+
+#: page-privacy-policy.php:75
+msgid "In some regions (like the European Economic Area), you have rights that allow you greater access to and control over your personal information. You may review, change, or terminate your account at any time."
+msgstr ""
+
+#: page-privacy-policy.php:78
+msgid "6. Contact Us"
+msgstr ""
+
+#: page-privacy-policy.php:79
+msgid "If you have questions or comments about this policy, you may email us at [contact@yoursite.com] or by post to:"
+msgstr ""
+
+#: page-privacy-policy.php:80
+msgid "[Your Company Name] [Your Address] [City, State, Zip Code]"
+msgstr ""
+
+#: page-privacy-policy.php:89
+msgid "We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies."
+msgstr ""
+
+#: page-privacy-policy.php:90
+msgid "Learn more"
+msgstr ""
+
+#: page-privacy-policy.php:93
+msgid "Accept"
+msgstr ""

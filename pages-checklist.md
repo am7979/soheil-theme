@@ -64,9 +64,9 @@ Additionally, whenever new text is added during this process, update the transla
   - [x] Styles merged into `style.css`
   - [x] Fallback HTML and `template-parts/json/pop-up.json`
 - **privacy-policy.html**
-  - [ ] WordPress template or auto-generated page
-  - [ ] Styles merged into `style.css`
-  - [ ] Fallback HTML and `template-parts/json/privacy-policy.json`
+  - [x] WordPress template or auto-generated page
+  - [x] Styles merged into `style.css`
+  - [x] Fallback HTML and `template-parts/json/privacy-policy.json`
 - **search-results.html**
   - [ ] WordPress template or auto-generated page
   - [ ] Styles merged into `style.css`
