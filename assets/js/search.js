@@ -19,6 +19,25 @@
         const minLength = opts?.minLength ?? window.soheilSearch.minLength ?? 3;
         const fuzzy = opts?.fuzzy === true;
         const perPage = opts?.perPage ?? 5;
+        let activeIndex = -1;
+
+        function updateActive(){
+            const links = container.querySelectorAll('.live-results a');
+            links.forEach((el,i)=>{
+                if(i===activeIndex){
+                    el.classList.add('active');
+                    el.setAttribute('aria-selected','true');
+                    input.setAttribute('aria-activedescendant', el.id);
+                    el.scrollIntoView({block:'nearest'});
+                }else{
+                    el.classList.remove('active');
+                    el.setAttribute('aria-selected','false');
+                }
+            });
+            if(activeIndex===-1){
+                input.removeAttribute('aria-activedescendant');
+            }
+        }
 
         function render(term, items, append){
             const label = fuzzy ? soheilSearch.similarLabel : soheilSearch.resultsLabel;
@@ -26,7 +45,11 @@
                 container.innerHTML = '<p class="text-xs font-bold uppercase tracking-wider p-2" style="color: var(--text-muted);">' + label + '</p>' + '<div class="live-results"></div><div class="load-more"></div>';
             }
             const resultsEl = container.querySelector('.live-results');
-            const html = items.map(it => '<a href="' + it.link + '" class="block p-2 text-sm rounded-md">' + highlight(it.title, term) + '</a>').join('');
+            const idxOffset = append ? resultsEl.querySelectorAll('a').length : 0;
+            const html = items.map((it,i) => {
+                const id = suggestionsId + '-item-' + (idxOffset + i);
+                return '<a id="' + id + '" role="option" aria-selected="false" href="' + it.link + '" class="block p-2 text-sm rounded-md">' + highlight(it.title, term) + '</a>';
+            }).join('');
             if(append){
                 resultsEl.insertAdjacentHTML('beforeend', html);
             }else{
@@ -48,6 +71,10 @@
             } else {
                 loadMoreEl.innerHTML = '';
             }
+            if(!append){
+                activeIndex = -1;
+            }
+            updateActive();
         }
 
         function fetchResults(term, page, append){
@@ -103,6 +130,26 @@
                 }, debounce);
             } else {
                 container.innerHTML = original;
+                activeIndex = -1;
+                updateActive();
+            }
+        });
+        input.addEventListener('keydown', (e) => {
+            const links = container.querySelectorAll('.live-results a');
+            if(!links.length) return;
+            if(e.key === 'ArrowDown'){
+                e.preventDefault();
+                activeIndex = (activeIndex + 1) % links.length;
+                updateActive();
+            } else if(e.key === 'ArrowUp'){
+                e.preventDefault();
+                activeIndex = (activeIndex - 1 + links.length) % links.length;
+                updateActive();
+            } else if(e.key === 'Enter'){
+                if(activeIndex >= 0){
+                    e.preventDefault();
+                    links[activeIndex].click();
+                }
             }
         });
     };
