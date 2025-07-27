@@ -12,20 +12,72 @@
         const cache = new Map();
         let timer;
         let controller;
+        let currentPage = 1;
+        let totalPages = 1;
 
         const debounce = opts?.debounce ?? window.soheilSearch.debounce ?? 300;
         const minLength = opts?.minLength ?? window.soheilSearch.minLength ?? 3;
         const fuzzy = opts?.fuzzy === true;
+        const perPage = opts?.perPage ?? 5;
 
-        function render(term, items){
+        function render(term, items, append){
             const label = fuzzy ? soheilSearch.similarLabel : soheilSearch.resultsLabel;
-            let html = '<p class="text-xs font-bold uppercase tracking-wider p-2" style="color: var(--text-muted);">' + label + '</p>';
-            if(items.length){
-                html += items.map(it => '<a href="' + it.link + '" class="block p-2 text-sm rounded-md">' + highlight(it.title, term) + '</a>').join('');
-            } else {
-                html += '<span class="block p-2 text-sm">' + soheilSearch.noResults + '</span>';
+            if(!append){
+                container.innerHTML = '<p class="text-xs font-bold uppercase tracking-wider p-2" style="color: var(--text-muted);">' + label + '</p>' + '<div class="live-results"></div><div class="load-more"></div>';
             }
-            container.innerHTML = html;
+            const resultsEl = container.querySelector('.live-results');
+            const html = items.map(it => '<a href="' + it.link + '" class="block p-2 text-sm rounded-md">' + highlight(it.title, term) + '</a>').join('');
+            if(append){
+                resultsEl.insertAdjacentHTML('beforeend', html);
+            }else{
+                if(items.length){
+                    resultsEl.innerHTML = html;
+                }else{
+                    resultsEl.innerHTML = '<span class="block p-2 text-sm">' + soheilSearch.noResults + '</span>';
+                }
+            }
+            const loadMoreEl = container.querySelector('.load-more');
+            if(currentPage < totalPages){
+                loadMoreEl.innerHTML = '<button type="button" class="w-full p-2 text-sm" style="color: var(--accent-2);">' + soheilSearch.loadMore + '</button>';
+                const btn = loadMoreEl.querySelector('button');
+                btn.addEventListener('click', () => {
+                    btn.disabled = true;
+                    btn.textContent = soheilSearch.loading;
+                    fetchResults(term, currentPage + 1, true);
+                }, { once: true });
+            } else {
+                loadMoreEl.innerHTML = '';
+            }
+        }
+
+        function fetchResults(term, page, append){
+            const filterParams = filterForm ? new URLSearchParams(new FormData(filterForm)) : null;
+            const cacheKey = term + ':' + page + ':' + (opts?.type || '') + ':' + (opts?.ids?.join(',') || '') + ':' + (fuzzy ? '1' : '0') + ':' + (filterParams ? filterParams.toString() : '');
+            if(cache.has(cacheKey)){
+                const data = cache.get(cacheKey);
+                totalPages = data.total_pages;
+                currentPage = page;
+                render(term, data.items, append);
+                return;
+            }
+            if(controller) controller.abort();
+            controller = new AbortController();
+            const params = new URLSearchParams({q: term,page,per_page: perPage});
+            if(opts && opts.type) params.set('post_type', opts.type);
+            if(opts && opts.ids) params.set('ids', opts.ids.join(','));
+            if(fuzzy) params.set('fuzzy','1');
+            if(filterParams){
+                filterParams.forEach((v,k)=>params.append(k,v));
+            }
+            fetch(soheilSearch.endpoint + '?' + params.toString(), {signal: controller.signal})
+                .then(r => r.json())
+                .then(data => {
+                    cache.set(cacheKey, data);
+                    totalPages = data.total_pages;
+                    currentPage = page;
+                    render(term, data.items, append);
+                })
+                .catch(() => {});
         }
 
         input.addEventListener('input', () => {
@@ -33,28 +85,9 @@
             clearTimeout(timer);
             if(term.length >= minLength){
                 timer = setTimeout(() => {
-                    const filterParams = filterForm ? new URLSearchParams(new FormData(filterForm)) : null;
-                    const cacheKey = term + ':' + (opts?.type || '') + ':' + (opts?.ids?.join(',') || '') + ':' + (fuzzy ? '1' : '0') + ':' + (filterParams ? filterParams.toString() : '');
-                    if(cache.has(cacheKey)){
-                        render(term, cache.get(cacheKey));
-                        return;
-                    }
-                    if(controller) controller.abort();
-                    controller = new AbortController();
-                    const params = new URLSearchParams({q: term});
-                    if(opts && opts.type) params.set('post_type', opts.type);
-                    if(opts && opts.ids) params.set('ids', opts.ids.join(','));
-                    if(fuzzy) params.set('fuzzy','1');
-                    if(filterParams){
-                        filterParams.forEach((v,k)=>params.append(k,v));
-                    }
-                    fetch(soheilSearch.endpoint + '?' + params.toString(), {signal: controller.signal})
-                        .then(r => r.json())
-                        .then(items => {
-                            cache.set(cacheKey, items);
-                            render(term, items);
-                        })
-                        .catch(() => {});
+                    currentPage = 1;
+                    totalPages = 1;
+                    fetchResults(term, 1);
                 }, debounce);
             } else {
                 container.innerHTML = original;

@@ -7,6 +7,8 @@ The theme exposes a REST endpoint at `/wp-json/soheil/v1/search` for real-time r
 - `type` (string, optional): Comma separated post types (e.g. `post,page`).
 - `ids` (string, optional): Comma separated list of post IDs to limit the search.
 - `fuzzy` (int, optional): Set to `1` to sort results by similarity to the search term.
+- `page` (int, optional): Page of results to return.
+- `per_page` (int, optional): Number of items per page (max `20`).
 
 Example request:
 ```sh

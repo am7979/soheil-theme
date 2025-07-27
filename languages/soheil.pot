@@ -362,6 +362,14 @@ msgstr ""
 msgid "Nothing Found"
 msgstr ""
 
+#: functions.php:110
+msgid "Load more"
+msgstr ""
+
+#: functions.php:111
+msgid "Loading..."
+msgstr ""
+
 #: functions.php:121
 msgid "Header Widget Area"
 msgstr ""

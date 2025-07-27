@@ -402,6 +402,14 @@ msgstr "Top Searches"
 msgid "Nothing Found"
 msgstr ""
 
+#: functions.php:110
+msgid "Load more"
+msgstr "Load more"
+
+#: functions.php:111
+msgid "Loading..."
+msgstr "Loading..."
+
 #: functions.php:121
 msgid "Header Widget Area"
 msgstr ""
