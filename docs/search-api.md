@@ -6,14 +6,38 @@ The theme exposes a REST endpoint at `/wp-json/soheil/v1/search` for real-time r
 - `q` (string, required): Search term.
 - `type` (string, optional): Comma separated post types (e.g. `post,page`).
 - `ids` (string, optional): Comma separated list of post IDs to limit the search.
+- `category` (string, optional): Comma separated category slugs to filter results.
+- `post_type` (string, optional): Alias of `type`.
 - `fuzzy` (int, optional): Set to `1` to sort results by similarity to the search term.
 - `page` (int, optional): Page of results to return.
 - `per_page` (int, optional): Number of items per page (max `20`).
 
-Example request:
+Example requests:
 ```sh
+# Basic search scoped to posts
 /wp-json/soheil/v1/search?q=seo&type=post
+
+# Fuzzy match filtered by category with pagination
+
+/wp-json/soheil/v1/search?q=design&category=portfolio&fuzzy=1&page=2&per_page=10
 ```
+
+## Fuzzy search
+
+When `fuzzy=1` is supplied the endpoint sorts matches by similarity using
+Levenshtein distance. The JavaScript helper highlights results and limits the
+returned items to the five closest titles.
+
+## Filters
+
+Pass `category` or `post_type` parameters (or use a form with
+`id="search-filter-form"`) to narrow results. Multiple values may be supplied as
+comma separated lists.
+
+## Pagination
+
+`page` and `per_page` control pagination. Responses include a `total_pages`
+field so interfaces can implement "load more" behaviour.
 
 ## JavaScript helper
 `assets/js/search.js` exports a global `initLiveSearch(inputId, suggestionsId, opts)` function. Widgets can call it to attach live search behavior:
@@ -60,12 +84,16 @@ permalinks, tags, categories and stored headings.
 
 ## Search logs
 
-Every search request is logged in the `soheil_search_logs` option with the term
-used and the number of results found. To clear these logs run:
+Every request is logged in the `soheil_search_logs` option with the searched
+term and result count. View them with:
+
+```sh
+wp option get soheil_search_logs --format=json
+```
+
+Clear all stored entries when no longer needed:
 
 ```sh
 wp option delete soheil_search_logs
 ```
-
-This command removes all stored entries and frees space in the database.
 
