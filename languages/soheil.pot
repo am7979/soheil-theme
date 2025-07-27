@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-07-26T10:27:16+00:00\n"
+"POT-Creation-Date: 2025-07-27T07:24:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: soheil\n"
@@ -53,6 +53,8 @@ msgstr ""
 
 #: 404.php:46
 #: page-contact.php:21
+#: page-faq.php:91
+#: page-landing.php:101
 msgid "Contact Us"
 msgstr ""
 
@@ -189,6 +191,98 @@ msgstr ""
 msgid "Back to top"
 msgstr ""
 
+#: front-page.php:9
+msgid "Master Modern"
+msgstr ""
+
+#: front-page.php:10
+msgid "Web Development & SEO"
+msgstr ""
+
+#: front-page.php:13
+msgid "High-quality tutorials, in-depth articles, and practical courses to help you build faster, smarter, and rank higher."
+msgstr ""
+
+#: front-page.php:16
+msgid "Explore Courses"
+msgstr ""
+
+#: front-page.php:17
+msgid "Read Latest Articles"
+msgstr ""
+
+#: front-page.php:21
+msgid "Hero Illustration"
+msgstr ""
+
+#: front-page.php:30
+msgid "4.9 Star Rating"
+msgstr ""
+
+#: front-page.php:30
+msgid "Based on 500+ reviews"
+msgstr ""
+
+#: front-page.php:34
+msgid "25K+ Subscribers"
+msgstr ""
+
+#: front-page.php:34
+msgid "On our YouTube channel"
+msgstr ""
+
+#: front-page.php:38
+msgid "5K+ Students"
+msgstr ""
+
+#: front-page.php:38
+msgid "Enrolled in our courses"
+msgstr ""
+
+#: front-page.php:46
+msgid "Latest Articles"
+msgstr ""
+
+#: front-page.php:47
+msgid "View All"
+msgstr ""
+
+#: front-page.php:80
+msgid "Learn Web Development and SEO the Right Way"
+msgstr ""
+
+#: front-page.php:81
+msgid "This is the SEO rich text block. Here, you can elaborate on your mission, the topics you cover, and why your approach is unique. This content is crucial for ranking on high-value, broad keywords like \"learn web development\" or \"SEO tutorials\". Use H2 and H3 tags to structure your content logically and include internal links to your main categories or important articles."
+msgstr ""
+
+#: front-page.php:85
+msgid "What topics do you cover?"
+msgstr ""
+
+#: front-page.php:86
+msgid "We focus on modern JavaScript, performance optimization, and practical SEO strategies."
+msgstr ""
+
+#: front-page.php:89
+msgid "Who are the courses for?"
+msgstr ""
+
+#: front-page.php:90
+msgid "Our courses are designed for developers of all levels, from beginners looking to build a strong foundation to experienced pros wanting to stay on the cutting edge."
+msgstr ""
+
+#: front-page.php:98
+msgid "Join Thousands of Developers"
+msgstr ""
+
+#: front-page.php:99
+msgid "Subscribe to get our best content delivered straight to your inbox."
+msgstr ""
+
+#: front-page.php:101
+msgid "Subscribe Now"
+msgstr ""
+
 #: functions.php:21
 msgid "Primary Menu"
 msgstr ""
@@ -217,7 +311,15 @@ msgstr ""
 msgid "Contact"
 msgstr ""
 
-#: functions.php:187
+#: functions.php:159
+msgid "Date Archive"
+msgstr ""
+
+#: functions.php:176
+msgid "FAQ"
+msgstr ""
+
+#: functions.php:221
 #, php-format
 msgid "%s min read"
 msgid_plural "%s mins read"
@@ -426,10 +528,12 @@ msgid "Send us a message"
 msgstr ""
 
 #: page-contact.php:47
+#: page-landing.php:135
 msgid "Name"
 msgstr ""
 
 #: page-contact.php:51
+#: page-landing.php:139
 msgid "Email"
 msgstr ""
 
@@ -438,6 +542,7 @@ msgid "Subject"
 msgstr ""
 
 #: page-contact.php:59
+#: page-landing.php:143
 msgid "Message"
 msgstr ""
 
@@ -450,6 +555,7 @@ msgid "Privacy Policy"
 msgstr ""
 
 #: page-contact.php:69
+#: page-landing.php:147
 msgid "Send Message"
 msgstr ""
 
@@ -493,6 +599,273 @@ msgstr ""
 msgid "We are not currently accepting guest posts, but we appreciate your interest!"
 msgstr ""
 
+#. Template Name of the theme
+msgid "Date Archive Page"
+msgstr ""
+
+#: page-date-archive.php:26
+#, php-format
+msgid "Posts from %1$s %2$s"
+msgstr ""
+
+#: page-date-archive.php:27
+msgid "An archive of all articles published this month."
+msgstr ""
+
+#: page-date-archive.php:35
+msgid "Browse by Date"
+msgstr ""
+
+#: page-date-archive.php:37
+msgid "Year"
+msgstr ""
+
+#: page-date-archive.php:48
+msgid "Month"
+msgstr ""
+
+#: page-date-archive.php:77
+msgid "by"
+msgstr ""
+
+#: page-date-archive.php:81
+#, php-format
+msgid "In %s"
+msgstr ""
+
+#: page-date-archive.php:91
+msgid "Pagination"
+msgstr ""
+
+#. Template Name of the theme
+msgid "FAQ Page"
+msgstr ""
+
+#: page-faq.php:10
+msgid "Frequently Asked Questions"
+msgstr ""
+
+#: page-faq.php:12
+msgid "Have a question? We're here to help."
+msgstr ""
+
+#: page-faq.php:21
+msgid "Search questions..."
+msgstr ""
+
+#: page-faq.php:27
+msgid "All"
+msgstr ""
+
+#: page-faq.php:28
+msgid "General"
+msgstr ""
+
+#: page-faq.php:29
+msgid "Technical"
+msgstr ""
+
+#: page-faq.php:30
+msgid "Billing"
+msgstr ""
+
+#: page-faq.php:36
+msgid "What is this platform about?"
+msgstr ""
+
+#: page-faq.php:41
+msgid "This is a theme designed for content creators, focusing on SEO, performance, and a great reading experience. It provides various templates like this FAQ page to build a comprehensive website."
+msgstr ""
+
+#: page-faq.php:47
+msgid "What technologies are used?"
+msgstr ""
+
+#: page-faq.php:52
+msgid "The front-end is built with modern HTML, CSS (using Tailwind CSS for utility classes), and vanilla JavaScript for interactivity. It's designed to be a lightweight and fast WordPress theme."
+msgstr ""
+
+#: page-faq.php:58
+msgid "Is there a free version?"
+msgstr ""
+
+#: page-faq.php:63
+msgid "Currently, this is a premium theme. We may consider a free version with limited features in the future. Please subscribe to our newsletter for updates!"
+msgstr ""
+
+#: page-faq.php:69
+msgid "How do I get support?"
+msgstr ""
+
+#: page-faq.php:74
+msgid "You can reach out to us via the contact page for any questions or support requests. We typically respond within 24 business hours."
+msgstr ""
+
+#: page-faq.php:81
+msgid "No questions found matching your search."
+msgstr ""
+
+#: page-faq.php:87
+msgid "Still have a question?"
+msgstr ""
+
+#: page-faq.php:89
+msgid "If you can't find the answer you're looking for, please don't hesitate to reach out."
+msgstr ""
+
+#. Template Name of the theme
+msgid "Landing Page"
+msgstr ""
+
+#: page-landing.php:10
+msgid "Build Your Next Project Faster"
+msgstr ""
+
+#: page-landing.php:11
+msgid "A versatile, block-based page template that powers all your static and marketing pages with ease."
+msgstr ""
+
+#: page-landing.php:13
+msgid "Get Started Now"
+msgstr ""
+
+#: page-landing.php:14
+msgid "Learn More"
+msgstr ""
+
+#: page-landing.php:22
+msgid "Everything You Need"
+msgstr ""
+
+#: page-landing.php:24
+msgid "A library of pre-styled blocks to build any page you can imagine."
+msgstr ""
+
+#: page-landing.php:30
+msgid "Responsive Blocks"
+msgstr ""
+
+#: page-landing.php:32
+msgid "All components are mobile-first and scale perfectly to any screen size."
+msgstr ""
+
+#: page-landing.php:37
+msgid "Themeable"
+msgstr ""
+
+#: page-landing.php:39
+msgid "Easily switch between light and dark modes with a single click."
+msgstr ""
+
+#: page-landing.php:44
+msgid "Lightning Fast"
+msgstr ""
+
+#: page-landing.php:46
+msgid "Optimized for performance with lazy-loading and critical CSS."
+msgstr ""
+
+#: page-landing.php:56
+msgid "Feature"
+msgstr ""
+
+#: page-landing.php:59
+msgid "Drag, Drop, and Go Live"
+msgstr ""
+
+#: page-landing.php:61
+msgid "Our intuitive block editor allows you to build stunning pages in minutes, not hours. Customize every aspect, from padding and margins to background colors and button styles."
+msgstr ""
+
+#: page-landing.php:63
+msgid "Explore Blocks"
+msgstr ""
+
+#: page-landing.php:71
+msgid "Simple, Transparent Pricing"
+msgstr ""
+
+#: page-landing.php:73
+msgid "Choose the plan that's right for you."
+msgstr ""
+
+#: page-landing.php:78
+msgid "Starter"
+msgstr ""
+
+#: page-landing.php:81
+msgid "10 Blocks"
+msgstr ""
+
+#: page-landing.php:82
+msgid "1 User"
+msgstr ""
+
+#: page-landing.php:83
+msgid "Basic Support"
+msgstr ""
+
+#: page-landing.php:86
+#: page-landing.php:97
+msgid "Choose Plan"
+msgstr ""
+
+#: page-landing.php:90
+msgid "Pro"
+msgstr ""
+
+#: page-landing.php:93
+msgid "Unlimited Blocks"
+msgstr ""
+
+#: page-landing.php:94
+msgid "10 Users"
+msgstr ""
+
+#: page-landing.php:95
+msgid "Priority Support"
+msgstr ""
+
+#: page-landing.php:100
+msgid "Enterprise"
+msgstr ""
+
+#: page-landing.php:103
+msgid "Custom Features"
+msgstr ""
+
+#: page-landing.php:104
+msgid "Unlimited Users"
+msgstr ""
+
+#: page-landing.php:105
+msgid "Dedicated Support"
+msgstr ""
+
+#: page-landing.php:108
+msgid "Contact Sales"
+msgstr ""
+
+#: page-landing.php:117
+msgid "Ready to Get Started?"
+msgstr ""
+
+#: page-landing.php:118
+msgid "Launch your next landing page in minutes."
+msgstr ""
+
+#: page-landing.php:120
+msgid "Create Your Page"
+msgstr ""
+
+#: page-landing.php:128
+msgid "Get in Touch"
+msgstr ""
+
+#: page-landing.php:130
+msgid "Have questions? We'd love to hear from you."
+msgstr ""
+
 #: search.php:6
 #, php-format
 msgid "Search Results for: %s"
@@ -523,206 +896,4 @@ msgstr ""
 
 #: template-parts/content-none.php:4
 msgid "It seems we can\\x26rsquo;t find what you\\x26rsquo;re looking for."
-msgstr ""
-
-#. Template Name of the theme
-msgid "Date Archive Page"
-msgstr ""
-
-#: functions.php:159
-msgid "Date Archive"
-msgstr ""
-
-#: page-date-archive.php:19
-#, php-format
-msgid "Posts from %1$s %2$s"
-msgstr ""
-
-#: page-date-archive.php:20
-msgid "An archive of all articles published this month."
-msgstr ""
-
-#: page-date-archive.php:27
-msgid "Browse by Date"
-msgstr ""
-
-#: page-date-archive.php:29
-msgid "Year"
-msgstr ""
-
-#: page-date-archive.php:34
-msgid "Month"
-msgstr ""
-
-#: page-date-archive.php:67
-msgid "Pagination"
-msgstr ""
-
-#. Template Name of the theme
-msgid "FAQ Page"
-msgstr ""
-
-#: functions.php:172
-msgid "FAQ"
-msgstr ""
-
-#: page-faq.php:9
-msgid "Frequently Asked Questions"
-msgstr ""
-
-#: page-faq.php:10
-msgid "Have a question? We're here to help."
-msgstr ""
-
-#: page-faq.php:15
-msgid "Search questions..."
-msgstr ""
-
-#: page-faq.php:18
-msgid "All"
-msgstr ""
-
-#: page-faq.php:19
-msgid "General"
-msgstr ""
-
-#: page-faq.php:20
-msgid "Technical"
-msgstr ""
-
-#: page-faq.php:21
-msgid "Billing"
-msgstr ""
-
-#: page-faq.php:25
-msgid "What is this platform about?"
-msgstr ""
-
-#: page-faq.php:27
-msgid "This is a theme designed for content creators, focusing on SEO, performance, and a great reading experience. It provides various templates like this FAQ page to build a comprehensive website."
-msgstr ""
-
-#: page-faq.php:31
-msgid "What technologies are used?"
-msgstr ""
-
-#: page-faq.php:33
-msgid "The front-end is built with modern HTML, CSS (using Tailwind CSS for utility classes), and vanilla JavaScript for interactivity. It's designed to be a lightweight and fast WordPress theme."
-msgstr ""
-
-#: page-faq.php:37
-msgid "Is there a free version?"
-msgstr ""
-
-#: page-faq.php:39
-msgid "Currently, this is a premium theme. We may consider a free version with limited features in the future. Please subscribe to our newsletter for updates!"
-msgstr ""
-
-#: page-faq.php:43
-msgid "How do I get support?"
-msgstr ""
-
-#: page-faq.php:45
-msgid "You can reach out to us via the contact page for any questions or support requests. We typically respond within 24 business hours."
-msgstr ""
-
-#: page-faq.php:49
-msgid "No questions found matching your search."
-msgstr ""
-
-#: page-faq.php:54
-msgid "Still have a question?"
-msgstr ""
-
-#: page-faq.php:55
-msgid "If you can't find the answer you're looking for, please don't hesitate to reach out."
-msgstr ""
-
-
-#: front-page.php:8
-msgid "Master Modern"
-msgstr ""
-
-#: front-page.php:9
-msgid "Web Development & SEO"
-msgstr ""
-
-#: front-page.php:12
-msgid "High-quality tutorials, in-depth articles, and practical courses to help you build faster, smarter, and rank higher."
-msgstr ""
-
-#: front-page.php:16
-msgid "Explore Courses"
-msgstr ""
-
-#: front-page.php:17
-msgid "Read Latest Articles"
-msgstr ""
-
-#: front-page.php:30
-msgid "4.9 Star Rating"
-msgstr ""
-
-#: front-page.php:30
-msgid "Based on 500+ reviews"
-msgstr ""
-
-#: front-page.php:33
-msgid "25K+ Subscribers"
-msgstr ""
-
-#: front-page.php:33
-msgid "On our YouTube channel"
-msgstr ""
-
-#: front-page.php:36
-msgid "5K+ Students"
-msgstr ""
-
-#: front-page.php:36
-msgid "Enrolled in our courses"
-msgstr ""
-
-#: front-page.php:44
-msgid "Latest Articles"
-msgstr ""
-
-#: front-page.php:45
-msgid "View All"
-msgstr ""
-
-#: front-page.php:78
-msgid "Learn Web Development and SEO the Right Way"
-msgstr ""
-
-#: front-page.php:79
-msgid "This is the SEO rich text block. Here, you can elaborate on your mission, the topics you cover, and why your approach is unique. This content is crucial for ranking on high-value, broad keywords like \"learn web development\" or \"SEO tutorials\". Use H2 and H3 tags to structure your content logically and include internal links to your main categories or important articles."
-msgstr ""
-
-#: front-page.php:84
-msgid "What topics do you cover?"
-msgstr ""
-
-#: front-page.php:85
-msgid "We focus on modern JavaScript, performance optimization, and practical SEO strategies."
-msgstr ""
-
-#: front-page.php:87
-msgid "Who are the courses for?"
-msgstr ""
-
-#: front-page.php:88
-msgid "Our courses are designed for developers of all levels, from beginners looking to build a strong foundation to experienced pros wanting to stay on the cutting edge."
-msgstr ""
-
-#: front-page.php:96
-msgid "Join Thousands of Developers"
-msgstr ""
-
-#: front-page.php:97
-msgid "Subscribe to get our best content delivered straight to your inbox."
-msgstr ""
-
-#: front-page.php:100
-msgid "Subscribe Now"
 msgstr ""

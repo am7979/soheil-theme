@@ -55,10 +55,10 @@ Additionally, whenever new text is added during this process, update the transla
   - [x] WordPress template or auto-generated page
   - [x] Styles merged into `style.css`
   - [x] Fallback HTML and `template-parts/json/home.json`
-- **landing-page.html**
-  - [ ] WordPress template or auto-generated page
-  - [ ] Styles merged into `style.css`
-  - [ ] Fallback HTML and `template-parts/json/landing-page.json`
+  - **landing-page.html**
+    - [x] WordPress template or auto-generated page
+    - [x] Styles merged into `style.css`
+    - [x] Fallback HTML and `template-parts/json/landing-page.json`
 - **pop-up.html**
   - [ ] WordPress template or auto-generated page
   - [ ] Styles merged into `style.css`

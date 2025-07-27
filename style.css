@@ -276,6 +276,10 @@ Text Domain: soheil
     background-color: var(--primary);
     color: var(--text-primary);
 }
+.btn-accent {
+    background-color: var(--accent-1);
+    color: #fff;
+}
 .btn-secondary {
     background-color: transparent;
     border: 1px solid var(--border);
