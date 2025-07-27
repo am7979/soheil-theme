@@ -144,6 +144,9 @@ Text Domain: soheil
 #search-suggestions a:hover {
     background-color: var(--surface);
 }
+#search-suggestions a.active {
+    background-color: var(--surface);
+}
 #search-suggestions mark,
 .search-hero-suggestions mark {
     background-color: var(--primary);
