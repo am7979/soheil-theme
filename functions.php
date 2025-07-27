@@ -97,6 +97,14 @@ function soheil_enqueue_assets() {
     wp_localize_script( 'soheil-popup', 'soheilPopup', array(
         'subscribing' => __( 'Subscribing...', 'soheil' ),
     ) );
+
+    wp_enqueue_script( 'soheil-search', get_template_directory_uri() . '/assets/js/search.js', array(), null, true );
+    wp_localize_script( 'soheil-search', 'soheilSearch', array(
+        'endpoint'     => esc_url_raw( rest_url( 'soheil/v1/search' ) ),
+        'resultsLabel' => __( 'Search Results', 'soheil' ),
+        'topLabel'     => __( 'Top Searches', 'soheil' ),
+        'noResults'    => __( 'Nothing Found', 'soheil' ),
+    ) );
 }
 add_action( 'wp_enqueue_scripts', 'soheil_enqueue_assets' );
 
@@ -258,3 +266,56 @@ function soheil_reading_time() {
     $minutes = ceil( $word_count / 200 );
     return sprintf( _n( '%s min read', '%s mins read', $minutes, 'soheil' ), $minutes );
 }
+
+/**
+ * REST API endpoint for live search.
+ */
+function soheil_rest_search( WP_REST_Request $request ) {
+    $term       = sanitize_text_field( $request->get_param( 'q' ) );
+    $post_types = $request->get_param( 'type' );
+    $post_types = $post_types ? array_map( 'sanitize_text_field', (array) $post_types ) : array( 'post', 'page' );
+    $ids        = $request->get_param( 'ids' );
+    $ids        = $ids ? array_map( 'intval', explode( ',', $ids ) ) : array();
+
+    $args = array(
+        's'              => $term,
+        'post_type'      => $post_types,
+        'posts_per_page' => 5,
+        'orderby'        => 'relevance',
+    );
+
+    if ( ! empty( $ids ) ) {
+        $args['post__in'] = $ids;
+        $args['orderby']  = 'post__in';
+    }
+
+    $query   = new WP_Query( $args );
+    $results = array();
+
+    foreach ( $query->posts as $post ) {
+        $results[] = array(
+            'id'    => $post->ID,
+            'title' => get_the_title( $post ),
+            'link'  => get_permalink( $post ),
+        );
+    }
+
+    wp_reset_postdata();
+
+    return rest_ensure_response( $results );
+}
+
+add_action(
+    'rest_api_init',
+    function () {
+        register_rest_route(
+            'soheil/v1',
+            '/search',
+            array(
+                'methods'             => WP_REST_Server::READABLE,
+                'callback'            => 'soheil_rest_search',
+                'permission_callback' => '__return_true',
+            )
+        );
+    }
+);

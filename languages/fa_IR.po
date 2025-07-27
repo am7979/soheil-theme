@@ -1302,3 +1302,11 @@ msgstr "عضو شدید!"
 #: template-parts/popup.php:34
 msgid "Thanks for subscribing. Check your inbox for a confirmation email."
 msgstr "با تشکر از عضویت شما. لطفاً برای تأیید ایمیل خود را بررسی کنید."
+
+#: header.php
+msgid "Top Searches"
+msgstr "جستجوهای برتر"
+
+#: functions.php
+msgid "Search Results"
+msgstr "نتایج جستجو"
