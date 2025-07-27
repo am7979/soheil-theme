@@ -36,6 +36,17 @@
                         <i data-lucide="search" class="search-icon block"></i>
                         <i data-lucide="x" class="close-icon hidden"></i>
                     </button>
+                    <div id="search-suggestions">
+                        <p class="text-xs font-bold uppercase tracking-wider p-2" style="color: var(--text-muted);">
+                            <?php esc_html_e( 'Top Searches', 'soheil' ); ?>
+                        </p>
+                        <?php
+                        $top_posts = get_posts( array( 'posts_per_page' => 3 ) );
+                        foreach ( $top_posts as $p ) {
+                            echo '<a href="' . esc_url( get_permalink( $p ) ) . '" class="block p-2 text-sm rounded-md">' . esc_html( get_the_title( $p ) ) . '</a>';
+                        }
+                        ?>
+                    </div>
                 </div>
                 <button id="theme-toggle" class="icon-btn p-2 rounded-full" aria-label="<?php esc_attr_e( 'Toggle theme', 'soheil' ); ?>">
                     <i data-lucide="sun" class="block dark:hidden"></i>

@@ -1352,3 +1352,11 @@ msgstr "You're In!"
 #: template-parts/popup.php:34
 msgid "Thanks for subscribing. Check your inbox for a confirmation email."
 msgstr "Thanks for subscribing. Check your inbox for a confirmation email."
+
+#: header.php
+msgid "Top Searches"
+msgstr "Top Searches"
+
+#: functions.php
+msgid "Search Results"
+msgstr "Search Results"

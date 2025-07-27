@@ -40,3 +40,4 @@ All new pages should be created as PHP templates using the markup found under
 separate files. Elementor may be used only as a fallback when a design cannot be
 implemented with PHP templates alone. See `AGENTS.md` for detailed workflow
 guidelines.
+\n## Search API\n\nSee [docs/search-api.md](docs/search-api.md) for details on integrating the live search endpoint.
