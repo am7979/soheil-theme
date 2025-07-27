@@ -6,6 +6,7 @@ The theme exposes a REST endpoint at `/wp-json/soheil/v1/search` for real-time r
 - `q` (string, required): Search term.
 - `type` (string, optional): Comma separated post types (e.g. `post,page`).
 - `ids` (string, optional): Comma separated list of post IDs to limit the search.
+- `fuzzy` (int, optional): Set to `1` to sort results by similarity to the search term.
 
 Example request:
 ```sh
@@ -25,6 +26,7 @@ The optional `opts` parameter supports:
 - `ids` – array of post IDs
 - `debounce` – delay in milliseconds before a request is triggered (default `300`)
 - `minLength` – minimum characters required to run a search (default `3`)
+- `fuzzy` – boolean to enable similarity ranking
 
 You can modify the default `debounce` and `minLength` globally via the `soheil_search_debounce` and `soheil_search_min_length` filters in PHP.
 

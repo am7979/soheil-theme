@@ -14,9 +14,11 @@
 
         const debounce = opts?.debounce ?? window.soheilSearch.debounce ?? 300;
         const minLength = opts?.minLength ?? window.soheilSearch.minLength ?? 3;
+        const fuzzy = opts?.fuzzy === true;
 
         function render(term, items){
-            let html = '<p class="text-xs font-bold uppercase tracking-wider p-2" style="color: var(--text-muted);">' + soheilSearch.resultsLabel + '</p>';
+            const label = fuzzy ? soheilSearch.similarLabel : soheilSearch.resultsLabel;
+            let html = '<p class="text-xs font-bold uppercase tracking-wider p-2" style="color: var(--text-muted);">' + label + '</p>';
             if(items.length){
                 html += items.map(it => '<a href="' + it.link + '" class="block p-2 text-sm rounded-md">' + highlight(it.title, term) + '</a>').join('');
             } else {
@@ -30,7 +32,7 @@
             clearTimeout(timer);
             if(term.length >= minLength){
                 timer = setTimeout(() => {
-                    const cacheKey = term + ':' + (opts?.type || '') + ':' + (opts?.ids?.join(',') || '');
+                    const cacheKey = term + ':' + (opts?.type || '') + ':' + (opts?.ids?.join(',') || '') + ':' + (fuzzy ? '1' : '0');
                     if(cache.has(cacheKey)){
                         render(term, cache.get(cacheKey));
                         return;
@@ -40,6 +42,7 @@
                     const params = new URLSearchParams({q: term});
                     if(opts && opts.type) params.set('type', opts.type);
                     if(opts && opts.ids) params.set('ids', opts.ids.join(','));
+                    if(fuzzy) params.set('fuzzy','1');
                     fetch(soheilSearch.endpoint + '?' + params.toString(), {signal: controller.signal})
                         .then(r => r.json())
                         .then(items => {
