@@ -107,6 +107,8 @@ function soheil_enqueue_assets() {
         'similarLabel' => __( 'Similar Results', 'soheil' ),
         'topLabel'     => __( 'Top Searches', 'soheil' ),
         'noResults'    => __( 'Nothing Found', 'soheil' ),
+        'loadMore'     => __( 'Load more', 'soheil' ),
+        'loading'      => __( 'Loading...', 'soheil' ),
         'debounce'     => (int) $debounce,
         'minLength'    => (int) $min_length,
     ) );
@@ -335,8 +337,15 @@ function soheil_rest_search( WP_REST_Request $request ) {
     $ids        = $request->get_param( 'ids' );
     $ids        = $ids ? array_map( 'intval', explode( ',', $ids ) ) : array();
     $fuzzy      = (bool) $request->get_param( 'fuzzy' );
+    $page       = max( 1, (int) $request->get_param( 'page' ) );
+    $per_page   = (int) $request->get_param( 'per_page' );
+    if ( ! $per_page ) {
+        $per_page = $fuzzy ? 20 : 5;
+    } else {
+        $per_page = max( 1, min( 20, $per_page ) );
+    }
 
-    $cache_key = 'soheil_search_' . md5( $term . '|' . implode( ',', $post_types ) . '|' . implode( ',', $categories ) . '|' . implode( ',', $ids ) . '|' . (int) $fuzzy );
+    $cache_key = 'soheil_search_' . md5( $term . '|' . implode( ',', $post_types ) . '|' . implode( ',', $categories ) . '|' . implode( ',', $ids ) . '|' . (int) $fuzzy . '|' . $page . '|' . $per_page );
     $cached    = get_transient( $cache_key );
     if ( false !== $cached ) {
         return rest_ensure_response( $cached );
@@ -345,7 +354,8 @@ function soheil_rest_search( WP_REST_Request $request ) {
     $args = array(
         's'              => $term,
         'post_type'      => $post_types,
-        'posts_per_page' => $fuzzy ? 20 : 5,
+        'posts_per_page' => $per_page,
+        'paged'          => $page,
         'orderby'        => $fuzzy ? 'title' : 'relevance',
     );
     if ( ! empty( $categories ) ) {
@@ -391,9 +401,14 @@ function soheil_rest_search( WP_REST_Request $request ) {
 
     wp_reset_postdata();
 
-    set_transient( $cache_key, $results, 10 * MINUTE_IN_SECONDS );
+    $response = array(
+        'items'       => $results,
+        'total_pages' => (int) $query->max_num_pages,
+    );
 
-    return rest_ensure_response( $results );
+    set_transient( $cache_key, $response, 10 * MINUTE_IN_SECONDS );
+
+    return rest_ensure_response( $response );
 }
 
 add_action(

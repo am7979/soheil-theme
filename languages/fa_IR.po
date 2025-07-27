@@ -366,6 +366,14 @@ msgstr "جستجوهای برتر"
 msgid "Nothing Found"
 msgstr ""
 
+#: functions.php:110
+msgid "Load more"
+msgstr "بارگذاری بیشتر"
+
+#: functions.php:111
+msgid "Loading..."
+msgstr "در حال بارگذاری..."
+
 #: functions.php:121
 msgid "Header Widget Area"
 msgstr ""
