@@ -12,9 +12,7 @@
 
     <!-- Icon Library: Lucide (STABLE URL) -->
     <script src="https://unpkg.com/lucide@latest"></script>
-
-    <!-- Tailwind CSS for rapid prototyping and utility classes -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../../style.css">
 
     <style>
         /* ==============================================
@@ -282,7 +280,6 @@
                     let monthName = new Intl.DateTimeFormat(locale, options).format(date);
                     // A small fix for some Intl implementations that might add extra chars
                     monthName = monthName.replace(/[^a-zA-Z\u0600-\u06FF]/g, '');
-
 
                     const link = document.createElement('a');
                     link.href = '#';

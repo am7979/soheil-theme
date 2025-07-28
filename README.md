@@ -45,6 +45,12 @@ npm run build:css
 This compiles `style.src.css` to `style.css` using the rules defined in
 `tailwind.config.js`.
 
+### Previewing static HTML
+
+After building the CSS you can open any file under `template-parts/html/`
+directly in your browser. These prototypes load `../../style.css` so they
+display exactly like the WordPress templates.
+
 ## Page development
 
 All new pages should be created as PHP templates using the markup found under
