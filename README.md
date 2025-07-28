@@ -45,3 +45,10 @@ guidelines.
 
 See [docs/search-api.md](docs/search-api.md) for details on integrating the live
 search endpoint, generating the static index and clearing search logs.
+
+## Documentation
+
+Every new capability must include a dedicated Markdown file under `docs/`
+describing how to develop and use it. Update `AGENTS.md` and this README when
+the documentation structure changes so contributors know where to find the
+latest instructions.
