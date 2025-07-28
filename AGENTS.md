@@ -36,5 +36,9 @@ modifying existing ones, follow these rules:
    - Create a Markdown file under `docs/` for each feature explaining how to
      develop, use and connect it with other parts of the project.
    - Update the README and cross-reference any relevant documentation.
-   - Ensure these instructions cover setup steps, configuration options and
-     example code so future contributors can reproduce the functionality.
+ - Ensure these instructions cover setup steps, configuration options and
+    example code so future contributors can reproduce the functionality.
+
+9. CSS utilities are compiled with Tailwind. After changing any PHP template or
+   files under `template-parts/html/`, run `npm run build:css` to regenerate
+   `style.css`.

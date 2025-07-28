@@ -1,0 +1,19 @@
+{
+  "name": "soheil-theme",
+  "version": "1.0.0",
+  "description": "This repository contains a minimal placeholder for the **Soheil** WordPress theme. It is developed by [EsteemDev](https://esteemdev.ir/). The theme is bilingual and allows switching between English and Persian from the WordPress Customizer. The YouTube channel for updates is [Esteem](https://youtube.com/@esteem_fa).",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build:css": "tailwindcss-cli build style.src.css --config tailwind.config.js --jit --minify --purge \"./**/*.php\" \"./template-parts/html/**/*.html\" -o style.css"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^4.1.11",
+    "tailwindcss-cli": "^0.1.2"
+  }
+}
