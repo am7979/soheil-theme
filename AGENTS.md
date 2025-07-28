@@ -31,3 +31,10 @@ modifying existing ones, follow these rules:
    - Ensure SEO options (titles, descriptions, canonical tags) are configured on each page, ideally via Rank Math SEO.
    - Allow all page text to be customizable by the user.
    - Use placeholder for images (placehold.co).
+
+8. Document every new capability and integration:
+   - Create a Markdown file under `docs/` for each feature explaining how to
+     develop, use and connect it with other parts of the project.
+   - Update the README and cross-reference any relevant documentation.
+   - Ensure these instructions cover setup steps, configuration options and
+     example code so future contributors can reproduce the functionality.
