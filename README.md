@@ -33,6 +33,18 @@ languages/       Translation files (.po and .pot only)
 This theme is a placeholder and does not contain production ready styles or
 scripts. Feel free to expand it to meet your needs.
 
+## CSS build
+
+Utility classes are generated with [Tailwind CSS](https://tailwindcss.com/).
+After modifying any PHP templates or files under `template-parts/html/`, run:
+
+```bash
+npm run build:css
+```
+
+This compiles `style.src.css` to `style.css` using the rules defined in
+`tailwind.config.js`.
+
 ## Page development
 
 All new pages should be created as PHP templates using the markup found under
