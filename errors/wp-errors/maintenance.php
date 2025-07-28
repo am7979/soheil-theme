@@ -10,7 +10,7 @@ header( 'Content-Type: text/html; charset=utf-8' );
 <head>
   <meta charset="UTF-8">
   <title>Maintenance Page</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css">
+  <link rel="stylesheet" href="../css/reset.min.css">
 <link rel="stylesheet" href="../errors/style.css">
 
 </head>
