@@ -22,7 +22,7 @@
                 'theme_location' => 'primary',
                 'menu_class'     => 'header-nav flex space-x-8',
                 'container'      => false,
-                'fallback_cb'    => false,
+                'fallback_cb'    => 'soheil_menu_fallback',
             ) );
             ?>
         </nav>
@@ -75,7 +75,7 @@
         wp_nav_menu( array(
             'theme_location' => 'primary',
             'container'      => false,
-            'fallback_cb'    => false,
+            'fallback_cb'    => 'soheil_menu_fallback',
         ) );
         ?>
     </nav>

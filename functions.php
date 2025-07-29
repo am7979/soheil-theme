@@ -449,3 +449,19 @@ add_action(
         );
     }
 );
+
+/**
+ * Output a simple navigation when no menu is assigned.
+ *
+ * @param array $args Menu arguments.
+ */
+function soheil_menu_fallback( $args ) {
+    $class = isset( $args['menu_class'] ) ? $args['menu_class'] : '';
+    echo '<ul class="' . esc_attr( $class ) . '">';
+    echo '<li><a href="' . esc_url( get_permalink( get_option( 'page_for_posts' ) ) ) . '">' . esc_html__( 'Articles', 'soheil' ) . '</a></li>';
+    echo '<li><a href="' . esc_url( home_url( '/about/' ) ) . '">' . esc_html__( 'About', 'soheil' ) . '</a></li>';
+    echo '<li><a href="' . esc_url( home_url( '/contact/' ) ) . '">' . esc_html__( 'Contact', 'soheil' ) . '</a></li>';
+    echo '<li><a href="' . esc_url( home_url( '/faq/' ) ) . '">' . esc_html__( 'FAQ', 'soheil' ) . '</a></li>';
+    echo '</ul>';
+}
+

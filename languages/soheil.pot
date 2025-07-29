@@ -1548,3 +1548,68 @@ msgstr ""
 msgctxt "soheil"
 msgid "Thanks for subscribing. Check your inbox for a confirmation email."
 msgstr ""
+
+#: functions.php:461
+msgctxt "soheil"
+msgid "Articles"
+msgstr ""
+
+#: functions.php:462
+msgctxt "soheil"
+msgid "About"
+msgstr ""
+
+#: functions.php:463
+msgctxt "soheil"
+msgid "Contact"
+msgstr ""
+
+#: functions.php:464
+msgctxt "soheil"
+msgid "FAQ"
+msgstr ""
+
+#: footer.php:23
+msgctxt "soheil"
+msgid "A blog about modern web development, SEO, and performance."
+msgstr ""
+
+#: footer.php:28 footer.php:43
+msgctxt "soheil"
+msgid "Categories"
+msgstr ""
+
+#: footer.php:29 footer.php:44
+msgctxt "soheil"
+msgid "SEO"
+msgstr ""
+
+#: footer.php:30 footer.php:45
+msgctxt "soheil"
+msgid "JavaScript"
+msgstr ""
+
+#: footer.php:46
+msgctxt "soheil"
+msgid "Performance"
+msgstr ""
+
+#: footer.php:35 footer.php:50
+msgctxt "soheil"
+msgid "Company"
+msgstr ""
+
+#: footer.php:37 footer.php:52
+msgctxt "soheil"
+msgid "About"
+msgstr ""
+
+#: footer.php:38 footer.php:53
+msgctxt "soheil"
+msgid "Contact"
+msgstr ""
+
+#: footer.php:55
+msgctxt "soheil"
+msgid "Resources"
+msgstr ""
