@@ -1715,5 +1715,15 @@ msgctxt "soheil"
 msgid "Resources"
 msgstr "Resources"
 
+#: footer.php:72
+msgctxt "soheil"
+msgid "All rights reserved."
+msgstr "All rights reserved."
+
+#: footer.php:74
+msgctxt "soheil"
+msgid "Terms of Service"
+msgstr "Terms of Service"
+
 #~ msgid "Privacy Policy Page"
 #~ msgstr "Privacy Policy Page"
