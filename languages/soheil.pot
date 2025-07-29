@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-07-29T18:46:18+00:00\n"
+"POT-Creation-Date: 2025-07-29T19:24:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: soheil\n"
@@ -377,7 +377,7 @@ msgid "Similar Results"
 msgstr ""
 
 #: functions.php:108
-#: header.php:40
+#: header.php:41
 #: searchform.php:13
 msgid "Top Searches"
 msgstr ""
@@ -428,24 +428,24 @@ msgstr[1] ""
 msgid "Articles"
 msgstr ""
 
-#: header.php:33
+#: header.php:34
 msgctxt "placeholder"
 msgid "Search..."
 msgstr ""
 
-#: header.php:34
+#: header.php:35
 msgid "Toggle search"
 msgstr ""
 
-#: header.php:50
+#: header.php:51
 msgid "Toggle theme"
 msgstr ""
 
-#: header.php:56
+#: header.php:57
 msgid "Open main menu"
 msgstr ""
 
-#: header.php:68
+#: header.php:70
 msgid "Close main menu"
 msgstr ""
 
