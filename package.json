@@ -7,7 +7,7 @@
     "doc": "docs"
   },
   "scripts": {
-    "build:css": "tailwindcss-cli build style.src.css --config tailwind.config.js --jit --minify --purge \"./**/*.php\" \"./template-parts/html/**/*.html\" -o style.css"
+    "build:css": "tailwindcss-cli build style.src.css --config tailwind.config.js --jit --minify --purge \"./**/*.php\" \"./template-parts/html/**/*.html\" -o style.tmp.css && awk '/\\*\\//{print; exit}{print}' style.src.css > style.css && cat style.tmp.css >> style.css && rm style.tmp.css"
   },
   "keywords": [],
   "author": "",
