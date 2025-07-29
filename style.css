@@ -57,6 +57,13 @@ Text Domain: soheil
     padding-right: 1rem
 }
 
+a {
+    color: var(--accent-1);
+    text-decoration: underline;
+    text-underline-offset: 4px
+}
+a:hover { text-decoration: none }
+
 .static {
     position: static
 }
