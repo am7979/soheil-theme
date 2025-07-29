@@ -37,6 +37,15 @@ scripts. Feel free to expand it to meet your needs.
 
 All styles are provided in the precompiled `style.css` file. You can edit this stylesheet directly to add or adjust rules.
 
+## Menus and Widgets
+
+Assign menus and widgets after activating the theme to populate the header and footer:
+
+1. Go to **Appearance → Menus** and set a menu for both the **Primary Menu** and **Footer Menu** locations.
+2. Visit **Appearance → Widgets** and add widgets to the **Header Widget Area** and **Footer Widget Area**.
+
+Without these menus and widgets the header and footer will appear minimal.
+
 ## Page development
 
 All new pages should be created as PHP templates using the markup found under
