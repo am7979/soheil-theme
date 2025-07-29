@@ -909,6 +909,13 @@ a:hover { text-decoration: none }
     border-top: 1px solid var(--border)
 }
 
+.global-footer a {
+    color: var(--text-muted)
+}
+.global-footer a:hover {
+    color: var(--text-primary)
+}
+
 .footer-accordion summary {
     font-weight: 700;
     cursor: pointer;
