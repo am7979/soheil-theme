@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Soheil 0.0.1\n"
@@ -14,7 +15,7 @@ msgstr ""
 #: 404.php:8
 msgctxt "soheil"
 msgid "Whoops! Lost Signal?"
-msgstr ""
+msgstr "Whoops! Lost Signal?"
 
 #: 404.php:10
 msgctxt "soheil"
@@ -22,42 +23,42 @@ msgid ""
 "Looks like this page went on a little adventure and got lost. Don't worry, "
 "we can help you find your way back."
 msgstr ""
+"Looks like this page went on a little adventure and got lost. Don't worry, "
+"we can help you find your way back."
 
 #: 404.php:16
 msgctxt "soheil"
 msgid "Or check out these popular posts:"
-msgstr ""
+msgstr "Or check out these popular posts:"
 
 #: 404.php:42
 msgctxt "soheil"
 msgid "Go to Homepage"
-msgstr ""
+msgstr "Go to Homepage"
 
 #: 404.php:46 page-contact.php:21 page-faq.php:91 page-landing.php:101
 #: page-privacy-policy.php:32 page-privacy-policy.php:44
 msgctxt "soheil"
 msgid "Contact Us"
-msgstr ""
+msgstr "Contact Us"
 
 #: archive.php:14 archive.php:28 home.php:10 single.php:32
 msgctxt "soheil"
 msgid "Home"
-msgstr ""
+msgstr "Home"
 
 #: archive.php:33
-#, fuzzy, php-format
+#, php-format
 msgctxt "soheil"
 msgid "Posts tagged \"%s\""
 msgstr "مطالب برچسب‌شده «%s»"
 
 #: archive.php:39
-#, fuzzy
 msgctxt "soheil"
 msgid "Filter by Tag:"
 msgstr "فیلتر بر اساس برچسب:"
 
 #: archive.php:41
-#, fuzzy
 msgctxt "soheil"
 msgid "All Tags"
 msgstr "همه برچسب‌ها"
@@ -65,21 +66,19 @@ msgstr "همه برچسب‌ها"
 #: archive.php:46 author.php:105 home.php:30 search.php:55
 msgctxt "soheil"
 msgid "Sort by:"
-msgstr ""
+msgstr "Sort by:"
 
 #: archive.php:48 author.php:107 home.php:32 search.php:58
 msgctxt "soheil"
 msgid "Newest"
-msgstr ""
+msgstr "Newest"
 
 #: archive.php:49 search.php:60
-#, fuzzy
 msgctxt "soheil"
 msgid "Most Viewed"
 msgstr "بیشترین بازدید"
 
 #: archive.php:50
-#, fuzzy
 msgctxt "soheil"
 msgid "Most Liked"
 msgstr "بیشترین لایک"
@@ -88,13 +87,13 @@ msgstr "بیشترین لایک"
 #, php-format
 msgctxt "soheil"
 msgid "By %1$s • %2$s"
-msgstr ""
+msgstr "By %1$s • %2$s"
 
 #: archive.php:86 author.php:136
 #, php-format
 msgctxt "soheil"
 msgid "More About %s"
-msgstr ""
+msgstr "More About %s"
 
 #: archive.php:89
 msgctxt "soheil"
@@ -102,17 +101,21 @@ msgid ""
 "This is where you can add custom, SEO-rich content to provide more context "
 "for the archive page."
 msgstr ""
+"This is where you can add custom, SEO-rich content to provide more context "
+"for the archive page."
 
 #: archive.php:90 home.php:70
 msgctxt "soheil"
 msgid ""
 "You can include headings, lists, and even FAQ blocks here to capture long-"
-"tail keywords and provide additional value to users who scroll to the bottom "
-"of the page."
+"tail keywords and provide additional value to users who scroll to the bottom"
+" of the page."
 msgstr ""
+"You can include headings, lists, and even FAQ blocks here to capture long-"
+"tail keywords and provide additional value to users who scroll to the bottom"
+" of the page."
 
 #: author.php:24 page-about.php:160
-#, fuzzy
 msgctxt "soheil"
 msgid "Subscribe on YouTube"
 msgstr "اشتراک"
@@ -120,20 +123,19 @@ msgstr "اشتراک"
 #: author.php:31
 msgctxt "soheil"
 msgid "About Me"
-msgstr ""
+msgstr "About Me"
 
 #: author.php:53
 msgctxt "soheil"
 msgid "My Stats"
-msgstr ""
+msgstr "My Stats"
 
 #: author.php:60
 msgctxt "soheil"
 msgid "Posts Published"
-msgstr ""
+msgstr "Posts Published"
 
 #: author.php:69
-#, fuzzy
 msgctxt "soheil"
 msgid "Total Views"
 msgstr "بیشترین بازدید"
@@ -141,22 +143,20 @@ msgstr "بیشترین بازدید"
 #: author.php:78
 msgctxt "soheil"
 msgid "Avg. Read Time"
-msgstr ""
+msgstr "Avg. Read Time"
 
 #: author.php:91
 #, php-format
 msgctxt "soheil"
 msgid "Articles by %s"
-msgstr ""
+msgstr "Articles by %s"
 
 #: author.php:96
-#, fuzzy
 msgctxt "soheil"
 msgid "Filter by Category:"
 msgstr "فیلتر بر اساس برچسب:"
 
 #: author.php:98 home.php:25
-#, fuzzy
 msgctxt "soheil"
 msgid "All Categories"
 msgstr "همه برچسب‌ها"
@@ -164,37 +164,39 @@ msgstr "همه برچسب‌ها"
 #: author.php:108
 msgctxt "soheil"
 msgid "Most Popular"
-msgstr ""
+msgstr "Most Popular"
 
 #: author.php:139
 msgctxt "soheil"
 msgid ""
 "This is the optional SEO text block where the author can provide more "
-"context about their expertise, the topics they cover, and why readers should "
-"follow their work. It's great for long-tail keywords."
+"context about their expertise, the topics they cover, and why readers should"
+" follow their work. It's great for long-tail keywords."
 msgstr ""
+"This is the optional SEO text block where the author can provide more "
+"context about their expertise, the topics they cover, and why readers should"
+" follow their work. It's great for long-tail keywords."
 
 #: comments.php:12
 #, php-format
 msgctxt "soheil"
 msgid "One comment on \"%1$s\""
-msgstr ""
+msgstr "One comment on \"%1$s\""
 
 #: comments.php:14
 #, php-format
 msgctxt "comments title"
 msgid "%1$s comment on \"%2$s\""
 msgid_plural "%1$s comments on \"%2$s\""
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1$s comment on \"%2$s\""
+msgstr[1] "%1$s comments on \"%2$s\""
 
 #: footer.php:6
 msgctxt "soheil"
 msgid "Subscribe to our YouTube Channel"
-msgstr ""
+msgstr "Subscribe to our YouTube Channel"
 
 #: footer.php:9 template-parts/popup.php:27
-#, fuzzy
 msgctxt "soheil"
 msgid "Subscribe"
 msgstr "اشتراک"
@@ -202,52 +204,53 @@ msgstr "اشتراک"
 #: footer.php:30
 msgctxt "soheil"
 msgid "Back to top"
-msgstr ""
+msgstr "Back to top"
 
 #: front-page.php:9
 msgctxt "soheil"
 msgid "Master Modern"
-msgstr ""
+msgstr "Master Modern"
 
 #: front-page.php:10
 msgctxt "soheil"
 msgid "Web Development & SEO"
-msgstr ""
+msgstr "Web Development & SEO"
 
 #: front-page.php:13
 msgctxt "soheil"
 msgid ""
-"High-quality tutorials, in-depth articles, and practical courses to help you "
-"build faster, smarter, and rank higher."
+"High-quality tutorials, in-depth articles, and practical courses to help you"
+" build faster, smarter, and rank higher."
 msgstr ""
+"High-quality tutorials, in-depth articles, and practical courses to help you"
+" build faster, smarter, and rank higher."
 
 #: front-page.php:16
 msgctxt "soheil"
 msgid "Explore Courses"
-msgstr ""
+msgstr "Explore Courses"
 
 #: front-page.php:17
 msgctxt "soheil"
 msgid "Read Latest Articles"
-msgstr ""
+msgstr "Read Latest Articles"
 
 #: front-page.php:21
 msgctxt "soheil"
 msgid "Hero Illustration"
-msgstr ""
+msgstr "Hero Illustration"
 
 #: front-page.php:30
 msgctxt "soheil"
 msgid "4.9 Star Rating"
-msgstr ""
+msgstr "4.9 Star Rating"
 
 #: front-page.php:30
 msgctxt "soheil"
 msgid "Based on 500+ reviews"
-msgstr ""
+msgstr "Based on 500+ reviews"
 
 #: front-page.php:34
-#, fuzzy
 msgctxt "soheil"
 msgid "25K+ Subscribers"
 msgstr "اشتراک"
@@ -255,32 +258,32 @@ msgstr "اشتراک"
 #: front-page.php:34
 msgctxt "soheil"
 msgid "On our YouTube channel"
-msgstr ""
+msgstr "On our YouTube channel"
 
 #: front-page.php:38
 msgctxt "soheil"
 msgid "5K+ Students"
-msgstr ""
+msgstr "5K+ Students"
 
 #: front-page.php:38
 msgctxt "soheil"
 msgid "Enrolled in our courses"
-msgstr ""
+msgstr "Enrolled in our courses"
 
 #: front-page.php:46
 msgctxt "soheil"
 msgid "Latest Articles"
-msgstr ""
+msgstr "Latest Articles"
 
 #: front-page.php:47
 msgctxt "soheil"
 msgid "View All"
-msgstr ""
+msgstr "View All"
 
 #: front-page.php:80
 msgctxt "soheil"
 msgid "Learn Web Development and SEO the Right Way"
-msgstr ""
+msgstr "Learn Web Development and SEO the Right Way"
 
 #: front-page.php:81
 msgctxt "soheil"
@@ -292,11 +295,17 @@ msgid ""
 "content logically and include internal links to your main categories or "
 "important articles."
 msgstr ""
+"This is the SEO rich text block. Here, you can elaborate on your mission, "
+"the topics you cover, and why your approach is unique. This content is "
+"crucial for ranking on high-value, broad keywords like \"learn web "
+"development\" or \"SEO tutorials\". Use H2 and H3 tags to structure your "
+"content logically and include internal links to your main categories or "
+"important articles."
 
 #: front-page.php:85
 msgctxt "soheil"
 msgid "What topics do you cover?"
-msgstr ""
+msgstr "What topics do you cover?"
 
 #: front-page.php:86
 msgctxt "soheil"
@@ -304,11 +313,13 @@ msgid ""
 "We focus on modern JavaScript, performance optimization, and practical SEO "
 "strategies."
 msgstr ""
+"We focus on modern JavaScript, performance optimization, and practical SEO "
+"strategies."
 
 #: front-page.php:89
 msgctxt "soheil"
 msgid "Who are the courses for?"
-msgstr ""
+msgstr "Who are the courses for?"
 
 #: front-page.php:90
 msgctxt "soheil"
@@ -317,34 +328,36 @@ msgid ""
 "looking to build a strong foundation to experienced pros wanting to stay on "
 "the cutting edge."
 msgstr ""
+"Our courses are designed for developers of all levels, from beginners "
+"looking to build a strong foundation to experienced pros wanting to stay on "
+"the cutting edge."
 
 #: front-page.php:98
 msgctxt "soheil"
 msgid "Join Thousands of Developers"
-msgstr ""
+msgstr "Join Thousands of Developers"
 
 #: front-page.php:99
 msgctxt "soheil"
 msgid "Subscribe to get our best content delivered straight to your inbox."
-msgstr ""
+msgstr "Subscribe to get our best content delivered straight to your inbox."
 
 #: front-page.php:101
-#, fuzzy
 msgctxt "soheil"
 msgid "Subscribe Now"
 msgstr "اشتراک"
 
 #: functions.php:21
 msgid "Primary Menu"
-msgstr ""
+msgstr "Primary Menu"
 
 #: functions.php:22
 msgid "Footer Menu"
-msgstr ""
+msgstr "Footer Menu"
 
 #: functions.php:61
 msgid "Site Language"
-msgstr ""
+msgstr "Site Language"
 
 #: functions.php:98
 msgid "Subscribing..."
@@ -364,7 +377,7 @@ msgstr "جستجوهای برتر"
 
 #: functions.php:109
 msgid "Nothing Found"
-msgstr ""
+msgstr "Nothing Found"
 
 #: functions.php:110
 msgid "Load more"
@@ -376,56 +389,54 @@ msgstr "در حال بارگذاری..."
 
 #: functions.php:121
 msgid "Header Widget Area"
-msgstr ""
+msgstr "Header Widget Area"
 
 #: functions.php:127
 msgid "Footer Widget Area"
-msgstr ""
+msgstr "Footer Widget Area"
 
 #: functions.php:142
 msgid "About"
-msgstr ""
+msgstr "About"
 
 #: functions.php:159
 msgid "Contact"
-msgstr ""
+msgstr "Contact"
 
 #: functions.php:176
 msgid "Date Archive"
-msgstr ""
+msgstr "Date Archive"
 
 #: functions.php:193
 msgid "FAQ"
-msgstr ""
+msgstr "FAQ"
 
 #: functions.php:210
 msgid "Privacy Policy"
-msgstr ""
+msgstr "Privacy Policy"
 
 #: functions.php:227
 msgid "Terms & Conditions"
-msgstr ""
+msgstr "Terms & Conditions"
 
 #: functions.php:272
 #, php-format
 msgid "%s min read"
 msgid_plural "%s mins read"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s min read"
+msgstr[1] "%s mins read"
 
 #: header.php:34
 msgctxt "placeholder"
 msgid "Search..."
-msgstr ""
+msgstr "Search..."
 
 #: header.php:35
-#, fuzzy
 msgctxt "soheil"
 msgid "Toggle search"
 msgstr "جستجوهای برتر"
 
 #: header.php:41
-#, fuzzy
 msgctxt "soheil"
 msgid "Top Searches"
 msgstr "جستجوهای برتر"
@@ -433,27 +444,27 @@ msgstr "جستجوهای برتر"
 #: header.php:51
 msgctxt "soheil"
 msgid "Toggle theme"
-msgstr ""
+msgstr "Toggle theme"
 
 #: header.php:57
 msgctxt "soheil"
 msgid "Open main menu"
-msgstr ""
+msgstr "Open main menu"
 
 #: header.php:69
 msgctxt "soheil"
 msgid "Close main menu"
-msgstr ""
+msgstr "Close main menu"
 
 #: home.php:12
 msgctxt "soheil"
 msgid "Blog"
-msgstr ""
+msgstr "Blog"
 
 #: home.php:15
 msgctxt "soheil"
 msgid "From the Blog"
-msgstr ""
+msgstr "From the Blog"
 
 #: home.php:17
 msgctxt "soheil"
@@ -461,9 +472,10 @@ msgid ""
 "The latest articles, guides, and resources on modern web development, SEO, "
 "and performance."
 msgstr ""
+"The latest articles, guides, and resources on modern web development, SEO, "
+"and performance."
 
 #: home.php:23
-#, fuzzy
 msgctxt "soheil"
 msgid "Filter by:"
 msgstr "فیلتر بر اساس برچسب:"
@@ -471,31 +483,33 @@ msgstr "فیلتر بر اساس برچسب:"
 #: home.php:67
 msgctxt "soheil"
 msgid "More About Our Blog"
-msgstr ""
+msgstr "More About Our Blog"
 
 #: home.php:69
 msgctxt "soheil"
 msgid ""
 "This is where you can add custom, SEO-rich content to provide more context "
-"for the blog index or category archive page. This text block helps establish "
-"topical authority and can answer common questions related to the category."
+"for the blog index or category archive page. This text block helps establish"
+" topical authority and can answer common questions related to the category."
 msgstr ""
+"This is where you can add custom, SEO-rich content to provide more context "
+"for the blog index or category archive page. This text block helps establish"
+" topical authority and can answer common questions related to the category."
 
 #: home.php:77 single.php:156
 msgctxt "soheil"
 msgid "Ad"
-msgstr ""
-
+msgstr "Ad"
 
 #: home.php:89
 msgctxt "soheil"
 msgid "Popular Posts"
-msgstr ""
+msgstr "Popular Posts"
 
 #: page-about.php:10
 msgctxt "soheil"
 msgid "About Us"
-msgstr ""
+msgstr "About Us"
 
 #: page-about.php:11
 msgctxt "soheil"
@@ -503,36 +517,43 @@ msgid ""
 "We're a passionate team dedicated to making complex topics simple and "
 "accessible for everyone."
 msgstr ""
+"We're a passionate team dedicated to making complex topics simple and "
+"accessible for everyone."
 
 #: page-about.php:17
 msgctxt "soheil"
 msgid "Our Mission"
-msgstr ""
+msgstr "Our Mission"
 
 #: page-about.php:19
 msgctxt "soheil"
 msgid ""
-"To empower developers and creators by providing high-quality, practical, and "
-"engaging educational content. We believe that learning should be an "
+"To empower developers and creators by providing high-quality, practical, and"
+" engaging educational content. We believe that learning should be an "
 "inspiring journey, not a chore. Through our articles and videos, we break "
 "down complex concepts into easy-to-understand tutorials that help you build "
 "better, faster, and smarter."
 msgstr ""
+"To empower developers and creators by providing high-quality, practical, and"
+" engaging educational content. We believe that learning should be an "
+"inspiring journey, not a chore. Through our articles and videos, we break "
+"down complex concepts into easy-to-understand tutorials that help you build "
+"better, faster, and smarter."
 
 #: page-about.php:27
 msgctxt "soheil"
 msgid "Our Journey"
-msgstr ""
+msgstr "Our Journey"
 
 #: page-about.php:29
 msgctxt "soheil"
 msgid "How we got from a simple idea to a thriving community."
-msgstr ""
+msgstr "How we got from a simple idea to a thriving community."
 
 #: page-about.php:35
 msgctxt "soheil"
 msgid "2021 - The Spark"
-msgstr ""
+msgstr "2021 - The Spark"
 
 #: page-about.php:37
 msgctxt "soheil"
@@ -540,11 +561,13 @@ msgid ""
 "Our founder, Alex, published the first tutorial on YouTube, driven by a "
 "passion for sharing knowledge."
 msgstr ""
+"Our founder, Alex, published the first tutorial on YouTube, driven by a "
+"passion for sharing knowledge."
 
 #: page-about.php:42
 msgctxt "soheil"
 msgid "2022 - First Milestone"
-msgstr ""
+msgstr "2022 - First Milestone"
 
 #: page-about.php:44
 msgctxt "soheil"
@@ -552,23 +575,27 @@ msgid ""
 "Reached 10,000 subscribers on YouTube and launched this official blog to "
 "host in-depth articles."
 msgstr ""
+"Reached 10,000 subscribers on YouTube and launched this official blog to "
+"host in-depth articles."
 
 #: page-about.php:49
 msgctxt "soheil"
 msgid "2024 - Team Growth"
-msgstr ""
+msgstr "2024 - Team Growth"
 
 #: page-about.php:51
 msgctxt "soheil"
 msgid ""
-"Expanded the team with Jane, a content strategist, and John, a video editor, "
-"to scale up production."
+"Expanded the team with Jane, a content strategist, and John, a video editor,"
+" to scale up production."
 msgstr ""
+"Expanded the team with Jane, a content strategist, and John, a video editor,"
+" to scale up production."
 
 #: page-about.php:56
 msgctxt "soheil"
 msgid "2025 - Looking Ahead"
-msgstr ""
+msgstr "2025 - Looking Ahead"
 
 #: page-about.php:58
 msgctxt "soheil"
@@ -576,9 +603,10 @@ msgid ""
 "Planning to launch our first premium course and expand our content to cover "
 "new technologies."
 msgstr ""
+"Planning to launch our first premium course and expand our content to cover "
+"new technologies."
 
 #: page-about.php:71
-#, fuzzy
 msgctxt "soheil"
 msgid "Subscribers"
 msgstr "اشتراک"
@@ -586,27 +614,27 @@ msgstr "اشتراک"
 #: page-about.php:77
 msgctxt "soheil"
 msgid "Videos Published"
-msgstr ""
+msgstr "Videos Published"
 
 #: page-about.php:83
 msgctxt "soheil"
 msgid "Articles Written"
-msgstr ""
+msgstr "Articles Written"
 
 #: page-about.php:93
 msgctxt "soheil"
 msgid "Meet the Team"
-msgstr ""
+msgstr "Meet the Team"
 
 #: page-about.php:95
 msgctxt "soheil"
 msgid "The people behind the content."
-msgstr ""
+msgstr "The people behind the content."
 
 #: page-about.php:103
 msgctxt "soheil"
 msgid "Founder & Creator"
-msgstr ""
+msgstr "Founder & Creator"
 
 #: page-about.php:106
 msgctxt "soheil"
@@ -614,11 +642,13 @@ msgid ""
 "The visionary who started it all. Alex leads content creation and technical "
 "strategy."
 msgstr ""
+"The visionary who started it all. Alex leads content creation and technical "
+"strategy."
 
 #: page-about.php:113
 msgctxt "soheil"
 msgid "Content Strategist"
-msgstr ""
+msgstr "Content Strategist"
 
 #: page-about.php:116
 msgctxt "soheil"
@@ -626,11 +656,13 @@ msgid ""
 "Jane ensures every piece of content is valuable, well-researched, and easy "
 "to understand."
 msgstr ""
+"Jane ensures every piece of content is valuable, well-researched, and easy "
+"to understand."
 
 #: page-about.php:123
 msgctxt "soheil"
 msgid "Video Producer"
-msgstr ""
+msgstr "Video Producer"
 
 #: page-about.php:126
 msgctxt "soheil"
@@ -638,191 +670,195 @@ msgid ""
 "The magic behind our videos. John handles editing, motion graphics, and "
 "production."
 msgstr ""
+"The magic behind our videos. John handles editing, motion graphics, and "
+"production."
 
 #: page-about.php:136
 msgctxt "soheil"
 msgid "As Featured In"
-msgstr ""
+msgstr "As Featured In"
 
 #: page-about.php:155
 msgctxt "soheil"
 msgid "Join Our Community"
-msgstr ""
+msgstr "Join Our Community"
 
 #: page-about.php:157
 msgctxt "soheil"
 msgid "Subscribe to our YouTube channel and never miss a tutorial."
-msgstr ""
+msgstr "Subscribe to our YouTube channel and never miss a tutorial."
 
 #: page-contact.php:15
 msgid "Contact Form"
-msgstr ""
+msgstr "Contact Form"
 
 #: page-contact.php:23
 msgctxt "soheil"
 msgid "We'd love to hear from you. Let's get in touch."
-msgstr ""
+msgstr "We'd love to hear from you. Let's get in touch."
 
 #: page-contact.php:35
 msgctxt "soheil"
 msgid "Thank You!"
-msgstr ""
+msgstr "Thank You!"
 
 #: page-contact.php:37
 msgctxt "soheil"
-msgid "Your message has been sent successfully. We'll get back to you shortly."
+msgid ""
+"Your message has been sent successfully. We'll get back to you shortly."
 msgstr ""
+"Your message has been sent successfully. We'll get back to you shortly."
 
 #: page-contact.php:39
 msgctxt "soheil"
 msgid "Back to Blog"
-msgstr ""
+msgstr "Back to Blog"
 
 #: page-contact.php:43
 msgctxt "soheil"
 msgid "Send us a message"
-msgstr ""
+msgstr "Send us a message"
 
 #: page-contact.php:47 page-landing.php:135
 msgctxt "soheil"
 msgid "Name"
-msgstr ""
+msgstr "Name"
 
 #: page-contact.php:51 page-landing.php:139
 msgctxt "soheil"
 msgid "Email"
-msgstr ""
+msgstr "Email"
 
 #: page-contact.php:55
 msgctxt "soheil"
 msgid "Subject"
-msgstr ""
+msgstr "Subject"
 
 #: page-contact.php:59 page-landing.php:143
 msgctxt "soheil"
 msgid "Message"
-msgstr ""
+msgstr "Message"
 
 #: page-contact.php:65
 msgctxt "soheil"
 msgid "I agree to the"
-msgstr ""
+msgstr "I agree to the"
 
 #: page-contact.php:65 page-privacy-policy.php:10
 msgctxt "soheil"
 msgid "Privacy Policy"
-msgstr ""
+msgstr "Privacy Policy"
 
 #: page-contact.php:69 page-landing.php:147
 msgctxt "soheil"
 msgid "Send Message"
-msgstr ""
+msgstr "Send Message"
 
 #: page-contact.php:78
 msgctxt "soheil"
 msgid "Contact Information"
-msgstr ""
+msgstr "Contact Information"
 
 #: page-contact.php:82
 msgctxt "soheil"
 msgid "123 Creative Lane, Design City, DC 12345"
-msgstr ""
+msgstr "123 Creative Lane, Design City, DC 12345"
 
 #: page-contact.php:86
 msgctxt "soheil"
 msgid "(123) 456-7890"
-msgstr ""
+msgstr "(123) 456-7890"
 
 #: page-contact.php:90
 msgctxt "soheil"
 msgid "hello@yoursite.com"
-msgstr ""
+msgstr "hello@yoursite.com"
 
 #: page-contact.php:95
 msgctxt "soheil"
 msgid "Follow Us"
-msgstr ""
+msgstr "Follow Us"
 
 #: page-contact.php:104
 msgctxt "soheil"
 msgid "Quick Questions"
-msgstr ""
+msgstr "Quick Questions"
 
 #: page-contact.php:108
 msgctxt "soheil"
 msgid "What are your business hours?"
-msgstr ""
+msgstr "What are your business hours?"
 
 #: page-contact.php:113
 msgctxt "soheil"
 msgid "Our team is available from 9 AM to 5 PM, Monday to Friday."
-msgstr ""
+msgstr "Our team is available from 9 AM to 5 PM, Monday to Friday."
 
 #: page-contact.php:119
 msgctxt "soheil"
 msgid "Do you accept guest posts?"
-msgstr ""
+msgstr "Do you accept guest posts?"
 
 #: page-contact.php:124
 msgctxt "soheil"
 msgid ""
 "We are not currently accepting guest posts, but we appreciate your interest!"
 msgstr ""
+"We are not currently accepting guest posts, but we appreciate your interest!"
 
 #: page-date-archive.php:26
 #, php-format
 msgctxt "soheil"
 msgid "Posts from %1$s %2$s"
-msgstr ""
+msgstr "Posts from %1$s %2$s"
 
 #: page-date-archive.php:27
 msgctxt "soheil"
 msgid "An archive of all articles published this month."
-msgstr ""
+msgstr "An archive of all articles published this month."
 
 #: page-date-archive.php:35
 msgctxt "soheil"
 msgid "Browse by Date"
-msgstr ""
+msgstr "Browse by Date"
 
 #: page-date-archive.php:37
 msgctxt "soheil"
 msgid "Year"
-msgstr ""
+msgstr "Year"
 
 #: page-date-archive.php:48
 msgctxt "soheil"
 msgid "Month"
-msgstr ""
+msgstr "Month"
 
 #: page-date-archive.php:77
 msgctxt "soheil"
 msgid "by"
-msgstr ""
+msgstr "by"
 
 #: page-date-archive.php:81 search.php:79
 #, php-format
 msgctxt "soheil"
 msgid "In %s"
-msgstr ""
+msgstr "In %s"
 
 #: page-date-archive.php:91 search.php:95
 msgctxt "soheil"
 msgid "Pagination"
-msgstr ""
+msgstr "Pagination"
 
 #: page-faq.php:10
 msgctxt "soheil"
 msgid "Frequently Asked Questions"
-msgstr ""
+msgstr "Frequently Asked Questions"
 
 #: page-faq.php:12
 msgctxt "soheil"
 msgid "Have a question? We're here to help."
-msgstr ""
+msgstr "Have a question? We're here to help."
 
 #: page-faq.php:21
-#, fuzzy
 msgctxt "soheil"
 msgid "Search questions..."
 msgstr "نتایج جستجو"
@@ -830,53 +866,59 @@ msgstr "نتایج جستجو"
 #: page-faq.php:27
 msgctxt "soheil"
 msgid "All"
-msgstr ""
+msgstr "All"
 
 #: page-faq.php:28
 msgctxt "soheil"
 msgid "General"
-msgstr ""
+msgstr "General"
 
 #: page-faq.php:29
 msgctxt "soheil"
 msgid "Technical"
-msgstr ""
+msgstr "Technical"
 
 #: page-faq.php:30
 msgctxt "soheil"
 msgid "Billing"
-msgstr ""
+msgstr "Billing"
 
 #: page-faq.php:36
 msgctxt "soheil"
 msgid "What is this platform about?"
-msgstr ""
+msgstr "What is this platform about?"
 
 #: page-faq.php:41
 msgctxt "soheil"
 msgid ""
-"This is a theme designed for content creators, focusing on SEO, performance, "
-"and a great reading experience. It provides various templates like this FAQ "
-"page to build a comprehensive website."
+"This is a theme designed for content creators, focusing on SEO, performance,"
+" and a great reading experience. It provides various templates like this FAQ"
+" page to build a comprehensive website."
 msgstr ""
+"This is a theme designed for content creators, focusing on SEO, performance,"
+" and a great reading experience. It provides various templates like this FAQ"
+" page to build a comprehensive website."
 
 #: page-faq.php:47
 msgctxt "soheil"
 msgid "What technologies are used?"
-msgstr ""
+msgstr "What technologies are used?"
 
 #: page-faq.php:52
 msgctxt "soheil"
 msgid ""
-"The front-end is built with modern HTML, CSS (using Tailwind CSS for utility "
-"classes), and vanilla JavaScript for interactivity. It's designed to be a "
+"The front-end is built with modern HTML, CSS (using Tailwind CSS for utility"
+" classes), and vanilla JavaScript for interactivity. It's designed to be a "
 "lightweight and fast WordPress theme."
 msgstr ""
+"The front-end is built with modern HTML, CSS (using Tailwind CSS for utility"
+" classes), and vanilla JavaScript for interactivity. It's designed to be a "
+"lightweight and fast WordPress theme."
 
 #: page-faq.php:58
 msgctxt "soheil"
 msgid "Is there a free version?"
-msgstr ""
+msgstr "Is there a free version?"
 
 #: page-faq.php:63
 msgctxt "soheil"
@@ -885,11 +927,14 @@ msgid ""
 "limited features in the future. Please subscribe to our newsletter for "
 "updates!"
 msgstr ""
+"Currently, this is a premium theme. We may consider a free version with "
+"limited features in the future. Please subscribe to our newsletter for "
+"updates!"
 
 #: page-faq.php:69
 msgctxt "soheil"
 msgid "How do I get support?"
-msgstr ""
+msgstr "How do I get support?"
 
 #: page-faq.php:74
 msgctxt "soheil"
@@ -897,16 +942,18 @@ msgid ""
 "You can reach out to us via the contact page for any questions or support "
 "requests. We typically respond within 24 business hours."
 msgstr ""
+"You can reach out to us via the contact page for any questions or support "
+"requests. We typically respond within 24 business hours."
 
 #: page-faq.php:81
 msgctxt "soheil"
 msgid "No questions found matching your search."
-msgstr ""
+msgstr "No questions found matching your search."
 
 #: page-faq.php:87
 msgctxt "soheil"
 msgid "Still have a question?"
-msgstr ""
+msgstr "Still have a question?"
 
 #: page-faq.php:89
 msgctxt "soheil"
@@ -914,11 +961,13 @@ msgid ""
 "If you can't find the answer you're looking for, please don't hesitate to "
 "reach out."
 msgstr ""
+"If you can't find the answer you're looking for, please don't hesitate to "
+"reach out."
 
 #: page-landing.php:10
 msgctxt "soheil"
 msgid "Build Your Next Project Faster"
-msgstr ""
+msgstr "Build Your Next Project Faster"
 
 #: page-landing.php:11
 msgctxt "soheil"
@@ -926,66 +975,70 @@ msgid ""
 "A versatile, block-based page template that powers all your static and "
 "marketing pages with ease."
 msgstr ""
+"A versatile, block-based page template that powers all your static and "
+"marketing pages with ease."
 
 #: page-landing.php:13
 msgctxt "soheil"
 msgid "Get Started Now"
-msgstr ""
+msgstr "Get Started Now"
 
 #: page-landing.php:14
 msgctxt "soheil"
 msgid "Learn More"
-msgstr ""
+msgstr "Learn More"
 
 #: page-landing.php:22
 msgctxt "soheil"
 msgid "Everything You Need"
-msgstr ""
+msgstr "Everything You Need"
 
 #: page-landing.php:24
 msgctxt "soheil"
 msgid "A library of pre-styled blocks to build any page you can imagine."
-msgstr ""
+msgstr "A library of pre-styled blocks to build any page you can imagine."
 
 #: page-landing.php:30
 msgctxt "soheil"
 msgid "Responsive Blocks"
-msgstr ""
+msgstr "Responsive Blocks"
 
 #: page-landing.php:32
 msgctxt "soheil"
-msgid "All components are mobile-first and scale perfectly to any screen size."
+msgid ""
+"All components are mobile-first and scale perfectly to any screen size."
 msgstr ""
+"All components are mobile-first and scale perfectly to any screen size."
 
 #: page-landing.php:37
 msgctxt "soheil"
 msgid "Themeable"
-msgstr ""
+msgstr "Themeable"
 
 #: page-landing.php:39
 msgctxt "soheil"
 msgid "Easily switch between light and dark modes with a single click."
-msgstr ""
+msgstr "Easily switch between light and dark modes with a single click."
 
 #: page-landing.php:44
 msgctxt "soheil"
 msgid "Lightning Fast"
-msgstr ""
+msgstr "Lightning Fast"
 
 #: page-landing.php:46
 msgctxt "soheil"
 msgid "Optimized for performance with lazy-loading and critical CSS."
-msgstr ""
+msgstr "Optimized for performance with lazy-loading and critical CSS."
 
 #: page-landing.php:56
 msgctxt "soheil"
 msgid "Feature"
-msgstr ""
+msgstr "Feature"
 
 #: page-landing.php:59
 msgctxt "soheil"
 msgid "Drag, Drop, and Go Live"
-msgstr ""
+msgstr "Drag, Drop, and Go Live"
 
 #: page-landing.php:61
 msgctxt "soheil"
@@ -994,166 +1047,173 @@ msgid ""
 "not hours. Customize every aspect, from padding and margins to background "
 "colors and button styles."
 msgstr ""
+"Our intuitive block editor allows you to build stunning pages in minutes, "
+"not hours. Customize every aspect, from padding and margins to background "
+"colors and button styles."
 
 #: page-landing.php:63
 msgctxt "soheil"
 msgid "Explore Blocks"
-msgstr ""
+msgstr "Explore Blocks"
 
 #: page-landing.php:71
 msgctxt "soheil"
 msgid "Simple, Transparent Pricing"
-msgstr ""
+msgstr "Simple, Transparent Pricing"
 
 #: page-landing.php:73
 msgctxt "soheil"
 msgid "Choose the plan that's right for you."
-msgstr ""
+msgstr "Choose the plan that's right for you."
 
 #: page-landing.php:78
 msgctxt "soheil"
 msgid "Starter"
-msgstr ""
+msgstr "Starter"
 
 #: page-landing.php:81
 msgctxt "soheil"
 msgid "10 Blocks"
-msgstr ""
+msgstr "10 Blocks"
 
 #: page-landing.php:82
 msgctxt "soheil"
 msgid "1 User"
-msgstr ""
+msgstr "1 User"
 
 #: page-landing.php:83
 msgctxt "soheil"
 msgid "Basic Support"
-msgstr ""
+msgstr "Basic Support"
 
 #: page-landing.php:86 page-landing.php:97
 msgctxt "soheil"
 msgid "Choose Plan"
-msgstr ""
+msgstr "Choose Plan"
 
 #: page-landing.php:90
 msgctxt "soheil"
 msgid "Pro"
-msgstr ""
+msgstr "Pro"
 
 #: page-landing.php:93
 msgctxt "soheil"
 msgid "Unlimited Blocks"
-msgstr ""
+msgstr "Unlimited Blocks"
 
 #: page-landing.php:94
 msgctxt "soheil"
 msgid "10 Users"
-msgstr ""
+msgstr "10 Users"
 
 #: page-landing.php:95
 msgctxt "soheil"
 msgid "Priority Support"
-msgstr ""
+msgstr "Priority Support"
 
 #: page-landing.php:100
 msgctxt "soheil"
 msgid "Enterprise"
-msgstr ""
+msgstr "Enterprise"
 
 #: page-landing.php:103
 msgctxt "soheil"
 msgid "Custom Features"
-msgstr ""
+msgstr "Custom Features"
 
 #: page-landing.php:104
 msgctxt "soheil"
 msgid "Unlimited Users"
-msgstr ""
+msgstr "Unlimited Users"
 
 #: page-landing.php:105
 msgctxt "soheil"
 msgid "Dedicated Support"
-msgstr ""
+msgstr "Dedicated Support"
 
 #: page-landing.php:108
 msgctxt "soheil"
 msgid "Contact Sales"
-msgstr ""
+msgstr "Contact Sales"
 
 #: page-landing.php:117
 msgctxt "soheil"
 msgid "Ready to Get Started?"
-msgstr ""
+msgstr "Ready to Get Started?"
 
 #: page-landing.php:118
 msgctxt "soheil"
 msgid "Launch your next landing page in minutes."
-msgstr ""
+msgstr "Launch your next landing page in minutes."
 
 #: page-landing.php:120
 msgctxt "soheil"
 msgid "Create Your Page"
-msgstr ""
+msgstr "Create Your Page"
 
 #: page-landing.php:128
 msgctxt "soheil"
 msgid "Get in Touch"
-msgstr ""
+msgstr "Get in Touch"
 
 #: page-landing.php:130
 msgctxt "soheil"
 msgid "Have questions? We'd love to hear from you."
-msgstr ""
+msgstr "Have questions? We'd love to hear from you."
 
 #: page-privacy-policy.php:12
 msgctxt "soheil"
 msgid "Last updated: July 23, 2025"
-msgstr ""
+msgstr "Last updated: July 23, 2025"
 
 #: page-privacy-policy.php:23 page-privacy-policy.php:37
 #: page-terms-conditions.php:23 page-terms-conditions.php:36
 msgctxt "soheil"
 msgid "On this page"
-msgstr ""
+msgstr "On this page"
 
 #: page-privacy-policy.php:27 page-privacy-policy.php:39
 msgctxt "soheil"
 msgid "Introduction"
-msgstr ""
+msgstr "Introduction"
 
 #: page-privacy-policy.php:28 page-privacy-policy.php:40
 msgctxt "soheil"
 msgid "Information We Collect"
-msgstr ""
+msgstr "Information We Collect"
 
 #: page-privacy-policy.php:29 page-privacy-policy.php:41
 msgctxt "soheil"
 msgid "How We Use Information"
-msgstr ""
+msgstr "How We Use Information"
 
 #: page-privacy-policy.php:30 page-privacy-policy.php:42
 msgctxt "soheil"
 msgid "Cookies"
-msgstr ""
+msgstr "Cookies"
 
 #: page-privacy-policy.php:31 page-privacy-policy.php:43
 msgctxt "soheil"
 msgid "Your Rights"
-msgstr ""
+msgstr "Your Rights"
 
 #: page-privacy-policy.php:50
 msgctxt "soheil"
 msgid "1. Introduction"
-msgstr ""
+msgstr "1. Introduction"
 
 #: page-privacy-policy.php:51
 msgctxt "soheil"
 msgid ""
 "Welcome to [YourSite Name]. We are committed to protecting your personal "
-"information and your right to privacy. If you have any questions or concerns "
-"about our policy, or our practices with regards to your personal "
+"information and your right to privacy. If you have any questions or concerns"
+" about our policy, or our practices with regards to your personal "
 "information, please contact us at [contact@yoursite.com]."
 msgstr ""
+"Welcome to [YourSite Name]. We are committed to protecting your personal "
+"information and your right to privacy. If you have any questions or concerns"
+" about our policy, or our practices with regards to your personal "
+"information, please contact us at [contact@yoursite.com]."
 
 #: page-privacy-policy.php:52
 msgctxt "soheil"
@@ -1164,11 +1224,16 @@ msgid ""
 "clearest way possible what information we collect, how we use it and what "
 "rights you have in relation to it."
 msgstr ""
+"When you visit our website and use our services, you trust us with your "
+"personal information. We take your privacy very seriously. In this privacy "
+"notice, we describe our privacy policy. We seek to explain to you in the "
+"clearest way possible what information we collect, how we use it and what "
+"rights you have in relation to it."
 
 #: page-privacy-policy.php:55
 msgctxt "soheil"
 msgid "2. Information We Collect"
-msgstr ""
+msgstr "2. Information We Collect"
 
 #: page-privacy-policy.php:56
 msgctxt "soheil"
@@ -1178,6 +1243,10 @@ msgid ""
 "us or our products and services, when you participate in activities on the "
 "website or otherwise when you contact us."
 msgstr ""
+"We collect personal information that you voluntarily provide to us when you "
+"register on the website, express an interest in obtaining information about "
+"us or our products and services, when you participate in activities on the "
+"website or otherwise when you contact us."
 
 #: page-privacy-policy.php:57
 msgctxt "soheil"
@@ -1187,60 +1256,73 @@ msgid ""
 "and features you use. The personal information we collect may include the "
 "following:"
 msgstr ""
+"The personal information that we collect depends on the context of your "
+"interactions with us and the website, the choices you make and the products "
+"and features you use. The personal information we collect may include the "
+"following:"
 
 #: page-privacy-policy.php:59
 msgctxt "soheil"
 msgid "Names"
-msgstr ""
+msgstr "Names"
 
 #: page-privacy-policy.php:60
 msgctxt "soheil"
 msgid "Email addresses"
-msgstr ""
+msgstr "Email addresses"
 
 #: page-privacy-policy.php:61
 msgctxt "soheil"
 msgid "Usernames and passwords"
-msgstr ""
+msgstr "Usernames and passwords"
 
 #: page-privacy-policy.php:62
 msgctxt "soheil"
 msgid "Contact preferences"
-msgstr ""
+msgstr "Contact preferences"
 
 #: page-privacy-policy.php:66
 msgctxt "soheil"
 msgid "3. How We Use Your Information"
-msgstr ""
+msgstr "3. How We Use Your Information"
 
 #: page-privacy-policy.php:67
 msgctxt "soheil"
 msgid ""
 "We use personal information collected via our website for a variety of "
 "business purposes described below. We process your personal information for "
-"these purposes in reliance on our legitimate business interests, in order to "
-"enter into or perform a contract with you, with your consent, and/or for "
+"these purposes in reliance on our legitimate business interests, in order to"
+" enter into or perform a contract with you, with your consent, and/or for "
 "compliance with our legal obligations."
 msgstr ""
+"We use personal information collected via our website for a variety of "
+"business purposes described below. We process your personal information for "
+"these purposes in reliance on our legitimate business interests, in order to"
+" enter into or perform a contract with you, with your consent, and/or for "
+"compliance with our legal obligations."
 
 #: page-privacy-policy.php:70
 msgctxt "soheil"
 msgid "4. Cookies and Similar Technologies"
-msgstr ""
+msgstr "4. Cookies and Similar Technologies"
 
 #: page-privacy-policy.php:71
 msgctxt "soheil"
 msgid ""
 "We may use cookies and similar tracking technologies like web beacons and "
-"pixels to access or store information. Specific information about how we use "
-"such technologies and how you can refuse certain cookies is set out in our "
+"pixels to access or store information. Specific information about how we use"
+" such technologies and how you can refuse certain cookies is set out in our "
 "Cookie Policy."
 msgstr ""
+"We may use cookies and similar tracking technologies like web beacons and "
+"pixels to access or store information. Specific information about how we use"
+" such technologies and how you can refuse certain cookies is set out in our "
+"Cookie Policy."
 
 #: page-privacy-policy.php:74
 msgctxt "soheil"
 msgid "5. Your Privacy Rights"
-msgstr ""
+msgstr "5. Your Privacy Rights"
 
 #: page-privacy-policy.php:75
 msgctxt "soheil"
@@ -1249,11 +1331,14 @@ msgid ""
 "allow you greater access to and control over your personal information. You "
 "may review, change, or terminate your account at any time."
 msgstr ""
+"In some regions (like the European Economic Area), you have rights that "
+"allow you greater access to and control over your personal information. You "
+"may review, change, or terminate your account at any time."
 
 #: page-privacy-policy.php:78
 msgctxt "soheil"
 msgid "6. Contact Us"
-msgstr ""
+msgstr "6. Contact Us"
 
 #: page-privacy-policy.php:79
 msgctxt "soheil"
@@ -1261,11 +1346,13 @@ msgid ""
 "If you have questions or comments about this policy, you may email us at "
 "[contact@yoursite.com] or by post to:"
 msgstr ""
+"If you have questions or comments about this policy, you may email us at "
+"[contact@yoursite.com] or by post to:"
 
 #: page-privacy-policy.php:80
 msgctxt "soheil"
 msgid "[Your Company Name] [Your Address] [City, State, Zip Code]"
-msgstr ""
+msgstr "[Your Company Name] [Your Address] [City, State, Zip Code]"
 
 #: page-privacy-policy.php:89
 msgctxt "soheil"
@@ -1273,93 +1360,102 @@ msgid ""
 "We use cookies to enhance your experience. By continuing to visit this site "
 "you agree to our use of cookies."
 msgstr ""
+"We use cookies to enhance your experience. By continuing to visit this site "
+"you agree to our use of cookies."
 
 #: page-privacy-policy.php:90
 msgctxt "soheil"
 msgid "Learn more"
-msgstr ""
+msgstr "Learn more"
 
 #: page-privacy-policy.php:93
 msgctxt "soheil"
 msgid "Accept"
-msgstr ""
+msgstr "Accept"
 
 #: page-terms-conditions.php:10
 msgctxt "soheil"
 msgid "Terms & Conditions"
-msgstr ""
+msgstr "Terms & Conditions"
 
 #: page-terms-conditions.php:12
 msgctxt "soheil"
 msgid "Effective Date: July 23, 2025"
-msgstr ""
+msgstr "Effective Date: July 23, 2025"
 
 #: page-terms-conditions.php:27
 msgctxt "soheil"
 msgid "User Accounts"
-msgstr ""
+msgstr "User Accounts"
 
 #: page-terms-conditions.php:28
 msgctxt "soheil"
 msgid "Content Ownership"
-msgstr ""
+msgstr "Content Ownership"
 
 #: page-terms-conditions.php:29
 msgctxt "soheil"
 msgid "Termination"
-msgstr ""
+msgstr "Termination"
 
 #: page-terms-conditions.php:30
 msgctxt "soheil"
 msgid "Limitation of Liability"
-msgstr ""
+msgstr "Limitation of Liability"
 
 #: page-terms-conditions.php:31
 msgctxt "soheil"
 msgid "Governing Law"
-msgstr ""
+msgstr "Governing Law"
 
 #: page-terms-conditions.php:38 page-terms-conditions.php:48
 msgctxt "soheil"
 msgid "1. User Accounts"
-msgstr ""
+msgstr "1. User Accounts"
 
 #: page-terms-conditions.php:39 page-terms-conditions.php:53
 msgctxt "soheil"
 msgid "2. Content Ownership"
-msgstr ""
+msgstr "2. Content Ownership"
 
 #: page-terms-conditions.php:40 page-terms-conditions.php:57
 msgctxt "soheil"
 msgid "3. Termination"
-msgstr ""
+msgstr "3. Termination"
 
 #: page-terms-conditions.php:41 page-terms-conditions.php:61
 msgctxt "soheil"
 msgid "4. Limitation of Liability"
-msgstr ""
+msgstr "4. Limitation of Liability"
 
 #: page-terms-conditions.php:42 page-terms-conditions.php:65
 msgctxt "soheil"
 msgid "5. Governing Law"
-msgstr ""
+msgstr "5. Governing Law"
 
 #: page-terms-conditions.php:49
 msgctxt "soheil"
 msgid ""
 "When you create an account with us, you must provide us information that is "
-"accurate, complete, and current at all times. Failure to do so constitutes a "
-"breach of the Terms, which may result in immediate termination of your "
+"accurate, complete, and current at all times. Failure to do so constitutes a"
+" breach of the Terms, which may result in immediate termination of your "
 "account on our Service."
 msgstr ""
+"When you create an account with us, you must provide us information that is "
+"accurate, complete, and current at all times. Failure to do so constitutes a"
+" breach of the Terms, which may result in immediate termination of your "
+"account on our Service."
 
 #: page-terms-conditions.php:50
 msgctxt "soheil"
 msgid ""
-"You are responsible for safeguarding the password that you use to access the "
-"Service and for any activities or actions under your password, whether your "
-"password is with our Service or a third-party service."
+"You are responsible for safeguarding the password that you use to access the"
+" Service and for any activities or actions under your password, whether your"
+" password is with our Service or a third-party service."
 msgstr ""
+"You are responsible for safeguarding the password that you use to access the"
+" Service and for any activities or actions under your password, whether your"
+" password is with our Service or a third-party service."
 
 #: page-terms-conditions.php:54
 msgctxt "soheil"
@@ -1369,15 +1465,23 @@ msgid ""
 "(\"Content\"). You are responsible for the Content that you post to the "
 "Service, including its legality, reliability, and appropriateness."
 msgstr ""
+"Our Service allows you to post, link, store, share and otherwise make "
+"available certain information, text, graphics, videos, or other material "
+"(\"Content\"). You are responsible for the Content that you post to the "
+"Service, including its legality, reliability, and appropriateness."
 
 #: page-terms-conditions.php:58
 msgctxt "soheil"
 msgid ""
 "We may terminate or suspend your account immediately, without prior notice "
-"or liability, for any reason whatsoever, including without limitation if you "
-"breach the Terms. Upon termination, your right to use the Service will "
+"or liability, for any reason whatsoever, including without limitation if you"
+" breach the Terms. Upon termination, your right to use the Service will "
 "immediately cease."
 msgstr ""
+"We may terminate or suspend your account immediately, without prior notice "
+"or liability, for any reason whatsoever, including without limitation if you"
+" breach the Terms. Upon termination, your right to use the Service will "
+"immediately cease."
 
 #: page-terms-conditions.php:62
 msgctxt "soheil"
@@ -1388,24 +1492,31 @@ msgid ""
 "loss of profits, data, use, goodwill, or other intangible losses, resulting "
 "from your access to or use of or inability to access or use the Service."
 msgstr ""
+"In no event shall [YourSite Name], nor its directors, employees, partners, "
+"agents, suppliers, or affiliates, be liable for any indirect, incidental, "
+"special, consequential or punitive damages, including without limitation, "
+"loss of profits, data, use, goodwill, or other intangible losses, resulting "
+"from your access to or use of or inability to access or use the Service."
 
 #: page-terms-conditions.php:66
 msgctxt "soheil"
 msgid ""
 "These Terms shall be governed and construed in accordance with the laws of "
-"the jurisdiction in which [Your Company Name] is established, without regard "
-"to its conflict of law provisions."
+"the jurisdiction in which [Your Company Name] is established, without regard"
+" to its conflict of law provisions."
 msgstr ""
+"These Terms shall be governed and construed in accordance with the laws of "
+"the jurisdiction in which [Your Company Name] is established, without regard"
+" to its conflict of law provisions."
 
 #: search.php:12
 #, php-format
 msgid "%1$s result for \"%2$s\""
 msgid_plural "%1$s results for \"%2$s\""
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1$s result for \"%2$s\""
+msgstr[1] "%1$s results for \"%2$s\""
 
 #: search.php:27 search.php:104
-#, fuzzy
 msgctxt "soheil"
 msgid "Filter Results"
 msgstr "نتایج جستجو"
@@ -1413,88 +1524,87 @@ msgstr "نتایج جستجو"
 #: search.php:30 search.php:109
 msgctxt "soheil"
 msgid "Category"
-msgstr ""
+msgstr "Category"
 
 #: search.php:38 search.php:117
 msgctxt "soheil"
 msgid "Content Type"
-msgstr ""
+msgstr "Content Type"
 
 #: search.php:40 search.php:119
 msgctxt "soheil"
 msgid "Posts"
-msgstr ""
+msgstr "Posts"
 
 #: search.php:41 search.php:120
 msgctxt "soheil"
 msgid "Pages"
-msgstr ""
+msgstr "Pages"
 
 #: search.php:52
 msgctxt "soheil"
 msgid "Filters"
-msgstr ""
+msgstr "Filters"
 
 #: search.php:57
 msgctxt "soheil"
 msgid "Best Match"
-msgstr ""
+msgstr "Best Match"
 
 #: search.php:59
 msgctxt "soheil"
 msgid "Oldest"
-msgstr ""
+msgstr "Oldest"
 
 #: searchform.php:3
 msgctxt "label"
 msgid "Search for:"
-msgstr ""
+msgstr "Search for:"
 
 #: searchform.php:4
 msgctxt "placeholder"
 msgid "Try searching for something else..."
-msgstr ""
+msgstr "Try searching for something else..."
 
 #: single-amp.php:34
 msgid "Home"
-msgstr ""
+msgstr "Home"
 
 #: single-amp.php:41 single.php:44
 #, php-format
 msgid "By %s"
-msgstr ""
+msgstr "By %s"
 
 #: single-amp.php:58
 msgid "View Full Version"
-msgstr ""
+msgstr "View Full Version"
 
 #: single.php:24
 msgctxt "soheil"
 msgid "Copied!"
-msgstr ""
+msgstr "Copied!"
 
 #: single.php:72
 msgctxt "soheil"
 msgid "In this article"
-msgstr ""
+msgstr "In this article"
 
 #: single.php:82
 msgctxt "soheil"
 msgid "&larr; Previous Post"
-msgstr ""
+msgstr "&larr; Previous Post"
 
 #: single.php:83
 msgctxt "soheil"
 msgid "Next Post &rarr;"
-msgstr ""
+msgstr "Next Post &rarr;"
 
 #: single.php:98
 msgctxt "soheil"
 msgid "You Might Also Like"
-msgstr ""
+msgstr "You Might Also Like"
 
 #: single.php:152
-#, fuzzy
 msgctxt "soheil"
 msgid "Search"
 msgstr "جستجوهای برتر"
@@ -1502,41 +1612,38 @@ msgstr "جستجوهای برتر"
 #: single.php:153
 msgctxt "soheil"
 msgid "Search articles..."
-msgstr ""
+msgstr "Search articles..."
 
 #: single.php:158
 msgctxt "soheil"
 msgid "Ad Banner 300x250"
-msgstr ""
+msgstr "Ad Banner 300x250"
 
 #: template-parts/content-none.php:2
 msgctxt "soheil"
 msgid "Nothing Found"
-msgstr ""
+msgstr "Nothing Found"
 
 #: template-parts/content-none.php:4
 msgctxt "soheil"
 msgid "It seems we can\\x26rsquo;t find what you\\x26rsquo;re looking for."
-msgstr ""
+msgstr "It seems we can\\x26rsquo;t find what you\\x26rsquo;re looking for."
 
 #: template-parts/popup.php:8
-#, fuzzy
 msgctxt "soheil"
 msgid "Close popup"
 msgstr "بستن پنجره"
 
 #: template-parts/popup.php:15
-#, fuzzy
 msgctxt "soheil"
 msgid "Join Our Newsletter"
 msgstr "عضویت در خبرنامه"
 
 #: template-parts/popup.php:17
-#, fuzzy
 msgctxt "soheil"
 msgid ""
-"Get the latest articles, tutorials, and resources delivered straight to your "
-"inbox. No spam, ever."
+"Get the latest articles, tutorials, and resources delivered straight to your"
+" inbox. No spam, ever."
 msgstr ""
 "جدیدترین مقالات و آموزش‌ها را مستقیماً در صندوق پستی خود دریافت کنید. بدون "
 "اسپم."
@@ -1544,23 +1651,22 @@ msgstr ""
 #: template-parts/popup.php:20
 msgctxt "soheil"
 msgid "you@example.com"
-msgstr ""
+msgstr "you@example.com"
 
 #: template-parts/popup.php:24
-#, fuzzy
 msgctxt "soheil"
-msgid "I agree to receive emails and understand I can unsubscribe at any time."
+msgid ""
+"I agree to receive emails and understand I can unsubscribe at any time."
 msgstr ""
-"می‌پذیرم که ایمیل دریافت کنم و می‌دانم هر زمان بخواهم می‌توانم لغو اشتراک کنم."
+"می‌پذیرم که ایمیل دریافت کنم و می‌دانم هر زمان بخواهم می‌توانم لغو اشتراک "
+"کنم."
 
 #: template-parts/popup.php:32
-#, fuzzy
 msgctxt "soheil"
 msgid "You're In!"
 msgstr "عضو شدید!"
 
 #: template-parts/popup.php:34
-#, fuzzy
 msgctxt "soheil"
 msgid "Thanks for subscribing. Check your inbox for a confirmation email."
 msgstr "با تشکر از عضویت شما. لطفاً برای تأیید ایمیل خود را بررسی کنید."
@@ -1569,7 +1675,6 @@ msgstr "با تشکر از عضویت شما. لطفاً برای تأیید ا�
 msgctxt "soheil"
 msgid "Articles"
 msgstr "مقالات"
-
 
 #: functions.php:464
 msgctxt "soheil"
