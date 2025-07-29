@@ -81,12 +81,12 @@ h1 {
   width: 30px;
   border-radius: 100%;
   background: linear-gradient(25deg, #808080, #fff);
-  background-image: url("https://karjuya.com/wp-content/plugins/wp-user-avatar-pro/assets/images/kjua-150x150.png");
+  background-image: url("https://placehold.co/30");
   background-size: cover;
   margin-right: 4px;
 }
 .header__member--server {
-  background-image: url("https://cdn.statically.io/img/karjuya.com/f=auto/wp-content/uploads/wp-user-avatar/avatar1620504573.png");
+  background-image: url("https://placehold.co/30");
 }
 .message {
   display: none;

@@ -2,12 +2,6 @@
 header('HTTP/1.1 503 Service Temporarily Unavailable');
 header('Status: 503 Service Temporarily Unavailable');
 header('Retry-After: 600'); // 10 minutes
-$mailto = "am7979@yahoo.com";
-$mailfrom = "From: dev@karjuya.com";
-$message = "There was an error while accessing the database. " .
-  "It broke when someone tried to open this page: http://" . $_SERVER['SERVER_NAME'] . $_SERVER['REQUEST_URI'] . "";
-$subject = "Database error at " . $_SERVER['SERVER_NAME'];
-mail($mailto, $subject, $message, $mailfrom);
 ?>
 
 
