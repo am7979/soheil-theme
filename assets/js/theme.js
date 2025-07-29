@@ -7,6 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const root = document.documentElement;
     function applyTheme(theme) {
         root.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+            root.classList.add('dark');
+        } else {
+            root.classList.remove('dark');
+        }
         localStorage.setItem('theme', theme);
     }
     if (themeToggle) {
