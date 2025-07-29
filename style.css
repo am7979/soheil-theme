@@ -915,6 +915,13 @@ a:hover { text-decoration: none }
 .global-footer a:hover {
     color: var(--text-primary)
 }
+.footer-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1rem;
+}
 
 .footer-accordion summary {
     font-weight: 700;
