@@ -8,14 +8,15 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <header id="global-header" class="global-header">
-    <div class="container flex h-16 items-center justify-between">
-        <div class="flex-shrink-0">
-            <?php if ( has_custom_logo() ) {
-                the_custom_logo();
-            } else { ?>
-                <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-title"><?php bloginfo( 'name' ); ?></a>
-            <?php } ?>
-        </div>
+    <div class="container">
+        <div class="flex h-16 items-center justify-between">
+            <div class="flex-shrink-0">
+                <?php if ( has_custom_logo() ) {
+                    the_custom_logo();
+                } else { ?>
+                    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-title"><?php bloginfo( 'name' ); ?></a>
+                <?php } ?>
+            </div>
         <nav class="desktop-nav hidden md:block absolute left-1/2 -translate-x-1/2">
             <?php
             wp_nav_menu( array(
@@ -56,6 +57,7 @@
                 <button id="mobile-menu-btn" class="p-2 rounded-md" aria-label="<?php esc_attr_e( 'Open main menu', 'soheil' ); ?>" aria-expanded="false">
                     <i data-lucide="menu" class="block"></i>
                 </button>
+            </div>
             </div>
         </div>
     </div>
