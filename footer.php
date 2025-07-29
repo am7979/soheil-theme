@@ -67,6 +67,18 @@
             ) );
             ?>
         </nav>
+        <div class="mt-12 pt-8 border-t flex flex-col md:flex-row justify-between items-center gap-4" style="border-color: var(--border);">
+            <div class="text-sm text-center md:text-left" style="color: var(--text-muted);">
+                <span>&copy; <?php echo date_i18n( 'Y' ); ?> <?php bloginfo( 'name' ); ?>. <?php esc_html_e( 'All rights reserved.', 'soheil' ); ?></span>
+                <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>" class="ml-4"><?php esc_html_e( 'Privacy Policy', 'soheil' ); ?></a>
+                <a href="<?php echo esc_url( home_url( '/terms-conditions/' ) ); ?>" class="ml-4"><?php esc_html_e( 'Terms of Service', 'soheil' ); ?></a>
+            </div>
+            <div class="flex space-x-4">
+                <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                <a href="#" aria-label="GitHub"><i data-lucide="github"></i></a>
+            </div>
+        </div>
     </div>
 </footer>
 <?php get_template_part( 'template-parts/popup' ); ?>
