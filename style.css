@@ -59,10 +59,12 @@ Text Domain: soheil
 
 a {
     color: var(--accent-1);
-    text-decoration: underline;
-    text-underline-offset: 4px
+    text-decoration: none;
 }
-a:hover { text-decoration: none }
+a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
 
 .static {
     position: static
@@ -789,11 +791,13 @@ a:hover { text-decoration: none }
     position: relative;
     color: var(--text-muted);
     transition: color .2s ease;
-    font-weight: 500
+    font-weight: 500;
+    text-decoration: none;
 }
 
 .header-nav a:hover {
-    color: var(--text-primary)
+    color: var(--text-primary);
+    text-decoration: none;
 }
 
 .header-nav a:after {
@@ -910,10 +914,12 @@ a:hover { text-decoration: none }
 }
 
 .global-footer a {
-    color: var(--text-muted)
+    color: var(--text-muted);
+    text-decoration: none;
 }
 .global-footer a:hover {
-    color: var(--text-primary)
+    color: var(--text-primary);
+    text-decoration: none;
 }
 .footer-menu {
     list-style: none;
@@ -1595,7 +1601,11 @@ amp-accordion section h3 {
 
 .content-section a {
     color: var(--accent-1);
-    text-decoration: underline
+    text-decoration: none;
+}
+.content-section a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .toc-sidebar {
@@ -1747,12 +1757,12 @@ amp-accordion section h3 {
 
 .content-body a {
     color: var(--accent-1);
-    text-decoration: underline;
-    text-underline-offset: 4px
+    text-decoration: none;
 }
 
 .content-body a:hover {
-    text-decoration: none
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .content-body blockquote {
