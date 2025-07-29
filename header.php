@@ -8,7 +8,7 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <header id="global-header" class="global-header">
-    <div class="container">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex h-16 items-center justify-between">
             <div class="flex-shrink-0">
                 <?php if ( has_custom_logo() ) {
@@ -21,7 +21,7 @@
             <?php
             wp_nav_menu( array(
                 'theme_location' => 'primary',
-                'menu_class'     => 'header-nav flex space-x-8',
+                'menu_class'     => 'header-nav flex items-baseline space-x-8',
                 'container'      => false,
                 'fallback_cb'    => 'soheil_menu_fallback',
             ) );
@@ -31,7 +31,7 @@
             <?php dynamic_sidebar( 'header-widget-area' ); ?>
             <div class="flex items-center ml-4 md:ml-6 space-x-2">
                 <div id="search-container" class="hidden md:flex items-center">
-                    <input type="search" id="search-input" placeholder="<?php echo esc_attr_x( 'Search...', 'placeholder', 'soheil' ); ?>" class="form-input" />
+                    <input type="search" id="search-input" placeholder="<?php echo esc_attr_x( 'Search...', 'placeholder', 'soheil' ); ?>" class="form-input" style="color: var(--text-primary); border-bottom-color: var(--border);" />
                     <button id="search-toggle-btn" class="icon-btn p-2 rounded-full" aria-label="<?php esc_attr_e( 'Toggle search', 'soheil' ); ?>" aria-expanded="false" aria-controls="search-container">
                         <i data-lucide="search" class="search-icon block"></i>
                         <i data-lucide="x" class="close-icon hidden"></i>
