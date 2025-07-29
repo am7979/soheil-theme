@@ -1,5 +1,5 @@
 <footer class="global-footer py-12">
-    <div class="container">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="youtube-cta rounded-lg mb-12 p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6" style="background-color: var(--primary);">
             <div class="flex items-center gap-3 text-white text-xl font-bold">
                 <i data-lucide="youtube"></i>
