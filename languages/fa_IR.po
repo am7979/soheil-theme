@@ -486,10 +486,6 @@ msgctxt "soheil"
 msgid "Ad"
 msgstr ""
 
-#: home.php:83
-msgctxt "soheil"
-msgid "Categories"
-msgstr ""
 
 #: home.php:89
 msgctxt "soheil"
@@ -1568,3 +1564,49 @@ msgstr "عضو شدید!"
 msgctxt "soheil"
 msgid "Thanks for subscribing. Check your inbox for a confirmation email."
 msgstr "با تشکر از عضویت شما. لطفاً برای تأیید ایمیل خود را بررسی کنید."
+
+#: functions.php:461
+msgctxt "soheil"
+msgid "Articles"
+msgstr "مقالات"
+
+
+#: functions.php:464
+msgctxt "soheil"
+msgid "FAQ"
+msgstr "سوالات متداول"
+
+#: footer.php:23
+msgctxt "soheil"
+msgid "A blog about modern web development, SEO, and performance."
+msgstr "یک وبلاگ درباره توسعه وب مدرن، سئو و کارایی."
+
+#: footer.php:28 footer.php:43
+msgctxt "soheil"
+msgid "Categories"
+msgstr "دسته‌بندی‌ها"
+
+#: footer.php:29 footer.php:44
+msgctxt "soheil"
+msgid "SEO"
+msgstr "سئو"
+
+#: footer.php:30 footer.php:45
+msgctxt "soheil"
+msgid "JavaScript"
+msgstr "جاوااسکریپت"
+
+#: footer.php:46
+msgctxt "soheil"
+msgid "Performance"
+msgstr "کارایی"
+
+#: footer.php:35 footer.php:50
+msgctxt "soheil"
+msgid "Company"
+msgstr "شرکت"
+
+#: footer.php:55
+msgctxt "soheil"
+msgid "Resources"
+msgstr "منابع"

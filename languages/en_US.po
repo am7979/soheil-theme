@@ -1681,5 +1681,47 @@ msgctxt "soheil"
 msgid "Thanks for subscribing. Check your inbox for a confirmation email."
 msgstr "Thanks for subscribing. Check your inbox for a confirmation email."
 
+#: functions.php:461
+msgctxt "soheil"
+msgid "Articles"
+msgstr "Articles"
+
+
+#: functions.php:464
+msgctxt "soheil"
+msgid "FAQ"
+msgstr "FAQ"
+
+#: footer.php:23
+msgctxt "soheil"
+msgid "A blog about modern web development, SEO, and performance."
+msgstr "A blog about modern web development, SEO, and performance."
+
+
+#: footer.php:29 footer.php:44
+msgctxt "soheil"
+msgid "SEO"
+msgstr "SEO"
+
+#: footer.php:30 footer.php:45
+msgctxt "soheil"
+msgid "JavaScript"
+msgstr "JavaScript"
+
+#: footer.php:46
+msgctxt "soheil"
+msgid "Performance"
+msgstr "Performance"
+
+#: footer.php:35 footer.php:50
+msgctxt "soheil"
+msgid "Company"
+msgstr "Company"
+
+#: footer.php:55
+msgctxt "soheil"
+msgid "Resources"
+msgstr "Resources"
+
 #~ msgid "Privacy Policy Page"
 #~ msgstr "Privacy Policy Page"

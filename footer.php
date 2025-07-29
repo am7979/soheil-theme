@@ -13,6 +13,49 @@
             <div class="footer-widgets grid grid-cols-1 md:grid-cols-4 gap-8">
                 <?php dynamic_sidebar( 'footer-widget-area' ); ?>
             </div>
+        <?php else : ?>
+            <div class="footer-widgets grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <?php if ( has_custom_logo() ) { the_custom_logo(); } else { ?>
+                        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-title mb-4 inline-block"><?php bloginfo( 'name' ); ?></a>
+                    <?php } ?>
+                    <p class="text-sm" style="color: var(--text-muted);">
+                        <?php esc_html_e( 'A blog about modern web development, SEO, and performance.', 'soheil' ); ?>
+                    </p>
+                </div>
+                <div class="md:hidden">
+                    <details class="footer-accordion py-2 border-b" style="border-color: var(--border);">
+                        <summary class="flex justify-between items-center"><span><?php esc_html_e( 'Categories', 'soheil' ); ?></span><i data-lucide="chevron-down" class="footer-accordion-icon"></i></summary>
+                        <ul class="mt-4 space-y-2">
+                            <li><a href="#" class="text-sm" style="color: var(--text-muted);"><?php esc_html_e( 'SEO', 'soheil' ); ?></a></li>
+                            <li><a href="#" class="text-sm" style="color: var(--text-muted);"><?php esc_html_e( 'JavaScript', 'soheil' ); ?></a></li>
+                        </ul>
+                    </details>
+                    <details class="footer-accordion py-2 border-b" style="border-color: var(--border);">
+                        <summary class="flex justify-between items-center"><span><?php esc_html_e( 'Company', 'soheil' ); ?></span><i data-lucide="chevron-down" class="footer-accordion-icon"></i></summary>
+                        <ul class="mt-4 space-y-2">
+                            <li><a href="#" class="text-sm" style="color: var(--text-muted);"><?php esc_html_e( 'About', 'soheil' ); ?></a></li>
+                            <li><a href="#" class="text-sm" style="color: var(--text-muted);"><?php esc_html_e( 'Contact', 'soheil' ); ?></a></li>
+                        </ul>
+                    </details>
+                </div>
+                <div class="hidden md:block">
+                    <h4 class="font-bold mb-4"><?php esc_html_e( 'Categories', 'soheil' ); ?></h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-sm" style="color: var(--text-muted);"><?php esc_html_e( 'SEO', 'soheil' ); ?></a></li>
+                        <li><a href="#" class="text-sm" style="color: var(--text-muted);"><?php esc_html_e( 'JavaScript', 'soheil' ); ?></a></li>
+                        <li><a href="#" class="text-sm" style="color: var(--text-muted);"><?php esc_html_e( 'Performance', 'soheil' ); ?></a></li>
+                    </ul>
+                </div>
+                <div class="hidden md:block">
+                    <h4 class="font-bold mb-4"><?php esc_html_e( 'Company', 'soheil' ); ?></h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-sm" style="color: var(--text-muted);"><?php esc_html_e( 'About', 'soheil' ); ?></a></li>
+                        <li><a href="#" class="text-sm" style="color: var(--text-muted);"><?php esc_html_e( 'Contact', 'soheil' ); ?></a></li>
+                        <li><a href="#" class="text-sm" style="color: var(--text-muted);"><?php esc_html_e( 'Resources', 'soheil' ); ?></a></li>
+                    </ul>
+                </div>
+            </div>
         <?php endif; ?>
         <nav class="mt-8">
             <?php
@@ -20,7 +63,7 @@
                 'theme_location' => 'footer',
                 'menu_class'     => 'footer-menu flex gap-4',
                 'container'      => false,
-                'fallback_cb'    => false,
+                'fallback_cb'    => 'soheil_menu_fallback',
             ) );
             ?>
         </nav>
