@@ -1162,15 +1162,15 @@ a:hover {
 body {
     font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;
     line-height: 1.7;
-    background-color: #fff;
-    color: #111;
+    background-color: var(--background);
+    color: var(--text-primary);
     padding: 0;
     margin: 0
 }
 
 .breadcrumb {
     font-size: .8rem;
-    color: #666;
+    color: var(--text-muted);
     margin-bottom: 1rem
 }
 
@@ -1188,7 +1188,7 @@ h1 {
 
 .meta-info {
     font-size: .8rem;
-    color: #666;
+    color: var(--text-muted);
     margin-bottom: 1.5rem
 }
 
@@ -1212,7 +1212,7 @@ h1 {
 .content-body blockquote {
     border-left: 4px solid #00d6ef;
     padding-left: 1rem;
-    color: #666
+    color: var(--text-muted)
 }
 
 .content-body amp-img {
@@ -1221,7 +1221,7 @@ h1 {
 
 figcaption {
     font-size: .8rem;
-    color: #666;
+    color: var(--text-muted);
     text-align: center;
     margin-top: .5rem
 }
@@ -1244,7 +1244,7 @@ amp-accordion section h3 {
 .faq-answer {
     padding: 1rem;
     font-size: .9rem;
-    color: #57606a
+    color: var(--text-muted)
 }
 
 .author-hero,
