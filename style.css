@@ -1605,11 +1605,11 @@ amp-accordion section h3 {
 
 .content-section a {
     color: var(--accent-1);
-    text-decoration: none;
-}
-.content-section a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
+}
+.content-section a:hover {
+    text-decoration: none;
 }
 
 .toc-sidebar {
@@ -1761,12 +1761,12 @@ amp-accordion section h3 {
 
 .content-body a {
     color: var(--accent-1);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .content-body a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    text-decoration: none;
 }
 
 .content-body blockquote {
