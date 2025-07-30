@@ -1071,7 +1071,7 @@ a:hover {
 
 .btn-accent {
     background-color: var(--accent-1);
-    color: #fff
+    color: var(--text-primary)
 }
 
 .btn-secondary {
@@ -1185,7 +1185,7 @@ body {
 }
 
 .breadcrumb a {
-    color: #ff3c75;
+    color: var(--accent-1);
     text-decoration: none
 }
 
@@ -1203,7 +1203,7 @@ h1 {
 }
 
 .meta-info a {
-    color: #ff3c75;
+    color: var(--accent-1);
     font-weight: 700
 }
 
@@ -1220,7 +1220,7 @@ h1 {
 }
 
 .content-body blockquote {
-    border-left: 4px solid #00d6ef;
+    border-left: 4px solid var(--accent-2);
     padding-left: 1rem;
     color: var(--text-muted)
 }
@@ -1237,7 +1237,7 @@ figcaption {
 }
 
 amp-accordion section {
-    border: 1px solid #d0d7de;
+    border: 1px solid var(--border);
     border-radius: 8px;
     margin-bottom: .5rem
 }
@@ -1267,7 +1267,7 @@ amp-accordion section h3 {
     position: relative;
     border-radius: 1rem;
     overflow: hidden;
-    color: #fff
+    color: var(--text-primary)
 }
 
 .category-hero:before {
@@ -1303,7 +1303,7 @@ amp-accordion section h3 {
 
 .pagination a:hover {
     background-color: var(--accent-1);
-    color: #fff;
+    color: var(--text-primary);
     border-color: var(--accent-1)
 }
 
@@ -1319,7 +1319,7 @@ amp-accordion section h3 {
     top: .75rem;
     left: .75rem;
     background-color: var(--category-accent, rgba(0, 0, 0, .5));
-    color: #fff;
+    color: var(--text-primary);
     padding: .25rem .75rem;
     border-radius: 9999px;
     font-size: .75rem;
@@ -1908,8 +1908,8 @@ amp-accordion section h3 {
 @media print {
     body {
         font-size: 12pt;
-        color: #000;
-        background-color: #fff
+        color: var(--text-primary);
+        background-color: var(--background)
     }
     .no-print {
         display: none
@@ -1921,7 +1921,7 @@ amp-accordion section h3 {
         page-break-after: avoid
     }
     a {
-        color: #000 !important;
+        color: var(--text-primary) !important;
         text-decoration: underline
     }
 }
