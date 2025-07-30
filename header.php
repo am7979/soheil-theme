@@ -35,7 +35,7 @@
         <div class="flex items-center">
             <?php dynamic_sidebar( 'header-widget-area' ); ?>
             <div class="flex items-center ml-4 md:ml-6 space-x-2">
-                <div id="search-container" class="hidden md:flex items-center">
+                <div id="search-container" class="search-form hidden md:flex items-center">
                     <input type="search" id="search-input" placeholder="<?php echo esc_attr_x( 'Search...', 'placeholder', 'soheil' ); ?>" class="form-input" style="color: var(--text-primary); border-bottom-color: var(--border);" />
                     <button id="search-toggle-btn" class="icon-btn p-2 rounded-full" aria-label="<?php esc_attr_e( 'Toggle search', 'soheil' ); ?>" aria-expanded="false" aria-controls="search-container">
                         <i data-lucide="search" class="search-icon block"></i>
