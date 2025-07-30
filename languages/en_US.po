@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Soheil 0.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/soheil-theme\n"
-"POT-Creation-Date: 2025-07-29T19:24:07+00:00\n"
+"POT-Creation-Date: 2025-07-30T08:49:30+00:00\n"
 "PO-Revision-Date: 2025-07-26T10:17:20+00:00\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -219,65 +219,73 @@ msgstr "On our YouTube channel"
 msgid "Subscribe"
 msgstr "Subscribe"
 
-#: footer.php:23
+#: footer.php:20 header.php:17 header.php:73
+msgid "Homepage"
+msgstr "Homepage"
+
+#: footer.php:23 header.php:20 header.php:76
+msgid "YourLogo"
+msgstr "YourLogo"
+
+#: footer.php:28
 #, fuzzy
 msgid "A blog about modern web development, SEO, and performance."
 msgstr "A blog about modern web development, SEO, and performance."
 
-#: footer.php:28 footer.php:43 home.php:83
+#: footer.php:33 footer.php:48 home.php:83
 #, fuzzy
 msgid "Categories"
 msgstr "Categories"
 
-#: footer.php:30 footer.php:45
+#: footer.php:35 footer.php:50
 #, fuzzy
 msgid "SEO"
 msgstr "SEO"
 
-#: footer.php:31 footer.php:46
+#: footer.php:36 footer.php:51
 #, fuzzy
 msgid "JavaScript"
 msgstr "JavaScript"
 
-#: footer.php:35 footer.php:51
+#: footer.php:40 footer.php:56
 #, fuzzy
 msgid "Company"
 msgstr "Company"
 
-#: footer.php:37 footer.php:53 functions.php:144 functions.php:462
+#: footer.php:42 footer.php:58 functions.php:145 functions.php:463
 msgid "About"
 msgstr "About"
 
-#: footer.php:38 footer.php:54 functions.php:161 functions.php:463
+#: footer.php:43 footer.php:59 functions.php:162 functions.php:464
 msgid "Contact"
 msgstr "Contact"
 
-#: footer.php:47
+#: footer.php:52
 #, fuzzy
 msgid "Performance"
 msgstr "Performance"
 
-#: footer.php:55
+#: footer.php:60
 #, fuzzy
 msgid "Resources"
 msgstr "Resources"
 
-#: footer.php:72
+#: footer.php:77
 #, fuzzy
 msgid "All rights reserved."
 msgstr "All rights reserved."
 
-#: footer.php:73 functions.php:212 page-contact.php:65
+#: footer.php:78 functions.php:213 page-contact.php:65
 #: page-privacy-policy.php:10
 msgid "Privacy Policy"
 msgstr "Privacy Policy"
 
-#: footer.php:74
+#: footer.php:79
 #, fuzzy
 msgid "Terms of Service"
 msgstr "Terms of Service"
 
-#: footer.php:85
+#: footer.php:90
 #, fuzzy
 msgid "Back to top"
 msgstr "Back to top"
@@ -423,99 +431,99 @@ msgstr "Subscribe to get our best content delivered straight to your inbox."
 msgid "Subscribe Now"
 msgstr "Subscribe Now"
 
-#: functions.php:21
+#: functions.php:22
 msgid "Primary Menu"
 msgstr "Primary Menu"
 
-#: functions.php:22
+#: functions.php:23
 msgid "Footer Menu"
 msgstr "Footer Menu"
 
-#: functions.php:61
+#: functions.php:62
 msgid "Site Language"
 msgstr "Site Language"
 
-#: functions.php:98
+#: functions.php:99
 msgid "Subscribing..."
 msgstr "Subscribing..."
 
-#: functions.php:106
+#: functions.php:107
 msgid "Search Results"
 msgstr "Search Results"
 
-#: functions.php:107
+#: functions.php:108
 msgid "Similar Results"
 msgstr "Similar Results"
 
-#: functions.php:108 header.php:41 searchform.php:13
+#: functions.php:109 header.php:46 searchform.php:13
 msgid "Top Searches"
 msgstr "Top Searches"
 
-#: functions.php:109 template-parts/content-none.php:2
+#: functions.php:110 template-parts/content-none.php:2
 msgid "Nothing Found"
 msgstr "Nothing Found"
 
-#: functions.php:110
+#: functions.php:111
 msgid "Load more"
 msgstr "Load more"
 
-#: functions.php:111
+#: functions.php:112
 msgid "Loading..."
 msgstr "Loading..."
 
-#: functions.php:123
+#: functions.php:124
 msgid "Header Widget Area"
 msgstr "Header Widget Area"
 
-#: functions.php:129
+#: functions.php:130
 msgid "Footer Widget Area"
 msgstr "Footer Widget Area"
 
-#: functions.php:178
+#: functions.php:179
 msgid "Date Archive"
 msgstr "Date Archive"
 
-#: functions.php:195 functions.php:464
+#: functions.php:196 functions.php:465
 msgid "FAQ"
 msgstr "FAQ"
 
-#: functions.php:229 page-terms-conditions.php:10
+#: functions.php:230 page-terms-conditions.php:10
 msgid "Terms & Conditions"
 msgstr "Terms & Conditions"
 
-#: functions.php:274
+#: functions.php:275
 #, php-format
 msgid "%s min read"
 msgid_plural "%s mins read"
 msgstr[0] "%s min read"
 msgstr[1] "%s mins read"
 
-#: functions.php:461
+#: functions.php:462
 #, fuzzy
 msgid "Articles"
 msgstr "Articles"
 
-#: header.php:34
+#: header.php:39
 msgctxt "placeholder"
 msgid "Search..."
 msgstr "Search..."
 
-#: header.php:35
+#: header.php:40
 #, fuzzy
 msgid "Toggle search"
 msgstr "Top Searches"
 
-#: header.php:51
+#: header.php:56
 #, fuzzy
 msgid "Toggle theme"
 msgstr "Toggle theme"
 
-#: header.php:57
+#: header.php:62
 #, fuzzy
 msgid "Open main menu"
 msgstr "Open main menu"
 
-#: header.php:70
+#: header.php:80
 #, fuzzy
 msgid "Close main menu"
 msgstr "Close main menu"
@@ -1742,14 +1750,6 @@ msgstr "You're In!"
 #, fuzzy
 msgid "Thanks for subscribing. Check your inbox for a confirmation email."
 msgstr "Thanks for subscribing. Check your inbox for a confirmation email."
-
-#: header.php:17 header.php:72 footer.php:20
-msgid "Homepage"
-msgstr "Homepage"
-
-#: header.php:20 header.php:75 footer.php:23
-msgid "YourLogo"
-msgstr "YourLogo"
 
 #~ msgctxt "soheil"
 #~ msgid "Home"
