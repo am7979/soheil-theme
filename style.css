@@ -791,6 +791,16 @@ a:hover {
     transition: transform .3s ease-in-out
 }
 
+.header-nav,
+.header-nav li,
+.mobile-nav-drawer ul,
+.mobile-nav-drawer li,
+.footer-menu li {
+    list-style: none;
+    margin: 0;
+    padding: 0
+}
+
 .header-nav a {
     position: relative;
     color: var(--text-muted);
