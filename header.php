@@ -14,7 +14,12 @@
                 <?php if ( has_custom_logo() ) {
                     the_custom_logo();
                 } else { ?>
-                    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-title"><?php bloginfo( 'name' ); ?></a>
+                    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Homepage', 'soheil' ); ?>">
+                        <svg width="120" height="32" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="32" height="32" rx="8" fill="var(--primary)"/>
+                            <text x="42" y="22" font-family="Vazirmatn, sans-serif" font-size="16" font-weight="800" fill="var(--text-primary)"><?php esc_html_e( 'YourLogo', 'soheil' ); ?></text>
+                        </svg>
+                    </a>
                 <?php } ?>
             </div>
         <nav class="desktop-nav hidden md:block absolute left-1/2 -translate-x-1/2">
@@ -65,7 +70,12 @@
 <div id="mobile-nav-drawer" class="mobile-nav-drawer">
     <div class="flex justify-between items-center p-4 border-b" style="border-color: var(--border);">
         <?php if ( has_custom_logo() ) { the_custom_logo(); } else { ?>
-            <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-title"><?php bloginfo( 'name' ); ?></a>
+            <a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Homepage', 'soheil' ); ?>">
+                <svg width="120" height="32" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="var(--primary)"/>
+                    <text x="42" y="22" font-family="Vazirmatn, sans-serif" font-size="16" font-weight="800" fill="var(--text-primary)"><?php esc_html_e( 'YourLogo', 'soheil' ); ?></text>
+                </svg>
+            </a>
         <?php } ?>
         <button id="mobile-menu-close-btn" class="p-2" aria-label="<?php esc_attr_e( 'Close main menu', 'soheil' ); ?>"><i data-lucide="x"></i></button>
     </div>

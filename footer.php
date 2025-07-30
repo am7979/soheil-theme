@@ -17,7 +17,12 @@
             <div class="footer-widgets grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div class="md:col-span-2">
                     <?php if ( has_custom_logo() ) { the_custom_logo(); } else { ?>
-                        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-title mb-4 inline-block"><?php bloginfo( 'name' ); ?></a>
+                        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Homepage', 'soheil' ); ?>" class="mb-4 inline-block">
+                            <svg width="120" height="32" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="32" height="32" rx="8" fill="var(--primary)"/>
+                                <text x="42" y="22" font-family="Vazirmatn, sans-serif" font-size="16" font-weight="800" fill="var(--text-primary)"><?php esc_html_e( 'YourLogo', 'soheil' ); ?></text>
+                            </svg>
+                        </a>
                     <?php } ?>
                     <p class="text-sm" style="color: var(--text-muted);">
                         <?php esc_html_e( 'A blog about modern web development, SEO, and performance.', 'soheil' ); ?>

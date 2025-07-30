@@ -1743,6 +1743,14 @@ msgstr "You're In!"
 msgid "Thanks for subscribing. Check your inbox for a confirmation email."
 msgstr "Thanks for subscribing. Check your inbox for a confirmation email."
 
+#: header.php:17 header.php:72 footer.php:20
+msgid "Homepage"
+msgstr "Homepage"
+
+#: header.php:20 header.php:75 footer.php:23
+msgid "YourLogo"
+msgstr "YourLogo"
+
 #~ msgctxt "soheil"
 #~ msgid "Home"
 #~ msgstr "Home"
